@@ -7,9 +7,9 @@ const Header = () => {
         background:
           "linear-gradient(270deg, rgba(105, 39, 210, 0.61) 0.04%, #6927D2 103.61%)",
       }}
-      className="py-4 px-8 flex items-center justify-center "
+      className="py-3 px-8 flex items-center justify-center "
     >
-      <p className="text-white  font-albert text-xl font-medium leading-8 flex items-center">
+      <p className="text-white  font-albert text-lg font-medium  flex items-center">
         Limited spots available. Get started today to launch your startup!
         <svg
           xmlns="http://www.w3.org/2000/svg"

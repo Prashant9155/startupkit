@@ -2,6 +2,12 @@ import React from "react";
 import techKit from "../../assets/techKit.png";
 import socialKit from "../../assets/socialKit.png";
 import brandKit from "../../assets/brandKit.png";
+import check from "../../assets/check.png";
+import topLogo from "../../assets/topLogo.png";
+import leftLogo from "../../assets/leftLogo.png";
+import dashboardImage from "../../assets/dashboardImage.png";
+import websiteImage from "../../assets/websiteImage.png";
+import appImage from "../../assets/appImg.png";
 const StartUpKit = () => {
   const kits = [
     {
@@ -9,24 +15,21 @@ const StartUpKit = () => {
       logo: techKit,
       description: "Build Smart, Launch Fast",
       details:
-        "Fully-Functional User App, Admin Dashboard, and Service Provider Module designed for scalability.",
-      gradient: "bg-gradient-to-r from-purple-500 to-blue-500",
+        "Fully-functional User App, Admin Dashboard, and Service Provider Module designed for scalability.Fully-functional User App, Admin Dashboard, and Service Provider Module ",
     },
     {
       title: "Brand Kit",
       logo: brandKit,
       description: "Empowering Startups, Identity",
       details:
-        "Fully-Functional User App, Admin Dashboard, and Service Provider Module designed for scalability.",
-      gradient: "bg-gradient-to-r from-yellow-400 to-red-500",
+        "Fully-functional User App, Admin Dashboard, and Service Provider Module designed for scalability.Fully-functional User App, Admin Dashboard, and Service Provider Module ",
     },
     {
       title: "Social Kit",
       logo: socialKit,
       description: "Boost Your Digital Presence",
       details:
-        "Fully-Functional User App, Admin Dashboard, and Service Provider Module designed for scalability.",
-      gradient: "bg-gradient-to-r from-green-400 to-teal-500",
+        "Fully-functional User App, Admin Dashboard, and Service Provider Module designed for scalability.Fully-functional User App, Admin Dashboard, and Service Provider Module ",
     },
   ];
 
@@ -59,8 +62,7 @@ const StartUpKit = () => {
   ];
 
   return (
-    <div className="container mx-auto px-4 py-10 space-y-16">
-      {/* Header */}
+    <div className=" mx-10  mt-32 mb-48 space-y-16">
       <div className="text-center">
         <h1 className="text-4xl font-bold font-albert mb-4">
           Indic StartUp Kit:
@@ -70,53 +72,121 @@ const StartUpKit = () => {
         </h2>
       </div>
 
-      {/* <div className="grid grid-cols-3">
-        <div className="grid md:grid-cols-1 gap-8">
+      <div className="grid grid-cols-[440px,1fr,1fr] gap-x-7 gap-y-7">
+        {/* First Column */}
+        <div className="space-y-8 ">
           {kits.map((kit, index) => (
             <div
               key={index}
-              className={`p-6 rounded-lg text-white shadow-lg hover:scale-105 transform transition ${kit.gradient}`}
+              style={{ boxShadow: "0px 2px 8px 0px rgba(105, 39, 210, 0.70)" }}
+              className={`px-4 py-4 rounded-lg text-black group hover:bg-[linear-gradient(0deg,rgba(105,39,210,0.2)_-80.68%,rgba(43,146,249,0.2)_100%)] transition-all duration-300`}
             >
-              <img src={kit.logo} className="w-11 h-11" />
-              <h3 className="text-xl font-bold mb-2">{kit.title}</h3>
-              <h4 className="text-lg font-semibold mb-4">{kit.description}</h4>
-              <p>{kit.details}</p>
+              <img src={kit.logo} className="w-auto h-8 mb-3" />
+              <div className="flex items-center">
+                <h3
+                  style={{
+                    color: "transparent",
+                    background:
+                      "linear-gradient(273deg, #A275DA 22.96%, #4141FA 89.97%)",
+                    backgroundClip: "text",
+                    WebkitBackgroundClip: "text",
+                    WebkitTextFillColor: "transparent",
+                  }}
+                  className="text-2xl font-albert font-bold mr-1"
+                >
+                  {kit.title}:
+                </h3>
+                <h3 className="text-xl font-medium font-albert">
+                  {kit.description}
+                </h3>
+              </div>
+
+              <p className="text-base font-normal mt-4 font-albert leading-7">
+                {kit.details}
+              </p>
             </div>
           ))}
         </div>
 
-        <div>
-          <h3 className="text-2xl font-bold mb-6">Our Offerings</h3>
-          <ul className="space-y-4">
+        {/* Second Column */}
+        <div className="bg-[#EFF0E9] rounded-lg px-4 py-8 ">
+          <h3 className="text-2xl font-albert mb-9 text-[#6927D2] font-medium">
+            Our Offerings
+          </h3>
+          <ul className="space-y-5">
             {offerings.map((offering, index) => (
-              <li
-                key={index}
-                className="p-6 border rounded-lg shadow hover:bg-gray-100 transition"
-              >
-                <h4 className="text-xl font-bold mb-2">{offering.title}</h4>
-                <p className="text-gray-600">{offering.description}</p>
+              <li key={index} className="">
+                <div className="flex flex-col ">
+                  <div className="flex space-x-5 items-center">
+                    <img src={check} className="w-5 h-6" />
+                    <h4 className="text-xl font-semibold font-albert mb-3">
+                      {offering.title}
+                    </h4>
+                  </div>
+
+                  <p className=" text-base md:ml-10 font-albert ">
+                    {offering.description}
+                  </p>
+                </div>
               </li>
             ))}
           </ul>
         </div>
 
-        <div className="flex flex-wrap justify-center gap-8">
-          {[
-            { src: "/path/to/dashboard-image.png", label: "Dashboard" },
-            { src: "/path/to/app-image.png", label: "App" },
-            { src: "/path/to/website-image.png", label: "Website" },
-          ].map((image, index) => (
-            <div key={index} className="text-center">
-              <img
-                src={image.src}
-                alt={image.label}
-                className="w-60 h-40 object-cover rounded-lg shadow"
-              />
-              <p className="mt-4 font-bold text-gray-600">{image.label}</p>
+        <div className="bg-[#EFF0E9] rounded-lg relative flex justify-center items-center p-5">
+          {/* <div className="absolute top-[-50px] left-[2rem]  w-[150px] h-[150px] bg-gradient-to-br from-[#F4E3FF] to-[#4141FA] rounded-full shadow-[0px_-3px_20px_0px_rgba(34,_77,_92,_0.20)] filter blur-[0px] drop-shadow-[0px_20px_56px_rgba(0,_0,_0,_0.15)]"></div> */}
+          {/* <div className="absolute top-[100px] right-[-50px] w-[200px] h-[200px] bg-purple-200 rounded-full"></div> */}
+          <div
+            className="absolute top-[-20px] left-[0rem] w-[200px] h-[150px]  "
+            style={{
+              backgroundImage: `url(${topLogo})`,
+              backgroundSize: "cover",
+              backgroundPosition: "center",
+            }}
+          ></div>
+          <div
+            className="absolute top-[60px] right-[-40px] w-[150px] h-[150px] rounded-full"
+            style={{
+              backgroundImage: `url(${leftLogo})`,
+              backgroundSize: "cover",
+              backgroundPosition: "center",
+            }}
+          ></div>
+          {/* Main content */}
+          <div className="relative flex flex-col items-center">
+            {/* Dashboard */}
+            <div className="relative ">
+              {/* <img
+                src={dashboardImage}
+                alt="Dashboard"
+                className="rounded-lg w-8 h-8"
+              /> */}
+              <span className="absolute top-[-20px] left-[50%] translate-x-[-50%] text-black text-sm font-semibold">
+                Dashboard
+              </span>
             </div>
-          ))}
+
+            {/* Website and App */}
+            <div className="relative flex gap-10 ">
+              {/* App */}
+              <div className="relative">
+                {/* <img src={appImage} alt="App" className="rounded-lg" /> */}
+                <span className="absolute top-[-20px] left-[50%] translate-x-[-50%] text-black text-sm font-semibold">
+                  App
+                </span>
+              </div>
+
+              {/* Website */}
+              <div className="relative ">
+                {/* <img src={websiteImage} alt="Website" className="rounded-lg" /> */}
+                <span className="absolute top-[-20px] left-[50%] translate-x-[-50%] text-black text-sm font-semibold">
+                  Website
+                </span>
+              </div>
+            </div>
+          </div>
         </div>
-      </div> */}
+      </div>
     </div>
   );
 };

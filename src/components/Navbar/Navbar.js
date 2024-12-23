@@ -2,7 +2,7 @@ import React from "react";
 import logo from "../../assets/logo.png";
 const Navbar = () => {
   return (
-    <nav className="bg-white mx-20">
+    <nav className="bg-white mx-20 mt-4">
       <div className=" flex justify-between items-center">
         <div className="py-4">
           <img src={logo} className="h-12" />

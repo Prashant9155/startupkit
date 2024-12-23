@@ -6,6 +6,8 @@ import Kits from "../components/Kits/Kits";
 import TrustedBy from "../components/TrustedBy/TrustedBy";
 import Featured from "../components/Featured/Featured";
 import StartUpKit from "../components/StartUpKit/StartUpKit";
+import StartupIdeaUI from "../components/StartupIdeaUI/StartupIdeaUI";
+import ChooseUs from "../components/ChooseUs/ChooseUs";
 
 const Home = () => {
   return (
@@ -19,6 +21,8 @@ const Home = () => {
           <TrustedBy />
           <Featured />
           <StartUpKit />
+          <StartupIdeaUI />
+          <ChooseUs />
         </main>
       </div>
     </div>
