@@ -62,9 +62,9 @@ const StartUpKit = () => {
   ];
 
   return (
-    <div className=" mx-10  mt-32 mb-48 space-y-16">
+    <div className=" mx-10  mt-32 mb-36 space-y-16">
       <div className="text-center">
-        <h1 className="text-4xl font-bold font-albert mb-4">
+        <h1 className="text-4xl font-bold font-albert mb-3">
           Indic StartUp Kit:
         </h1>
         <h2 className="text-2xl font-bold bg-clip-text text-transparent bg-gradient-to-r from-purple-500 to-blue-500">
@@ -72,14 +72,14 @@ const StartUpKit = () => {
         </h2>
       </div>
 
-      <div className="grid grid-cols-[440px,1fr,1fr] gap-x-7 gap-y-7">
+      <div className="grid grid-cols-[420px,1fr,1fr] gap-x-7 gap-y-4">
         {/* First Column */}
-        <div className="space-y-8 ">
+        <div className="space-y-4 ">
           {kits.map((kit, index) => (
             <div
               key={index}
               style={{ boxShadow: "0px 2px 8px 0px rgba(105, 39, 210, 0.70)" }}
-              className={`px-4 py-4 rounded-lg text-black group hover:bg-[linear-gradient(0deg,rgba(105,39,210,0.2)_-80.68%,rgba(43,146,249,0.2)_100%)] transition-all duration-300`}
+              className={`px-5 py-5 rounded-lg text-black group hover:bg-[linear-gradient(0deg,rgba(105,39,210,0.2)_-80.68%,rgba(43,146,249,0.2)_100%)] transition-all duration-300`}
             >
               <img src={kit.logo} className="w-auto h-8 mb-3" />
               <div className="flex items-center">
@@ -96,12 +96,12 @@ const StartUpKit = () => {
                 >
                   {kit.title}:
                 </h3>
-                <h3 className="text-xl font-medium font-albert">
+                <h3 className="text-lg font-medium font-albert">
                   {kit.description}
                 </h3>
               </div>
 
-              <p className="text-base font-normal mt-4 font-albert leading-7">
+              <p className="text-sm font-normal mt-4 font-albert leading-7">
                 {kit.details}
               </p>
             </div>
@@ -109,8 +109,8 @@ const StartUpKit = () => {
         </div>
 
         {/* Second Column */}
-        <div className="bg-[#EFF0E9] rounded-lg px-4 py-8 ">
-          <h3 className="text-2xl font-albert mb-9 text-[#6927D2] font-medium">
+        <div className="bg-[#EFF0E9] rounded-lg px-7 py-7 ">
+          <h3 className="text-xl font-albert mb-6 text-[#6927D2] font-medium">
             Our Offerings
           </h3>
           <ul className="space-y-5">
@@ -119,12 +119,12 @@ const StartUpKit = () => {
                 <div className="flex flex-col ">
                   <div className="flex space-x-5 items-center">
                     <img src={check} className="w-5 h-6" />
-                    <h4 className="text-xl font-semibold font-albert mb-3">
+                    <h4 className="text-lg font-semibold font-albert mb-2">
                       {offering.title}
                     </h4>
                   </div>
 
-                  <p className=" text-base md:ml-10 font-albert ">
+                  <p className="text-sm md:ml-10 font-albert leading-6">
                     {offering.description}
                   </p>
                 </div>

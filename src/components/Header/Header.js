@@ -9,7 +9,7 @@ const Header = () => {
       }}
       className="py-3 px-8 flex items-center justify-center "
     >
-      <p className="text-white  font-albert text-lg font-medium  flex items-center">
+      <p className="text-white  font-albert text-base font-medium  flex items-center">
         Limited spots available. Get started today to launch your startup!
         <svg
           xmlns="http://www.w3.org/2000/svg"

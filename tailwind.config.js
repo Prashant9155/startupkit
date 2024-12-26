@@ -5,6 +5,7 @@ module.exports = {
     extend: {
       fontFamily: {
         albert: ['"Albert Sans"', "sans-serif"],
+        montserrat: ['"Montserrat"', "sans-serif"],
       },
     },
   },

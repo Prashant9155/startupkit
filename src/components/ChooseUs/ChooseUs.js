@@ -9,7 +9,7 @@ const data = [
     title: "DEVELOP NOW, PAY LATER",
     icon: paylate,
     points: [
-      "Start Development: Get started with just 20% upfront price.",
+      "Start Development: Get started with just 20% upfront.",
       "Flexible Payment Plans: Choose from 3, 6, or 9-month payment plans to suit your financial flow.",
       "Pay in Tranches: Manage your cash flow by spreading out payments across project milestones.",
       "Eligibility: Determined based on your project requirements and your business plan.",
@@ -31,10 +31,10 @@ const data = [
     title: "ACCOUNTABILITY",
     icon: account,
     points: [
-      "What It Does: We provide full clarity throughout the project lifecycle.",
-      "Agile Documentation: Every step is documented with Agile methodology, ensuring flexibility and transparency.",
+      "What It Does:  We provide full clarity  project lifecycle.",
+      "Agile Documentation: Every  with Agile methodology, ensuring flexibility and transparency.",
       "Clear Costs: No hidden fees – transactions come with detailed cost breakdowns from the start.",
-      "Progress Tracking: Monitor your project’s progress in real-time with a dedicated dashboard.",
+      "Progress Tracking: Monitor  lorem your project’s progress in real-time with a dedicated dashboard.",
       "Weekly Updates: Weekly updates featuring meetings and reports to keep you informed and aligned with the project’s direction.",
     ],
   },
@@ -42,23 +42,23 @@ const data = [
     title: "MVP IN 15–45 DAYS",
     icon: mvp,
     points: [
-      "Rapid Prototyping: Test your ideas quickly with a working MVP in hand.",
+      "Rapid Prototyping: Test your ideas with a working MVP hand.",
       "Fast Development: From idea to MVP in just 45 to 90 days, reducing time to market.",
-      "Strategic Launch: Comprehensive launch services to see your product delivered to the market smoothly.",
+      "Strategic Launch:  product delivered to the market smoothly.",
       "Marketing & Distribution: We help you line up the right channels and materials for a successful launch.",
-      "3 Months Free Support: Enjoy free support post-launch marketing services  right channels to resolve and improve.",
+      "3 Months Free Support: Enjoy free support post-launch lorem ipsumprice  marketing services  right channels to resolve and improve.",
     ],
   },
 ];
 const ChooseUs = () => {
   return (
     <div>
-      <div className=" text-center mt-48 ">
-        <h1 className="text-4xl mb-5 font-albert font-bold">
+      <div className=" text-center mt-36 ">
+        <h1 className="text-4xl mb-4 font-albert font-bold">
           Why choose StartupKit?
         </h1>
         <h2
-          className="font-bold font-albert text-2xl mb-28"
+          className="font-bold font-albert text-2xl mb-20"
           style={{
             color: "transparent",
             background: " linear-gradient(0deg, #A275DA 0%, #4141FA 100%)",
@@ -72,7 +72,7 @@ const ChooseUs = () => {
         </h2>
       </div>
 
-      <div className="mx-10 mb-28 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-2">
+      <div className="mx-10 mb-36 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-2">
         {data.map((section, index) => (
           <div
             key={index}
@@ -89,19 +89,21 @@ const ChooseUs = () => {
               </h3>
             </div>
 
-            <ul className="space-y-5 bg-white px-4 py-10 rounded-lg">
+            <ul className="space-y-7 bg-white px-4 py-10 rounded-lg">
               {section.points.map((point, i) => {
                 const [highlightedText, restText] = point.split(": ");
                 return (
-                  <li key={i} className="text-sm flex items-start">
+                  <li key={i} className="text-xs flex items-start">
                     <img
                       src={check}
-                      className="w-6 h-6 mr-4 flex-shrink-0"
+                      className="w-4 h-4 mr-3 flex-shrink-0"
                       alt="check"
                     />
-                    <span className="font-bold ">
-                      {highlightedText}:{" "}
-                      <span className="font-light font-albert">{restText}</span>
+                    <span className="font-bold text-sm">
+                      {highlightedText}:
+                      <span className="font-light font-albert text-sm">
+                        {restText}
+                      </span>
                     </span>
                   </li>
                 );

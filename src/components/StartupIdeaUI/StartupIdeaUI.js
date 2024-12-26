@@ -4,12 +4,12 @@ import womanImage from "../../assets/bg.png";
 
 const StartupIdeaUI = () => {
   return (
-    <div className="flex flex-col  mx-20">
+    <div className="flex flex-col mx-20">
       {/* Heading Section */}
       <div className="text-center mb-20">
-        <h1 className="text-5xl font-bold font-albert mb-5">Hey!</h1>
+        <h1 className="text-4xl font-bold font-albert mb-4">Hey!</h1>
         <p
-          className="text-3xl font-bold font-albert"
+          className="text-2xl font-bold font-albert"
           style={{
             color: "transparent",
             background: "linear-gradient(0deg, #A275DA 0%, #4141FA 100%)",
@@ -38,7 +38,7 @@ const StartupIdeaUI = () => {
           {/* Cards Layout */}
           <div className="grid grid-cols-2 gap-5 lg:gap-8">
             {/* Top Left */}
-            <div className="relative w-[328px] h-[290px] p-6 flex flex-col justify-end">
+            <div className="relative w-[328px] h-56 p-6 flex flex-col justify-end">
               {/* Gradient Background */}
               <div
                 className="absolute top-0 left-0 w-full h-full  grid grid-cols-2 grid-rows-2 rounded-3xl "
@@ -66,10 +66,10 @@ const StartupIdeaUI = () => {
 
                 {/* Content over Bottom Squares */}
                 <div className="col-span-2 flex flex-col justify-center items-center">
-                  <h2 className="text-center uppercase font-semibold font-albert text-lg text-black mb-2">
+                  <h2 className="text-center uppercase font-semibold font-albert text-sm text-black mb-2">
                     Budget <br /> Constraint
                   </h2>
-                  <p className="text-center font-albert font-medium text-black text-sm">
+                  <p className="text-center font-albert font-medium text-black text-xs">
                     Facing budget constraints and <br /> don’t want to pay
                     everything?
                   </p>
@@ -78,7 +78,7 @@ const StartupIdeaUI = () => {
             </div>
 
             {/* Top Right */}
-            <div className="relative w-[328px] h-[280px] p-6 flex flex-col justify-end">
+            <div className="relative w-[328px] h-56 p-6 flex flex-col justify-end">
               {/* Gradient Background */}
               <div
                 className="absolute top-0 left-0 w-full h-full  grid grid-cols-2 grid-rows-2 rounded-3xl "
@@ -106,10 +106,10 @@ const StartupIdeaUI = () => {
 
                 {/* Content over Bottom Squares */}
                 <div className="col-span-2 flex flex-col justify-center items-center">
-                  <h2 className="text-center uppercase font-semibold font-albert text-lg text-black mb-2">
+                  <h2 className="text-center uppercase font-semibold font-albert text-sm text-black mb-2">
                     mvp <br /> problem
                   </h2>
-                  <p className="text-center font-albert font-medium text-black text-sm">
+                  <p className="text-center font-albert font-medium text-black text-xs">
                     Facing budget constraints and <br /> don’t want to pay
                     everything?
                   </p>
@@ -117,7 +117,7 @@ const StartupIdeaUI = () => {
               </div>
             </div>
             {/* Bottom Left */}
-            <div className="relative w-[328px] h-[280px] p-6 flex flex-col justify-end">
+            <div className="relative w-[328px] h-56 p-6 flex flex-col justify-end">
               {/* Gradient Background */}
               <div
                 className="absolute top-0 left-0 w-full h-full  grid grid-cols-2 grid-rows-2 rounded-3xl "
@@ -145,10 +145,10 @@ const StartupIdeaUI = () => {
 
                 {/* Content over Bottom Squares */}
                 <div className="col-span-2 flex flex-col justify-center items-center">
-                  <h2 className="text-center uppercase font-semibold font-albert text-lg text-black mb-2">
+                  <h2 className="text-center uppercase font-semibold font-albert text-sm text-black mb-2">
                     Budget <br /> Constraint
                   </h2>
-                  <p className="text-center font-albert font-medium text-black text-sm">
+                  <p className="text-center font-albert font-medium text-black text-xs">
                     Facing budget constraints and <br /> don’t want to pay
                     everything?
                   </p>
@@ -156,7 +156,7 @@ const StartupIdeaUI = () => {
               </div>
             </div>
             {/* Bottom Right */}
-            <div className="relative w-[328px] h-[280px] p-6 flex flex-col justify-end">
+            <div className="relative w-[328px] h-56 p-6 flex flex-col justify-end">
               {/* Gradient Background */}
               <div
                 className="absolute top-0 left-0 w-full h-full  grid grid-cols-2 grid-rows-2 rounded-3xl "
@@ -184,10 +184,10 @@ const StartupIdeaUI = () => {
 
                 {/* Content over Bottom Squares */}
                 <div className="col-span-2 flex flex-col justify-center items-center">
-                  <h2 className="text-center uppercase font-semibold font-albert text-lg text-black mb-2">
+                  <h2 className="text-center uppercase font-semibold font-albert text-sm text-black mb-2">
                     Budget <br /> Constraint
                   </h2>
-                  <p className="text-center font-albert font-medium text-black text-sm">
+                  <p className="text-center font-albert font-medium text-black text-xs">
                     Facing budget constraints and <br /> don’t want to pay
                     everything?
                   </p>
@@ -195,13 +195,13 @@ const StartupIdeaUI = () => {
               </div>
             </div>
           </div>
-          <div className="mt-16 flex ">
+          <div className="mt-12 flex ">
             <button
               style={{
                 background:
                   "linear-gradient(273deg, #A275DA 4.61%, #4141FA 96.42%)",
               }}
-              className="bg-blue-600 text-xl font-albert font-bold text-white py-3 px-6 rounded-lg shadow-md hover:bg-blue-700 "
+              className=" text-base font-albert font-bold text-white py-3 px-6 rounded-lg  "
             >
               Let’s Solve This Together—Schedule a Free Consultation
             </button>
@@ -210,7 +210,7 @@ const StartupIdeaUI = () => {
           <img
             src={questionImage}
             alt="Question Mark"
-            className="absolute top-[25rem] left-1/2 transform -translate-x-1/2 -translate-y-1/2 w-52 h-[300px]"
+            className="absolute top-[15rem] left-1/2 transform -translate-x-1/2 -translate-y-1/2 w-40 h-60"
           />
         </div>
       </div>

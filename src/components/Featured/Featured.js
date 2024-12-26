@@ -12,7 +12,7 @@ const Featured = () => {
     <div className="relative">
       <div>
         <p
-          className="font-bold font-albert text-2xl text-center"
+          className="font-bold font-albert text-base text-center"
           style={{
             color: "transparent",
             background: "linear-gradient(0deg, #A275DA 0%, #4141FA 100%)",
@@ -25,7 +25,7 @@ const Featured = () => {
         </p>
       </div>
 
-      <div className="mt-24 overflow-hidden relative">
+      <div className="mt-20 overflow-hidden relative">
         <div className="absolute top-0 left-0 h-full w-40 bg-gradient-to-r from-white to-transparent z-10 pointer-events-none"></div>
         <div className="absolute top-0 right-0 h-full w-40 bg-gradient-to-l from-white to-transparent z-10 pointer-events-none"></div>
 
@@ -35,7 +35,7 @@ const Featured = () => {
               key={index}
               src={logo}
               alt={`Logo ${index + 1}`}
-              className="h-8 w-32 mx-20 mb-24 object-contain"
+              className="h-8 w-32 mx-20  object-contain"
             />
           ))}
         </Marquee>

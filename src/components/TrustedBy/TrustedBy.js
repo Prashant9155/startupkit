@@ -31,19 +31,19 @@ const logos = [
 
 const TrustedBy = () => {
   return (
-    <div className="bg-white mt-52 ">
+    <div className="bg-white mt-36 ">
       <div className="text-center">
-        <h2 className="text-5xl font-bold text-black font-albert">
+        <h2 className="text-4xl font-bold text-black font-albert">
           Trusted by Start-Ups big and small,{" "}
           <span className="bg-gradient-to-r from-purple-500 to-purple-500 bg-clip-text text-transparent">
             everyone.
           </span>
         </h2>
-        <p className="font-albert font-medium text-xl mt-10">
+        <p className="font-albert font-medium text-2xl mt-9">
           20 + satisfied Start-Ups
         </p>
       </div>
-      <div className="mt-24 overflow-hidden relative">
+      <div className="mt-20 overflow-hidden relative">
         <div className="absolute top-0 left-0 h-full w-40 bg-gradient-to-r from-white to-transparent z-10 pointer-events-none"></div>
         <div className="absolute top-0 right-0 h-full w-40 bg-gradient-to-l from-white to-transparent z-10 pointer-events-none"></div>
 
@@ -53,7 +53,7 @@ const TrustedBy = () => {
               key={index}
               src={logo}
               alt={`Logo ${index + 1}`}
-              className="h-8 w-32 mx-20  object-contain"
+              className="h-6 w-22 mx-14  object-contain"
             />
           ))}
         </Marquee>
@@ -69,7 +69,7 @@ const TrustedBy = () => {
               key={index}
               src={logo}
               alt={`Logo ${index + 1}`}
-              className="h-8 w-32 mx-20   object-contain"
+              className="h-6 w-22 mx-14   object-contain"
             />
           ))}
         </Marquee>
@@ -85,15 +85,15 @@ const TrustedBy = () => {
               key={index}
               src={logo}
               alt={`Logo ${index + 1}`}
-              className="h-8 w-32 mx-20  object-contain"
+              className="h-6 w-22 mx-14   object-contain"
             />
           ))}
         </Marquee>
       </div>
 
-      <div className="text-center mt-28 mb-48">
+      <div className="text-center mt-20 mb-36">
         <button
-          className="md:w-72 px-6 py-2 rounded-2xl text-2xl font-albert font-bold"
+          className="md:w-72 px-6 py-2 rounded-2xl text-xl font-albert font-bold"
           style={{
             color: "transparent",
             background: "linear-gradient(0deg, #A275DA 0%, #4141FA 100%)",
