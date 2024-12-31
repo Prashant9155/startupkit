@@ -36,91 +36,101 @@ const plans = [
 
 const PricingTable = () => {
   return (
-    <div className="mx-24 mt-24">
+    <div className="mx-24 mt-24 mb-11">
       <div className="overflow-x-auto">
-        <table className="table-fixed border-collapse w-full text-center">
-          <tbody>
-            {/* Header Row (Badge and Plan Titles) */}
-            <tr>
-              <td className="py-4 px-6 font-medium w-[20%]"></td>
-              {plans.map((plan, index) => (
-                <td
-                  key={index}
-                  className={`py-4 px-6 w-1/3 text-2xl font-bold font-albert ${
-                    plan.highlight ? "bg-purple-100" : "bg-white"
-                  }`}
-                >
-                  {plan.title}
-                </td>
-              ))}
-            </tr>
+        {/* Grid container for the entire table */}
+        <div
+          className="grid grid-cols-[1fr,279px,279px,279px] gap-4"
+          style={{ width: "calc(3 * 279px + 1fr)" }}
+        >
+          {/* First Column (Labels) */}
+          <div className="py-4 px-6 font-medium text-center w-full">
+            <div className=" hidden mt-8">Suitable For</div>
+            <div className=" hidden mt-8">Suitable For</div>
+            <div className="hidden mt-8">Suitable For</div>
+            <div className="mt-8">Suitable For</div>
+          </div>
 
-            {/* Price Row */}
-            <tr>
-              <td className="py-4 px-6 font-medium w-1/3"></td>
-              {plans.map((plan, index) => (
-                <td
-                  key={index}
-                  className={`py-4 px-6 w-1/3 text-lg font-albert font-bold`}
-                >
-                  {plan.price}
-                </td>
-              ))}
-            </tr>
-
-            {/* Button Row */}
-            <tr>
-              <td className="py-4 px-6 font-medium w-1/3"></td>
-              {plans.map((plan, index) => (
-                <td key={index} className="py-4 px-6 w-1/3">
-                  <button
-                    className={`px-4 py-2 rounded-lg font-medium w-full ${
-                      plan.highlight
-                        ? "text-white"
-                        : "bg-white text-purple-600 shadow-md"
-                    }`}
-                    style={
-                      plan.highlight
-                        ? {
-                            background:
-                              "linear-gradient(275deg, #A275DA 20.68%, #4141FA 100.98%)",
-                            boxShadow:
-                              "0px 4.5px 6px 0px var(--Miscellaneous-Floating-Tab---Text-Selected, #007AFF)",
-                          }
-                        : {}
+          {/* Other Columns (Plans) */}
+          {plans.map((plan, index) => (
+            <div
+              key={index}
+              className={`${
+                plan.title === "Pro"
+                  ? "rounded-lg p-4 flex flex-col items-center"
+                  : "py-4 px-6 text-center"
+              }`}
+              style={
+                plan.title === "Pro"
+                  ? {
+                      background:
+                        "linear-gradient(0deg, rgba(105, 39, 210, 0.20) -80.68%, rgba(43, 146, 249, 0.20) 100%)",
+                      width: "279px",
                     }
-                  >
-                    {plan.buttonText}
-                  </button>
-                </td>
-              ))}
-            </tr>
+                  : { width: "279px" }
+              }
+            >
+              {/* Title with Icon */}
+              <div className="inline-flex items-center space-x-2 mb-4">
+                <svg
+                  xmlns="http://www.w3.org/2000/svg"
+                  width="45"
+                  height="45"
+                  viewBox="0 0 45 45"
+                  fill="none"
+                >
+                  <rect
+                    x="0.749023"
+                    y="0.588867"
+                    width="43.5"
+                    height="43.5"
+                    rx="7.5"
+                    fill="#ECEBFF"
+                  />
+                </svg>
+                <span className="text-2xl font-bold">{plan.title}</span>
+              </div>
 
-            {/* Description Row */}
-            <tr>
-              <td className="py-4 px-6 font-medium w-1/3"></td>
-              {plans.map((plan, index) => (
-                <td key={index} className="py-4 px-6 w-1/3 text-gray-600">
-                  {plan.description}
-                </td>
-              ))}
-            </tr>
+              {/* Price */}
+              <div className="text-lg font-bold mb-4">{plan.price}</div>
 
-            {/* Features Row */}
-            <tr>
-              <td className="py-4 px-6 font-medium w-1/3">Suitable for</td>
-              {plans.map((plan, index) => (
-                <td key={index} className="py-4 px-6 w-1/3 text-gray-600">
-                  <div className="list-disc list-inside space-y-1">
-                    {plan.features.map((feature, i) => (
-                      <p key={i}>{feature}</p>
-                    ))}
-                  </div>
-                </td>
-              ))}
-            </tr>
-          </tbody>
-        </table>
+              {/* Button */}
+              <div className="flex justify-center mt-4">
+                <button
+                  className={`px-4 py-2 rounded-lg font-medium ${
+                    plan.highlight
+                      ? "text-white"
+                      : "bg-white text-purple-600 shadow-md"
+                  }`}
+                  style={
+                    plan.highlight
+                      ? {
+                          background:
+                            "linear-gradient(275deg, #A275DA 20.68%, #4141FA 100.98%)",
+                          boxShadow:
+                            "0px 4.5px 6px 0px var(--Miscellaneous-Floating-Tab---Text-Selected, #007AFF)",
+                        }
+                      : {}
+                  }
+                >
+                  {plan.buttonText}
+                </button>
+              </div>
+
+              {/* Description */}
+              <div className="text-base text-center font-semibold mt-4">
+                {plan.description}
+              </div>
+
+              {/* Features */}
+              <div className="text-sm mt-4 text-center">
+                {plan.features.map((feature, i) => (
+                  <p key={i}>{feature}</p>
+                ))}
+              </div>
+            </div>
+          ))}
+        </div>
       </div>
     </div>
   );

@@ -91,17 +91,21 @@ const TrustedBy = () => {
         </Marquee>
       </div>
 
-      <div className="text-center mt-20 mb-36">
+      <div
+        className="text-center flex justify-center items-center mt-20 mb-36"
+        style={{
+          boxShadow: "0px 4.5px 6px 0px rgba(0, 0, 0, 0.25);",
+        }}
+      >
         <button
-          className="md:w-72 px-6 py-2 rounded-2xl text-xl font-albert font-bold"
           style={{
             color: "transparent",
             background: "linear-gradient(0deg, #A275DA 0%, #4141FA 100%)",
             backgroundClip: "text",
             WebkitBackgroundClip: "text",
             WebkitTextFillColor: "transparent",
-            boxShadow: "0px 6px 8px 0px rgba(0, 0, 0, 0.25)",
           }}
+          className=" px-6 py-2 rounded-2xl text-xl font-albert font-bold text-white"
         >
           Get started Now →
         </button>

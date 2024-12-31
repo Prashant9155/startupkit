@@ -1,38 +1,33 @@
 import React from "react";
+import { Link } from "react-router-dom";
 import logo from "../../assets/logo.png";
+
 const Navbar = () => {
   return (
-    <nav className="bg-white mx-14 mt-6">
-      <div className=" flex justify-between items-center">
-        <div className="">
-          <img src={logo} className="h-9" />
+    <nav className="bg-white mx-14 mt-6 ">
+      <div className="flex justify-between items-center">
+        <div className="py-2">
+          <Link to="/">
+            <img src={logo} className="h-9 " alt="Logo" />
+          </Link>
         </div>
         <ul className="flex space-x-10 font-albert text-base text-black font-medium">
           <li>
-            <a href="/" className="hover:text-gray-200">
-              About us
-            </a>
+            <Link to="/">About us</Link>
           </li>
           <li>
-            <a href="/about" className="hover:text-gray-200">
-              Customers
-            </a>
+            <Link to="/about">Customers</Link>
           </li>
           <li>
-            <a href="/contact" className="hover:text-gray-200">
+            <Link to="/contact" className="">
               Case Studies
-            </a>
-          </li>
-
-          <li>
-            <a href="/contact" className="hover:text-gray-200">
-              Pricing
-            </a>
+            </Link>
           </li>
           <li>
-            <a href="/contact" className="hover:text-gray-200">
-              Blogs
-            </a>
+            <Link to="/pricing">Pricing</Link>
+          </li>
+          <li>
+            <Link to="/blogs">Blogs</Link>
           </li>
         </ul>
       </div>

@@ -13,17 +13,22 @@ import OurWorks from "../components/OurWork/OurWork";
 import OurToolkit from "../components/OurToolkit/OurToolkit";
 import Testimonials from "../components/Testimonials/Testimonials";
 import Princing from "../components/Princing/Princing";
+import CustomPlanCard from "../components/CustomPlan/CustomPlan";
+import Process from "../components/Process/Process";
+import AboutUs from "../components/AboutUs/AboutUs";
+import FAQ from "../components/FAQ/FAQ";
+import BookCall from "../components/BookCall/BookCall";
+import Footer from "../components/Footer/Footer";
 
 const Home = () => {
   return (
     <div>
-      <Header />
+      {/* <Header /> */}
       <div className="">
-        <Navbar />
-        <main className="mt-20">
+        <main className="mt-20 md:mt-6">
           <Intro />
           <Kits />
-          <TrustedBy />
+          {/* <TrustedBy />
           <Featured />
           <StartUpKit />
           <StartupIdeaUI />
@@ -33,6 +38,11 @@ const Home = () => {
           <OurToolkit />
           <Testimonials />
           <Princing />
+          <CustomPlanCard />
+          <Process />
+          <AboutUs />
+          <FAQ />
+          <BookCall /> */}
         </main>
       </div>
     </div>

@@ -6,6 +6,7 @@ import pitchToProductIcon from "../../assets/pitch-to-product.png";
 import mvpIcon from "../../assets/mvp-icon.png";
 import rocket from "../../assets/rocket.png";
 import paylaterIcon from "../../assets/paylater-icon.png";
+import reviewStar from "../../assets/reviewStar.png";
 
 const kitData = [
   {
@@ -41,11 +42,20 @@ const kitData = [
 ];
 
 const Kits = () => {
+  const settings = {
+    dots: true,
+    infinite: true,
+    speed: 500,
+    slidesToShow: 1,
+    slidesToScroll: 1,
+    autoplay: true,
+    autoplaySpeed: 3000,
+  };
   return (
-    <div className="mt-4 flex flex-col items-center text-center mx:20">
+    <div className="mt-4 flex md:flex-col flex-col-reverse items-center text-center mx:20">
       {/* Main Header */}
       <div className="relative mb-16">
-        <div
+        {/* <div
           className="bg-[#6927D2] py-1 px-4 flex items-center rounded-xl"
           style={{
             boxShadow: "0px 4px 4px 0px rgba(0, 0, 0, 0.25)",
@@ -56,10 +66,9 @@ const Kits = () => {
           <h2 className="font-medium text-white font-albert text-base max-w-3xl mx-auto">
             Your One-Stop Kit for MVP, Branding, and Social Media Success
           </h2>
-        </div>
+        </div> */}
 
-        {/* Left Arrow with MVP Icon */}
-        <div className="absolute -left-[15rem] top-[4.5rem] transform -translate-y-1/2 -translate-x-8 flex">
+        {/* <div className="absolute -left-[15rem] top-[4.5rem] transform -translate-y-1/2 -translate-x-8 flex">
           <div className="flex items-center">
             <div className="flex py-1 px-3 mr-2 items-center justify-start border-[1px] border-[#D9D9D9] bg-gradient-to-l from-[#A275DA] to-[#4141FA] rounded-[10px] shadow-[0px_4px_24px_0px_rgba(0,_0,_0,_0.25)] backdrop-blur-[8px]">
               <img src={mvpIcon} alt="MVP Icon" className="w-4 h-4 mr-2" />
@@ -69,10 +78,10 @@ const Kits = () => {
             </div>
             <img src={arrowLeft} alt="Arrow Left" className="w-[5rem]" />
           </div>
-        </div>
+        </div> */}
 
         {/* Right Arrow with Pay Later Icon */}
-        <div className="absolute -right-[15rem] top-[4.5rem] transform -translate-y-1/2 translate-x-8 flex items-center">
+        {/* <div className="absolute -right-[15rem] top-[4.5rem] transform -translate-y-1/2 translate-x-8 flex items-center">
           <img src={arrowRight} alt="Arrow Right" className="w-[5rem]" />
           <div className="flex items-center ml-2">
             <div className="flex py-1 px-3 items-center justify-start border-[1px] border-[#D9D9D9] bg-gradient-to-l from-[#A275DA] to-[#4141FA] rounded-[10px] shadow-[0px_4px_24px_0px_rgba(0,_0,_0,_0.25)] backdrop-blur-[8px]">
@@ -86,16 +95,16 @@ const Kits = () => {
               </span>
             </div>
           </div>
-        </div>
+        </div> */}
 
         {/* Down Arrow */}
-        <div className="absolute left-1/2 t-[5rem] bottom-[-4.5rem] transform -translate-x-1/2">
+        {/* <div className="absolute left-1/2 t-[5rem] bottom-[-4.5rem] transform -translate-x-1/2">
           <img src={arrowDown} alt="Arrow Down" className="w-6" />
-        </div>
+        </div> */}
       </div>
 
       {/* Sub-Headers */}
-      <div className="flex items-center justify-center w-full mt-[1rem] mx-auto mb-7">
+      {/* <div className="flex items-center justify-center w-full mt-[1rem] mx-auto mb-7">
         <div className="flex items-center">
           <div className="flex py-1 px-3 items-center justify-start border-[1px] border-[#D9D9D9] bg-gradient-to-l from-[#A275DA] to-[#4141FA] rounded-[10px] shadow-[0px_4px_24px_0px_rgba(0,_0,_0,_0.25)] backdrop-blur-[8px]">
             <img
@@ -108,7 +117,7 @@ const Kits = () => {
             </span>
           </div>
         </div>
-      </div>
+      </div> */}
 
       {/* Kits Section */}
       <div
@@ -135,33 +144,26 @@ const Kits = () => {
         ))}
       </div>
 
-      <div className="mt-8 text-center">
-        <div className="flex items-center justify-center mb-4 space-x-8">
+      <div className="md:mt-8 mt-1 text-center">
+        <div className="flex items-center justify-center md:mb-4 mb-2 space-x-8">
           <div>
             <p className="text-2xl font-bold text-black flex items-center space-x-2">
-              <span className="font-bold font-albert text-2xl">4.8</span>
+              <span className="font-bold font-albert md:text-2xl text-lg">
+                4.8
+              </span>
               <span>
-                <svg
-                  xmlns="http://www.w3.org/2000/svg"
-                  width="27"
-                  height="26"
-                  viewBox="0 0 27 26"
-                  fill="none"
-                >
-                  <path
-                    d="M25.6576 9.31822L18.1522 8.63012L15.186 1.61729C14.967 1.10206 14.4687 0.769531 13.9141 0.769531C13.3594 0.769531 12.8609 1.10206 12.6433 1.61729L9.67715 8.63012L2.17054 9.31822C1.62027 9.3695 1.1543 9.74591 0.982118 10.2766C0.810927 10.8082 0.969026 11.3913 1.3852 11.7599L7.0587 16.7838L5.38587 24.2241C5.26348 24.7712 5.47375 25.3369 5.92325 25.665C6.16486 25.8423 6.44872 25.9308 6.73358 25.9308C6.97836 25.9308 7.22335 25.8651 7.44215 25.7329L13.9141 21.825L20.3848 25.7329C20.8595 26.0194 21.4564 25.9931 21.9049 25.665C22.3544 25.3369 22.5647 24.7712 22.4423 24.2241L20.7695 16.7838L26.443 11.7599C26.8589 11.3913 27.0172 10.8094 26.846 10.2766C26.6748 9.7449 26.2079 9.3685 25.6576 9.31822Z"
-                    fill="#FFC947"
-                  />
-                </svg>
+                <img src={reviewStar} className="w-4 h-4 md:w-5 md:h-5" />
               </span>
             </p>
-            <p className="font-albert font-normal text-left mt-2 text-sm">
+            <p className="font-albert font-normal text-left mt-2 md:text-sm text-xs">
               Rating
             </p>
           </div>
           <div className="flex flex-col items-start space-y-2">
             <div className="flex items-center space-x-4">
-              <p className="text-2xl font-bold text-black font-albert">25+</p>
+              <p className="md:text-2xl text-lg font-bold text-black font-albert">
+                25+
+              </p>
               <div className="flex items-center">
                 <div className="relative flex">
                   <img
@@ -185,13 +187,13 @@ const Kits = () => {
                 </div>
               </div>
             </div>
-            <p className=" text-sm font-normal font-albert">
+            <p className=" md:text-sm text-xs font-normal font-albert">
               Satisfied Start-Ups
             </p>
           </div>
         </div>
         <button
-          className="bg-black rounded-lg text-white px-6 py-3 text-base font-albert font-semibold"
+          className="bg-black rounded-lg text-white md:px-6 px-4 md:py-3 py-2 md:text-base text-xs font-albert font-semibold"
           style={{ boxShadow: "0px 4px 4px 0px rgba(0, 0, 0, 0.25)" }}
         >
           Count Me In — Let’s Talk

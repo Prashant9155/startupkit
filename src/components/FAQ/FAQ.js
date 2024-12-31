@@ -1,0 +1,86 @@
+import React, { useState } from "react";
+
+const FAQ = () => {
+  const faqData = [
+    {
+      question: "How long until we deliver your first blog post?",
+      answer:
+        "Typically less than one week after the order. Fast and on-time, like life.",
+    },
+    {
+      question: "How much does the service cost?",
+      answer:
+        "Pricing depends on the package you select. Contact us for details.",
+    },
+    {
+      question: "Can we cancel the subscription anytime?",
+      answer: "Yes, our service is flexible with no cancellation fees.",
+    },
+    {
+      question: "Do you offer custom blog content?",
+      answer: "Yes, we tailor content to fit your brand's voice and tone.",
+    },
+  ];
+
+  // Set the initial active index to 0 to expand the first question
+  const [activeIndex, setActiveIndex] = useState(0);
+
+  const toggleFAQ = (index) => {
+    setActiveIndex(activeIndex === index ? null : index);
+  };
+
+  return (
+    <div className="mx-60 mt-36">
+      <h2 className="text-4xl font-bold font-albert text-center mb-8">
+        Frequently Asked Questions
+      </h2>
+      <div className="grid grid-cols-1 md:grid-cols-1 gap-4">
+        {faqData.map((faq, index) => (
+          <div
+            key={index}
+            style={{
+              boxShadow:
+                " 0px 18.417px 24.556px -11.05px rgba(149, 149, 149, 0.25)",
+              position: "relative", // Keep the structure in place
+            }}
+            className={`p-8 ${
+              activeIndex === index ? "bg-purple-50" : "bg-white"
+            }`}
+          >
+            <div
+              className="flex items-center cursor-pointer"
+              onClick={() => toggleFAQ(index)}
+            >
+              <span
+                className={`text-xl ${
+                  activeIndex === index ? "text-[#363049]" : "text-gray-500"
+                } mr-11`}
+              >
+                {activeIndex === index ? "-" : "+"}
+              </span>
+              <h3 className="text-lg font-semibold font-albert">
+                {faq.question}
+              </h3>
+            </div>
+            <div
+              className={`overflow-hidden transition-all duration-300 ease-in-out`}
+              style={{
+                maxHeight: activeIndex === index ? "500px" : "0", // Control the expansion
+                paddingTop: activeIndex === index ? "16px" : "0", // Add space for smooth appearance
+                paddingBottom: activeIndex === index ? "16px" : "0",
+              }}
+            >
+              {activeIndex === index && (
+                <p className="ml-14 text-sm text-[#363049] font-normal font-inter">
+                  {faq.answer}
+                </p>
+              )}
+            </div>
+          </div>
+        ))}
+      </div>
+    </div>
+  );
+};
+
+export default FAQ;

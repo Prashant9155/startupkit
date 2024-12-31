@@ -4,8 +4,10 @@ module.exports = {
   theme: {
     extend: {
       fontFamily: {
-        albert: ['"Albert Sans"', "sans-serif"],
-        montserrat: ['"Montserrat"', "sans-serif"],
+        albert: ["Albert Sans", "sans-serif"],
+        montserrat: ["Montserrat", "sans-serif"],
+        inter: ["Inter", "serif"],
+        raleway: ["Raleway", "serif"],
       },
     },
   },

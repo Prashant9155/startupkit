@@ -1,5 +1,9 @@
-import React from "react";
-import elem from "../../assets/elem.png";
+import React, { useState } from "react";
+import elem1 from "../../assets/elem.png";
+import elem2 from "../../assets/elem.png";
+import elem3 from "../../assets/elem.png";
+import elem4 from "../../assets/elem.png";
+
 const workData = {
   title: "Our works",
   subtitle: "How Indic Startupkit Worked",
@@ -7,21 +11,60 @@ const workData = {
     "Indic Lancers: Crafting Digital Brilliance, Where Innovation Meets Expertise.",
     "Elevate Your Web, App, And Game Experiences With Our Design Finesse And Deep Tech Solutions. Seamless.",
   ],
-  stats: [
+  partners: ["Stuffin", "Stuff2", "Stuff3", "Stuff5"],
+  content: [
     {
-      number: "100+",
-      description: "Active clients, including Fortune 500 companies",
+      stats: [
+        {
+          number: "100+",
+          description: "Clients including Fortune 500 companies",
+        },
+        { number: "50+", description: "Completed projects with excellence" },
+      ],
+      description:
+        "Partner Stuffin: Driving Innovation and Delivering Excellence.",
+      image: elem1,
+      techStack: ["Figma", "React", "Node.js"],
     },
     {
-      number: "20+",
-      description: "Active clients, including Fortune 500 companies",
+      stats: [
+        { number: "200+", description: "Products launched successfully" },
+        { number: "80+", description: "Clients globally recognized" },
+      ],
+      description: "Partner Stuff2: Empowering Creativity and Growth.",
+      image: elem2,
+      techStack: ["Angular", "Express.js", "MongoDB"],
+    },
+    {
+      stats: [
+        { number: "300+", description: "Apps developed and deployed" },
+        { number: "120+", description: "Satisfied enterprise clients" },
+      ],
+      description: "Partner Stuff3: Innovating with Precision and Dedication.",
+      image: elem3,
+      techStack: ["Vue.js", "Laravel", "MySQL"],
+    },
+    {
+      stats: [
+        { number: "400+", description: "Games published worldwide" },
+        { number: "150+", description: "Top industry collaborations" },
+      ],
+      description: "Partner Stuff5: Crafting Engaging Experiences Globally.",
+      image: elem4,
+      techStack: ["Unity", "C#", "Blender"],
     },
   ],
-  techStack: ["Figma", "React", "Node.js"],
-  partners: ["Stuffin", "Stuffin", "Stuffin", "Stuffin"],
 };
 
 const OurWorks = () => {
+  const [activeTab, setActiveTab] = useState(0);
+
+  const handleTabClick = (index) => {
+    setActiveTab(index);
+  };
+
+  const currentContent = workData.content[activeTab];
+
   return (
     <div className="mx-24">
       {/* Title Section */}
@@ -30,7 +73,7 @@ const OurWorks = () => {
           {workData.title}
         </h1>
         <h2
-          className="text-xl font-bold font-albert  mt-3"
+          className="text-xl font-bold font-albert mt-3"
           style={{
             color: "transparent",
             background: "linear-gradient(0deg, #A275DA 0%, #4141FA 100%)",
@@ -42,11 +85,8 @@ const OurWorks = () => {
           {workData.subtitle}
         </h2>
         <p className="mt-4 text-xl font-albert font-normal">
-          Indic Lancers: Crafting Digital Brilliance, Where Innovation Meets{" "}
-          <br />
-          Expertise. <span className=" text-[#6927D2]">Elevate Your Web</span> ,
-          App, And Game Experiences With <br /> Our Design Finesse And Deep Tech
-          Solutions. Seamless{" "}
+          {workData.description[0]} <br />
+          <span className="text-[#6927D2]">{workData.description[1]}</span>
         </p>
         <button
           style={{
@@ -62,11 +102,11 @@ const OurWorks = () => {
       {/* Stats and Image Section */}
       <div className="mt-12 grid grid-cols-1 lg:grid-cols-3 gap-10">
         {/* Stats Section */}
-        <div className="space-y-24">
-          {workData.stats.map((stat, index) => (
-            <div key={index} className="">
+        <div className="space-y-24 transition-opacity duration-500 ease-in-out">
+          {currentContent.stats.map((stat, index) => (
+            <div key={index}>
               <h3 className="text-2xl font-medium mb-4">{stat.number}</h3>
-              <p className="text-sm font-albert font-normal  ">
+              <p className="text-sm font-albert font-normal">
                 {stat.description}
               </p>
             </div>
@@ -74,7 +114,7 @@ const OurWorks = () => {
           <div>
             <h3 className="font-bold text-xs mb-2">Tech Stack</h3>
             <ul className="flex flex-col text-gray-700">
-              {workData.techStack.map((tech, index) => (
+              {currentContent.techStack.map((tech, index) => (
                 <li key={index} className=" py-1 px-3 text-xs">
                   {tech}
                 </li>
@@ -84,39 +124,40 @@ const OurWorks = () => {
         </div>
 
         {/* Image Section */}
-        <div className="col-span-2 relative">
+        <div className="col-span-2 relative group overflow-hidden">
           {/* Gradient Overlay */}
           <div className="absolute inset-0 bg-gradient-to-t from-purple-700/60 to-black/10 z-10"></div>
 
-          {/* Image */}
+          {/* Image with hover effect */}
           <img
-            src={elem}
-            alt="Work Example"
-            className="md:h-full md:w-[834px]"
+            src={currentContent.image}
+            alt={`Partner ${workData.partners[activeTab]}`}
+            className="md:h-full md:w-[834px] object-cover transition-transform duration-500 ease-in-out group-hover:scale-105"
           />
 
           {/* Text at Bottom Right */}
-          <div className="absolute bottom-4 left-4 z-20">
-            <p className="text-white font-bold">
-              Learn why Olympiad chose Indiclancers
+          <div className="absolute bottom-4 left-4 z-20 transition-all duration-500 ease-in-out group-hover:bottom-10">
+            <p className="text-white font-bold">{currentContent.description}</p>
+            <p className="text-white opacity-0 group-hover:opacity-100">
+              Read More ›
             </p>
-            <p className="text-white">Read More ›</p>
           </div>
         </div>
       </div>
 
-      {/* Partners Section */}
-      <div className="mt-16 mb-36">
-        <div className="flex  justify-between">
-          {workData.partners.map((partner, index) => (
-            <div
-              key={index}
-              className="text-center text-[#03736D] text-lg font-semibold"
-            >
-              {partner}
-            </div>
-          ))}
-        </div>
+      {/* Partners Tabs */}
+      <div className="mt-16 mb-36 flex justify-between">
+        {workData.partners.map((partner, index) => (
+          <div
+            key={index}
+            onClick={() => handleTabClick(index)}
+            className={`cursor-pointer text-lg font-semibold ${
+              activeTab === index ? "text-[#03736D]" : "text-gray-400"
+            } transition duration-300`}
+          >
+            {partner}
+          </div>
+        ))}
       </div>
     </div>
   );
