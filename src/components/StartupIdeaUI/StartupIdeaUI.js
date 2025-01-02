@@ -4,12 +4,14 @@ import womanImage from "../../assets/bg.png";
 
 const StartupIdeaUI = () => {
   return (
-    <div className="flex flex-col mx-20">
+    <div className="flex flex-col md:mx-20 mx-3">
       {/* Heading Section */}
-      <div className="text-center mb-20">
-        <h1 className="text-4xl font-bold font-albert mb-4">Hey!</h1>
+      <div className="text-center md:mb-20 mb-8">
+        <h1 className="md:text-4xl text-xl font-bold font-albert md:mb-4 mb-2">
+          Hey!
+        </h1>
         <p
-          className="text-2xl font-bold font-albert"
+          className="md:text-2xl text-sm font-bold font-albert"
           style={{
             color: "transparent",
             background: "linear-gradient(0deg, #A275DA 0%, #4141FA 100%)",
@@ -29,17 +31,13 @@ const StartupIdeaUI = () => {
           <img
             src={womanImage}
             alt="Woman holding a chart"
-            className="w-80 lg:w-60 h-[300px] rounded-lg"
+            className="w-40 h-52 md:w-60 md:h-[300px] rounded-lg"
           />
         </div>
 
-        {/* Right Section */}
         <div className="relative flex flex-col items-center">
-          {/* Cards Layout */}
           <div className="grid grid-cols-2 gap-5 lg:gap-8">
-            {/* Top Left */}
-            <div className="relative w-[328px] h-56 p-6 flex flex-col justify-end">
-              {/* Gradient Background */}
+            <div className="relative w-40 h-36 md:w-[328px] md:h-56 p-6 flex flex-col justify-end">
               <div
                 className="absolute top-0 left-0 w-full h-full  grid grid-cols-2 grid-rows-2 rounded-3xl "
                 style={{
@@ -49,27 +47,21 @@ const StartupIdeaUI = () => {
                   backdropFilter: "blur(5px)",
                 }}
               >
-                {/* Top-Left Square (Missing) */}
-                <div className="bg-white rounded-br-3xl"></div>
-                {/* Top-Right Square */}
+                <div className="bg-white rounded-br-3xl  "></div>
                 <div className="rounded-tl-3xl"></div>
-                {/* Bottom-Left Square */}
-                <div className=""></div>
-                {/* Bottom-Right Square */}
+                <div className=" rounded- "></div>
                 <div className=""></div>
               </div>
 
-              {/* Content */}
-              <div className="absolute bottom-[1.2rem] left-0 w-full grid grid-cols-2 gap-2 z-10">
+              <div className="absolute bottom-[1.2rem]  left-0 w-full  grid grid-cols-2 gap-2 z-10">
                 <div></div>
                 <div></div>
 
-                {/* Content over Bottom Squares */}
-                <div className="col-span-2 flex flex-col justify-center items-center">
-                  <h2 className="text-center uppercase font-semibold font-albert text-sm text-black mb-2">
-                    Budget <br /> Constraint
+                <div className="col-span-2 flex  md:pt-0  flex-col justify-center md:items-center items-end px-2 pt-3 ">
+                  <h2 className="text-center  uppercase font-semibold font-albert md:text-sm text-[10px] text-black mb-2">
+                    Budget <br className="hidden md:block" /> Constraint
                   </h2>
-                  <p className="text-center font-albert font-medium text-black text-xs">
+                  <p className="text-center font-albert font-medium text-black md:text-xs text-[8px]">
                     Facing budget constraints and <br /> don’t want to pay
                     everything?
                   </p>
@@ -77,9 +69,7 @@ const StartupIdeaUI = () => {
               </div>
             </div>
 
-            {/* Top Right */}
-            <div className="relative w-[328px] h-56 p-6 flex flex-col justify-end">
-              {/* Gradient Background */}
+            <div className="relative w-40 h-36 md:w-[328px] md:h-56 p-6 flex flex-col justify-end mb-16 md:mb-3 ">
               <div
                 className="absolute top-0 left-0 w-full h-full  grid grid-cols-2 grid-rows-2 rounded-3xl "
                 style={{
@@ -89,36 +79,28 @@ const StartupIdeaUI = () => {
                   backdropFilter: "blur(5px)",
                 }}
               >
-                {/* Top-Left Square (Missing) */}
                 <div className=""></div>
-                {/* Top-Right Square */}
                 <div className="bg-white rounded-bl-3xl "></div>
-                {/* Bottom-Left Square */}
                 <div className=""></div>
-                {/* Bottom-Right Square */}
                 <div className=""></div>
               </div>
 
-              {/* Content */}
               <div className="absolute bottom-[1.2rem] left-0 w-full grid grid-cols-2 gap-2 z-10">
                 <div></div>
                 <div></div>
 
-                {/* Content over Bottom Squares */}
-                <div className="col-span-2 flex flex-col justify-center items-center">
-                  <h2 className="text-center uppercase font-semibold font-albert text-sm text-black mb-2">
-                    mvp <br /> problem
+                <div className="col-span-2 flex flex-col justify-center items-start md:items-center px-2 pt-3">
+                  <h2 className="text-center uppercase font-semibold font-albert md:text-sm text-[10px] text-black mb-2">
+                    mvp <br className="hidden md:block" /> problem
                   </h2>
-                  <p className="text-center font-albert font-medium text-black text-xs">
+                  <p className="text-center font-albert font-medium text-black md:text-xs text-[8px]">
                     Facing budget constraints and <br /> don’t want to pay
                     everything?
                   </p>
                 </div>
               </div>
             </div>
-            {/* Bottom Left */}
-            <div className="relative w-[328px] h-56 p-6 flex flex-col justify-end">
-              {/* Gradient Background */}
+            <div className="relative w-40 h-36 md:w-[328px] md:h-56 p-6 flex flex-col justify-end">
               <div
                 className="absolute top-0 left-0 w-full h-full  grid grid-cols-2 grid-rows-2 rounded-3xl "
                 style={{
@@ -128,36 +110,28 @@ const StartupIdeaUI = () => {
                   backdropFilter: "blur(5px)",
                 }}
               >
-                {/* Top-Left Square (Missing) */}
-                <div className="bg-white rounded-br-3xl"></div>
-                {/* Top-Right Square */}
+                <div className="bg-white rounded-br-3xl "></div>
                 <div className=""></div>
-                {/* Bottom-Left Square */}
                 <div className=""></div>
-                {/* Bottom-Right Square */}
                 <div className=""></div>
               </div>
 
-              {/* Content */}
               <div className="absolute bottom-[1.2rem] left-0 w-full grid grid-cols-2 gap-2 z-10">
                 <div></div>
                 <div></div>
 
-                {/* Content over Bottom Squares */}
-                <div className="col-span-2 flex flex-col justify-center items-center">
-                  <h2 className="text-center uppercase font-semibold font-albert text-sm text-black mb-2">
-                    Budget <br /> Constraint
+                <div className="col-span-2 flex flex-col justify-center md:items-center items-end px-2 pt-3">
+                  <h2 className="text-center uppercase font-semibold font-albert md:text-sm text-[10px] text-black mb-2">
+                    Budget <br className="hidden md:block" /> Constraint
                   </h2>
-                  <p className="text-center font-albert font-medium text-black text-xs">
+                  <p className="text-center font-albert font-medium text-black md:text-xs text-[8px]">
                     Facing budget constraints and <br /> don’t want to pay
                     everything?
                   </p>
                 </div>
               </div>
             </div>
-            {/* Bottom Right */}
-            <div className="relative w-[328px] h-56 p-6 flex flex-col justify-end">
-              {/* Gradient Background */}
+            <div className="relative w-40 h-36 md:w-[328px] md:h-56 p-6 flex flex-col justify-end">
               <div
                 className="absolute top-0 left-0 w-full h-full  grid grid-cols-2 grid-rows-2 rounded-3xl "
                 style={{
@@ -167,27 +141,21 @@ const StartupIdeaUI = () => {
                   backdropFilter: "blur(5px)",
                 }}
               >
-                {/* Top-Left Square (Missing) */}
                 <div className=""></div>
-                {/* Top-Right Square */}
                 <div className="bg-white rounded-bl-3xl"></div>
-                {/* Bottom-Left Square */}
                 <div className=""></div>
-                {/* Bottom-Right Square */}
                 <div className=""></div>
               </div>
 
-              {/* Content */}
               <div className="absolute bottom-[1.2rem] left-0 w-full grid grid-cols-2 gap-2 z-10">
                 <div></div>
                 <div></div>
 
-                {/* Content over Bottom Squares */}
-                <div className="col-span-2 flex flex-col justify-center items-center">
-                  <h2 className="text-center uppercase font-semibold font-albert text-sm text-black mb-2">
-                    Budget <br /> Constraint
+                <div className="col-span-2 flex flex-col justify-center items-start md:items-center px-2 pt-3">
+                  <h2 className="text-center uppercase font-semibold font-albert md:text-sm text-[10px] text-black mb-2">
+                    Budget <br className="hidden md:block" /> Constraint
                   </h2>
-                  <p className="text-center font-albert font-medium text-black text-xs">
+                  <p className="text-center font-albert font-medium text-black md:text-xs text-[8px]">
                     Facing budget constraints and <br /> don’t want to pay
                     everything?
                   </p>
@@ -195,22 +163,21 @@ const StartupIdeaUI = () => {
               </div>
             </div>
           </div>
-          <div className="mt-12 flex ">
+          <div className="md:mt-12 mt-10 flex mx-10 md:mx-0 ">
             <button
               style={{
                 background:
                   "linear-gradient(273deg, #A275DA 4.61%, #4141FA 96.42%)",
               }}
-              className=" text-base font-albert font-bold text-white py-3 px-6 rounded-lg  "
+              className="text-[10px] md:text-base font-albert font-bold text-white py-3 md:px-6 px-3 rounded-lg  "
             >
               Let’s Solve This Together—Schedule a Free Consultation
             </button>
           </div>
-          {/* Question Mark */}
           <img
             src={questionImage}
             alt="Question Mark"
-            className="absolute top-[15rem] left-1/2 transform -translate-x-1/2 -translate-y-1/2 w-40 h-60"
+            className="absolute md:top-[15rem] top-[7rem] md:left-1/2 transform md:-translate-x-1/2 md:-translate-y-1/2 md:w-40 md:h-60 w-28 h-44"
           />
         </div>
       </div>

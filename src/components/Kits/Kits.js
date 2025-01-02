@@ -1,4 +1,5 @@
 import React from "react";
+import Slider from "react-slick";
 import arrowLeft from "../../assets/leftArrow.png";
 import arrowRight from "../../assets/rightArrow.png";
 import arrowDown from "../../assets/downArrow.png";
@@ -11,7 +12,7 @@ import reviewStar from "../../assets/reviewStar.png";
 const kitData = [
   {
     title: "Brand Kit",
-    bgColor: "bg-purple-100",
+    // bgColor: "bg-purple-100",
     description: {
       whatItDoes:
         "Complete brand setup with logo, UI/UX design, and brand guidelines.",
@@ -21,7 +22,7 @@ const kitData = [
   },
   {
     title: "Tech Kit",
-    bgColor: "bg-gray-100",
+    // bgColor: "bg-gray-100",
     description: {
       whatItDoes:
         "Develop your app or website, delivering a functional MVP in 45-90 days.",
@@ -31,7 +32,7 @@ const kitData = [
   },
   {
     title: "Social Media Kit",
-    bgColor: "bg-gray-100",
+    // bgColor: "bg-gray-100",
     description: {
       whatItDoes:
         "Optimized social profiles, content templates, and an actionable social media plan.",
@@ -50,25 +51,35 @@ const Kits = () => {
     slidesToScroll: 1,
     autoplay: true,
     autoplaySpeed: 3000,
+    arrows: false,
+    // customPaging: () => (
+    //   <div className="w-4 h-4 bg-gray-300 rounded-full mx-1 cursor-pointer transition-all duration-300"></div>
+    // ),
+    // appendDots: (dots) => (
+    //   <div className="flex justify-center mt-4">
+    //     <ul className="flex space-x-2">{dots}</ul>
+    //   </div>
+    // ),
   };
+
   return (
     <div className="mt-4 flex md:flex-col flex-col-reverse items-center text-center mx:20">
       {/* Main Header */}
       <div className="relative mb-16">
-        {/* <div
-          className="bg-[#6927D2] py-1 px-4 flex items-center rounded-xl"
+        <div
+          className="bg-[#6927D2] py-2 px-4 mt-10 md:mt-0 flex items-center rounded-lg"
           style={{
             boxShadow: "0px 4px 4px 0px rgba(0, 0, 0, 0.25)",
           }}
         >
           <img src={rocket} alt="MVP Icon" className="w-4 h-4 mr-2" />
 
-          <h2 className="font-medium text-white font-albert text-base max-w-3xl mx-auto">
+          <h2 className="font-medium text-white font-albert md:text-base text-[10px] max-w-3xl mx-auto">
             Your One-Stop Kit for MVP, Branding, and Social Media Success
           </h2>
-        </div> */}
+        </div>
 
-        {/* <div className="absolute -left-[15rem] top-[4.5rem] transform -translate-y-1/2 -translate-x-8 flex">
+        {/* <div className="absolute -left-[15rem] top-[4.5rem] transform md:-translate-y-1/2 translate-y-5 translate-x-20 md:-translate-x-8 flex">
           <div className="flex items-center">
             <div className="flex py-1 px-3 mr-2 items-center justify-start border-[1px] border-[#D9D9D9] bg-gradient-to-l from-[#A275DA] to-[#4141FA] rounded-[10px] shadow-[0px_4px_24px_0px_rgba(0,_0,_0,_0.25)] backdrop-blur-[8px]">
               <img src={mvpIcon} alt="MVP Icon" className="w-4 h-4 mr-2" />
@@ -76,7 +87,11 @@ const Kits = () => {
                 MVP in 15-45 Days
               </span>
             </div>
-            <img src={arrowLeft} alt="Arrow Left" className="w-[5rem]" />
+            <img
+              src={arrowLeft}
+              alt="Arrow Left"
+              className="w-[5rem] -rotate-[36deg] md:rotate-0"
+            />
           </div>
         </div> */}
 
@@ -96,7 +111,6 @@ const Kits = () => {
             </div>
           </div>
         </div> */}
-
         {/* Down Arrow */}
         {/* <div className="absolute left-1/2 t-[5rem] bottom-[-4.5rem] transform -translate-x-1/2">
           <img src={arrowDown} alt="Arrow Down" className="w-6" />
@@ -104,7 +118,7 @@ const Kits = () => {
       </div>
 
       {/* Sub-Headers */}
-      {/* <div className="flex items-center justify-center w-full mt-[1rem] mx-auto mb-7">
+      {/* <div className="flex items-center justify-center w-full md:mt-[1rem] mt-5  mx-auto mb-7">
         <div className="flex items-center">
           <div className="flex py-1 px-3 items-center justify-start border-[1px] border-[#D9D9D9] bg-gradient-to-l from-[#A275DA] to-[#4141FA] rounded-[10px] shadow-[0px_4px_24px_0px_rgba(0,_0,_0,_0.25)] backdrop-blur-[8px]">
             <img
@@ -124,10 +138,11 @@ const Kits = () => {
         style={{ filter: "drop-shadow(0px 4.5px 0px rgba(0, 0, 0, 0.20))" }}
         className="grid grid-cols-1 sm:grid-cols-3 gap-12"
       >
+        {/* <div className=""> */}
         {kitData.map((kit, index) => (
           <div
             key={index}
-            className={`${kit.bgColor} pb-4 pt-5 px-4  w-[238px]  text-center rounded-tl-[30px] rounded-tr-[30px] rounded-br-[30px] rounded-bl-[30px]`}
+            className={`bg-[#F3EBFF] hidden md:block  pb-4 pt-5 px-4  w-[238px]  text-center rounded-tl-[30px] rounded-tr-[30px] rounded-br-[30px] rounded-bl-[30px]`}
           >
             <h3 className="text-2xl font-bold font-albert mb-4  mt-3">
               {kit.title}
@@ -142,6 +157,33 @@ const Kits = () => {
             </p>
           </div>
         ))}
+        {/* </div> */}
+
+        {/* Carousel for smaller devices */}
+        <div className="block md:hidden mt-6 mx-16">
+          <Slider {...settings}>
+            {kitData.map((kit, index) => (
+              <div
+                key={index}
+                className="bg-[#F3EBFF] h-52 pb-4 pt-5 px-4 w-full text-center rounded-[30px]"
+              >
+                <h3 className="text-xl font-bold mb-3 mt-3">{kit.title}</h3>
+                <p className="text-xs mb-6">
+                  <strong className="font-bold">What It Does:</strong>{" "}
+                  <span className="font-light">
+                    {kit.description.whatItDoes}
+                  </span>
+                </p>
+                <p className="text-xs">
+                  <strong className="font-bold">How It Helps:</strong>{" "}
+                  <span className="font-light">
+                    {kit.description.howItHelps}
+                  </span>
+                </p>
+              </div>
+            ))}
+          </Slider>
+        </div>
       </div>
 
       <div className="md:mt-8 mt-1 text-center">
@@ -204,7 +246,3 @@ const Kits = () => {
 };
 
 export default Kits;
-
-{
-  /* <p className="text-gray-600 text-sm">Satisfied Start-Ups</p> */
-}

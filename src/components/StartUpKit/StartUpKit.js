@@ -127,19 +127,19 @@ const StartUpKit = () => {
   };
 
   return (
-    <div className="mx-10 mt-32 mb-36 space-y-16">
-      <div className="text-center">
-        <h1 className="text-4xl font-bold font-albert mb-3">
+    <div className="md:mx-10 mx-3 md:mt-32 mt-20 mb-36 space-y-16">
+      <div className="text-center flex justify-center items-center flex-col">
+        <h1 className="md:text-4xl text-xl font-bold font-albert md:mb-3 mb-2">
           Indic StartUp Kit:
         </h1>
-        <h2 className="text-2xl font-bold bg-clip-text text-transparent bg-gradient-to-r from-purple-500 to-blue-500">
+        <h2 className="md:text-2xl text-center text-sm font-bold bg-clip-text text-transparent bg-gradient-to-r from-purple-500 to-blue-500">
           Your Complete Solution to Launch, Brand, and Scale
         </h2>
       </div>
 
-      <div className="grid grid-cols-[420px,1fr,1fr] gap-x-7 gap-y-4">
-        {/* First Column */}
-        <div className="space-y-4">
+      {/* <div className="grid grid-cols-[420px,1fr,1fr] gap-x-7 gap-y-4"> */}
+      {/* First Column */}
+      {/* <div className="space-y-4">
           {kits.map((kit, index) => (
             <div
               key={index}
@@ -178,9 +178,9 @@ const StartUpKit = () => {
               </p>
             </div>
           ))}
-        </div>
-        {/* Second Column */}
-        <div className="bg-[#EFF0E9] rounded-lg px-7 py-7">
+        </div> */}
+      {/* Second Column */}
+      {/* <div className="bg-[#EFF0E9] rounded-lg px-7 py-7">
           <h3 className="text-lg font-albert mb-6 text-[#6927D2] font-medium">
             Our Offerings
           </h3>
@@ -202,11 +202,10 @@ const StartUpKit = () => {
               </li>
             ))}
           </ul>
-        </div>
-        {/* Third Column */}
-        <div className="bg-[#EFF0E9] rounded-lg relative flex justify-center items-center p-5">
-          {/* Top logo */}
-          {activeKit.title === "Tech Kit" && (
+        </div> */}
+      {/* Third Column */}
+      {/* <div className="bg-[#EFF0E9] rounded-lg relative flex justify-center items-center p-5"> */}
+      {/* {activeKit.title === "Tech Kit" && (
             <div
               className="absolute top-[-20px] left-[0rem] w-[200px] h-[150px]"
               style={{
@@ -215,10 +214,10 @@ const StartUpKit = () => {
                 backgroundPosition: "center",
               }}
             ></div>
-          )}
+          )} */}
 
-          {/* Left logo */}
-          {activeKit.title === "Tech Kit" && (
+      {/* Left logo */}
+      {/* {activeKit.title === "Tech Kit" && (
             <div
               className="absolute top-[60px] right-[-40px] w-[150px] h-[150px] rounded-full"
               style={{
@@ -227,11 +226,10 @@ const StartUpKit = () => {
                 backgroundPosition: "center",
               }}
             ></div>
-          )}
+          )} */}
 
-          {/* Main content */}
-          <div className="relative flex flex-col items-center">
-            {/* Dashboard Image - Only for Tech Kit */}
+      {/* Main content */}
+      {/* <div className="relative flex flex-col items-center">
             {activeKit.title === "Tech Kit" && (
               <div className="relative">
                 <img
@@ -245,10 +243,8 @@ const StartUpKit = () => {
               </div>
             )}
 
-            {/* Website and App Images - Only for Tech Kit */}
             {activeKit.title === "Tech Kit" && (
               <div className="relative w-full">
-                {/* App */}
                 <div className="absolute top-[50%] left-[20%] translate-x-[-50%] translate-y-[-50%]">
                   <img
                     src={appImage}
@@ -260,7 +256,6 @@ const StartUpKit = () => {
                   </span>
                 </div>
 
-                {/* Website */}
                 <div className="absolute top-[50%] w-[206px] left-[70%] translate-x-[-50%] translate-y-[-50%]">
                   <img
                     src={websiteImage}
@@ -271,14 +266,13 @@ const StartUpKit = () => {
               </div>
             )}
 
-            {/* Conditional Content Based on Active Kit */}
             {activeKit.title === "Brand Kit" && (
               <div className="">
                 <div className="mt-2">
                   <img
                     src={brandKitImage}
                     alt="Brand Kit Special Features"
-                    className="mx-auto" // You can adjust the styling as needed
+                    className="mx-auto"
                   />
                 </div>
               </div>
@@ -295,10 +289,10 @@ const StartUpKit = () => {
                 </p>
               </div>
             )}
-          </div>
-        </div>
-      </div>
+          </div> */}
     </div>
+    // </div>
+    // </div>
   );
 };
 

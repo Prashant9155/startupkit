@@ -66,14 +66,14 @@ const OurWorks = () => {
   const currentContent = workData.content[activeTab];
 
   return (
-    <div className="mx-24">
+    <div className="md:mx-24 mx-8">
       {/* Title Section */}
       <div>
-        <h1 className="text-4xl font-bold text-black font-albert">
+        <h1 className="md:text-4xl text-xl font-bold text-black font-albert">
           {workData.title}
         </h1>
         <h2
-          className="text-xl font-bold font-albert mt-3"
+          className="md:text-xl text-sm font-bold font-albert md:mt-3 mt-2"
           style={{
             color: "transparent",
             background: "linear-gradient(0deg, #A275DA 0%, #4141FA 100%)",
@@ -84,25 +84,25 @@ const OurWorks = () => {
         >
           {workData.subtitle}
         </h2>
-        <p className="mt-4 text-xl font-albert font-normal">
-          {workData.description[0]} <br />
-          <span className="text-[#6927D2]">{workData.description[1]}</span>
+        <p className="md:mt-4 mt-5 md:text-xl text-xs font-albert font-normal">
+          {workData.description[0]} <br className="hidden md:block" />
+          <span className="">{workData.description[1]}</span>
         </p>
         <button
           style={{
             background:
               "linear-gradient(273deg, #A275DA 4.61%, #4141FA 96.42%)",
           }}
-          className="mt-8 py-3 md:w-60 px-3 text-sm font-bold font-albert text-white rounded-lg"
+          className="md:mt-8 mt-5 py-3 md:w-60 px-3 md:text-sm text-xs font-bold font-albert text-white rounded-lg"
         >
           Let’s Solve This Together
         </button>
       </div>
 
       {/* Stats and Image Section */}
-      <div className="mt-12 grid grid-cols-1 lg:grid-cols-3 gap-10">
+      <div className="md:mt-12 mt-11 grid grid-cols-1 lg:grid-cols-3 gap-10">
         {/* Stats Section */}
-        <div className="space-y-24 transition-opacity duration-500 ease-in-out">
+        <div className="md:space-y-24 space-y-10 transition-opacity duration-500 ease-in-out">
           {currentContent.stats.map((stat, index) => (
             <div key={index}>
               <h3 className="text-2xl font-medium mb-4">{stat.number}</h3>
@@ -115,7 +115,7 @@ const OurWorks = () => {
             <h3 className="font-bold text-xs mb-2">Tech Stack</h3>
             <ul className="flex flex-col text-gray-700">
               {currentContent.techStack.map((tech, index) => (
-                <li key={index} className=" py-1 px-3 text-xs">
+                <li key={index} className=" py-1 md:px-3 text-xs">
                   {tech}
                 </li>
               ))}

@@ -23,12 +23,11 @@ import Footer from "../components/Footer/Footer";
 const Home = () => {
   return (
     <div>
-      {/* <Header /> */}
       <div className="">
         <main className="mt-20 md:mt-6">
           <Intro />
           <Kits />
-          {/* <TrustedBy />
+          <TrustedBy />
           <Featured />
           <StartUpKit />
           <StartupIdeaUI />
@@ -36,7 +35,7 @@ const Home = () => {
           <Industries />
           <OurWorks />
           <OurToolkit />
-          <Testimonials />
+          {/* <Testimonials />
           <Princing />
           <CustomPlanCard />
           <Process />

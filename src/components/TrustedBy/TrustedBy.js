@@ -31,19 +31,19 @@ const logos = [
 
 const TrustedBy = () => {
   return (
-    <div className="bg-white mt-36 ">
+    <div className="bg-white md:mt-36 mt-20 ">
       <div className="text-center">
-        <h2 className="text-4xl font-bold text-black font-albert">
-          Trusted by Start-Ups big and small,{" "}
+        <h2 className="md:text-4xl text-xl font-bold text-black font-albert">
+          Trusted by Start-Ups big <br className="md:hidden" /> and small,
           <span className="bg-gradient-to-r from-purple-500 to-purple-500 bg-clip-text text-transparent">
             everyone.
           </span>
         </h2>
-        <p className="font-albert font-medium text-2xl mt-9">
+        <p className="font-albert font-medium md:text-2xl text-sm md:mt-9 mt-6">
           20 + satisfied Start-Ups
         </p>
       </div>
-      <div className="mt-20 overflow-hidden relative">
+      <div className="md:mt-20 mt-8 overflow-hidden relative md:block hidden">
         <div className="absolute top-0 left-0 h-full w-40 bg-gradient-to-r from-white to-transparent z-10 pointer-events-none"></div>
         <div className="absolute top-0 right-0 h-full w-40 bg-gradient-to-l from-white to-transparent z-10 pointer-events-none"></div>
 
@@ -59,7 +59,7 @@ const TrustedBy = () => {
         </Marquee>
       </div>
 
-      <div className="mt-14 overflow-hidden relative">
+      <div className="mt-14 overflow-hidden relative hidden md:block  ">
         <div className="absolute top-0 left-0 h-full w-40 bg-gradient-to-r from-white to-transparent z-10 pointer-events-none"></div>
         <div className="absolute top-0 right-0 h-full w-40 bg-gradient-to-l from-white to-transparent z-10 pointer-events-none"></div>
 
@@ -75,9 +75,9 @@ const TrustedBy = () => {
         </Marquee>
       </div>
 
-      <div className="mt-14 overflow-hidden relative">
-        <div className="absolute top-0 left-0 h-full w-40 bg-gradient-to-r from-white to-transparent z-10 pointer-events-none"></div>
-        <div className="absolute top-0 right-0 h-full w-40 bg-gradient-to-l from-white to-transparent z-10 pointer-events-none"></div>
+      <div className="md:mt-14 mt-8 overflow-hidden relative">
+        <div className="absolute top-0 left-0 h-full md:w-40 w-5 bg-gradient-to-r from-white to-transparent z-10 pointer-events-none"></div>
+        <div className="absolute top-0 right-0 h-full md:w-40 w-5  bg-gradient-to-l from-white to-transparent z-10 pointer-events-none"></div>
 
         <Marquee gradient={false} speed={70} loop={0} pauseOnHover={true}>
           {logos.map((logo, index) => (
@@ -85,14 +85,14 @@ const TrustedBy = () => {
               key={index}
               src={logo}
               alt={`Logo ${index + 1}`}
-              className="h-6 w-22 mx-14   object-contain"
+              className="h-6 w-auto md:mx-14 mx-7   object-contain"
             />
           ))}
         </Marquee>
       </div>
 
       <div
-        className="text-center flex justify-center items-center mt-20 mb-36"
+        className="text-center flex justify-center items-center md:mt-20 mt-9 md:mb-36 mb-20"
         style={{
           boxShadow: "0px 4.5px 6px 0px rgba(0, 0, 0, 0.25);",
         }}
@@ -105,7 +105,7 @@ const TrustedBy = () => {
             WebkitBackgroundClip: "text",
             WebkitTextFillColor: "transparent",
           }}
-          className=" px-6 py-2 rounded-2xl text-xl font-albert font-bold text-white"
+          className=" shadow-md px-6 py-2 rounded-2xl md:text-xl text-xs font-albert font-bold text-white"
         >
           Get started Now →
         </button>

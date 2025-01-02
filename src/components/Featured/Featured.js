@@ -12,7 +12,7 @@ const Featured = () => {
     <div className="relative">
       <div>
         <p
-          className="font-bold font-albert text-base text-center"
+          className="font-bold font-albert md:text-base text-xs text-center"
           style={{
             color: "transparent",
             background: "linear-gradient(0deg, #A275DA 0%, #4141FA 100%)",
@@ -25,9 +25,9 @@ const Featured = () => {
         </p>
       </div>
 
-      <div className="mt-20 overflow-hidden relative">
-        <div className="absolute top-0 left-0 h-full w-40 bg-gradient-to-r from-white to-transparent z-10 pointer-events-none"></div>
-        <div className="absolute top-0 right-0 h-full w-40 bg-gradient-to-l from-white to-transparent z-10 pointer-events-none"></div>
+      <div className="md:mt-20 mt-5 overflow-hidden relative">
+        <div className="absolute top-0 left-0 h-full md:w-40 w-5 bg-gradient-to-r from-white to-transparent z-10 pointer-events-none"></div>
+        <div className="absolute top-0 right-0 h-full md:w-40 w-5 bg-gradient-to-l from-white to-transparent z-10 pointer-events-none"></div>
 
         <Marquee gradient={false} speed={70} loop={0} pauseOnHover={true}>
           {logos.map((logo, index) => (
@@ -35,7 +35,7 @@ const Featured = () => {
               key={index}
               src={logo}
               alt={`Logo ${index + 1}`}
-              className="h-8 w-32 mx-20  object-contain"
+              className="md:h-8 md:w-32 h-6 w-14  md:mx-20 mx-12  object-contain"
             />
           ))}
         </Marquee>
