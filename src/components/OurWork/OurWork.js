@@ -1,4 +1,7 @@
 import React, { useState } from "react";
+import Slider from "react-slick"; // Importing Slider from react-slick
+import "slick-carousel/slick/slick.css";
+import "slick-carousel/slick/slick-theme.css";
 import elem1 from "../../assets/elem.png";
 import elem2 from "../../assets/elem.png";
 import elem3 from "../../assets/elem.png";
@@ -65,6 +68,17 @@ const OurWorks = () => {
 
   const currentContent = workData.content[activeTab];
 
+  const sliderSettings = {
+    dots: true,
+    infinite: true,
+    speed: 500,
+    slidesToShow: 1,
+    slidesToScroll: 1,
+    arrows: false,
+    autoplay: true,
+    autoplaySpeed: 3000,
+  };
+
   return (
     <div className="md:mx-24 mx-8">
       {/* Title Section */}
@@ -99,65 +113,85 @@ const OurWorks = () => {
         </button>
       </div>
 
-      {/* Stats and Image Section */}
-      <div className="md:mt-12 mt-11 grid grid-cols-1 lg:grid-cols-3 gap-10">
-        {/* Stats Section */}
-        <div className="md:space-y-24 space-y-10 transition-opacity duration-500 ease-in-out">
-          {currentContent.stats.map((stat, index) => (
-            <div key={index}>
-              <h3 className="text-2xl font-medium mb-4">{stat.number}</h3>
-              <p className="text-sm font-albert font-normal">
-                {stat.description}
-              </p>
+      <div className="block md:hidden mt-9">
+        <Slider {...sliderSettings}>
+          {workData.content.map((content, index) => (
+            <div key={index} className="relative">
+              <div className="relative h-56 w-full">
+                <img
+                  src={content.image}
+                  alt={`Partner ${workData.partners[index]}`}
+                  className="h-56 w-full rounded-md object-cover"
+                />
+                <div className="absolute inset-0 bg-gradient-to-b from-[rgba(0,0,0,0.10)] to-[rgba(105,39,210,0.60)] rounded-md"></div>
+              </div>
+              <div className="absolute bottom-4 left-0 right-0 text-left text-base font-albert font-bold text-white px-4">
+                <p>{content.description}</p>
+                <p className="text-sm font-medium font-albert">Read more </p>
+              </div>
             </div>
           ))}
-          <div>
-            <h3 className="font-bold text-xs mb-2">Tech Stack</h3>
-            <ul className="flex flex-col text-gray-700">
-              {currentContent.techStack.map((tech, index) => (
-                <li key={index} className=" py-1 md:px-3 text-xs">
-                  {tech}
-                </li>
-              ))}
-            </ul>
-          </div>
-        </div>
-
-        {/* Image Section */}
-        <div className="col-span-2 relative group overflow-hidden">
-          {/* Gradient Overlay */}
-          <div className="absolute inset-0 bg-gradient-to-t from-purple-700/60 to-black/10 z-10"></div>
-
-          {/* Image with hover effect */}
-          <img
-            src={currentContent.image}
-            alt={`Partner ${workData.partners[activeTab]}`}
-            className="md:h-full md:w-[834px] object-cover transition-transform duration-500 ease-in-out group-hover:scale-105"
-          />
-
-          {/* Text at Bottom Right */}
-          <div className="absolute bottom-4 left-4 z-20 transition-all duration-500 ease-in-out group-hover:bottom-10">
-            <p className="text-white font-bold">{currentContent.description}</p>
-            <p className="text-white opacity-0 group-hover:opacity-100">
-              Read More ›
-            </p>
-          </div>
-        </div>
+        </Slider>
       </div>
 
-      {/* Partners Tabs */}
-      <div className="mt-16 mb-36 flex justify-between">
-        {workData.partners.map((partner, index) => (
-          <div
-            key={index}
-            onClick={() => handleTabClick(index)}
-            className={`cursor-pointer text-lg font-semibold ${
-              activeTab === index ? "text-[#03736D]" : "text-gray-400"
-            } transition duration-300`}
-          >
-            {partner}
+      {/* Desktop tabs */}
+      <div className="hidden md:block">
+        <div className="md:mt-12 mt-11 grid grid-cols-1 lg:grid-cols-3 gap-10">
+          {/* Stats Section */}
+          <div className="md:space-y-24 space-y-10 transition-opacity duration-500 ease-in-out">
+            {currentContent.stats.map((stat, index) => (
+              <div key={index}>
+                <h3 className="text-2xl font-medium mb-4">{stat.number}</h3>
+                <p className="text-sm font-albert  font-normal">
+                  {stat.description}
+                </p>
+              </div>
+            ))}
+            <div>
+              <h3 className="font-bold text-xs mb-2">Tech Stack</h3>
+              <ul className="flex flex-col text-gray-700">
+                {currentContent.techStack.map((tech, index) => (
+                  <li key={index} className="py-1 md:px-3 text-xs">
+                    {tech}
+                  </li>
+                ))}
+              </ul>
+            </div>
           </div>
-        ))}
+
+          {/* Image Section */}
+          <div className="col-span-2 relative group overflow-hidden">
+            <div className="absolute inset-0 bg-gradient-to-t from-purple-700/60 to-black/10 z-10"></div>
+            <img
+              src={currentContent.image}
+              alt={`Partner ${workData.partners[activeTab]}`}
+              className="md:h-full md:w-[834px] object-cover transition-transform duration-500 ease-in-out group-hover:scale-105"
+            />
+            <div className="absolute bottom-4 left-4 z-20 transition-all duration-500 ease-in-out group-hover:bottom-10">
+              <p className="text-white font-bold">
+                {currentContent.description}
+              </p>
+              <p className="text-white opacity-0 group-hover:opacity-100">
+                Read More ›
+              </p>
+            </div>
+          </div>
+        </div>
+
+        {/* Partners Tabs */}
+        <div className="mt-16 mb-36 flex justify-between">
+          {workData.partners.map((partner, index) => (
+            <div
+              key={index}
+              onClick={() => handleTabClick(index)}
+              className={`cursor-pointer text-lg font-semibold ${
+                activeTab === index ? "text-[#03736D]" : "text-gray-400"
+              } transition duration-300`}
+            >
+              {partner}
+            </div>
+          ))}
+        </div>
       </div>
     </div>
   );

@@ -35,8 +35,8 @@ const Home = () => {
           <Industries />
           <OurWorks />
           <OurToolkit />
-          {/* <Testimonials />
-          <Princing />
+          <Testimonials />
+          {/* <Princing />
           <CustomPlanCard />
           <Process />
           <AboutUs />
