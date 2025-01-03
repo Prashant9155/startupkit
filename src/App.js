@@ -13,7 +13,7 @@ function App() {
     <Router>
       <div>
         <Header />
-        {/* <Navbar /> */}
+        <Navbar />
         <Routes>
           <Route path="/" element={<Home />} />
           <Route path="/pricing" element={<PricingPage />} />

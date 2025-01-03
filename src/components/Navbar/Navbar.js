@@ -1,17 +1,26 @@
-import React from "react";
+import React, { useState } from "react";
 import { Link } from "react-router-dom";
 import logo from "../../assets/logo.png";
+import mobileLogo from "../../assets/mobNav.png";
 
 const Navbar = () => {
+  const [isMobileMenuOpen, setMobileMenuOpen] = useState(false);
+
   return (
-    <nav className="bg-white mx-14 mt-6 ">
-      <div className="flex justify-between items-center">
-        <div className="py-2">
-          <Link to="/">
-            <img src={logo} className="h-9 " alt="Logo" />
+    <nav className="bg-white px-0 md:px-14 md:mt-6 mt-3">
+      <div className="flex justify-between px-4 items-center">
+        {/* Logo */}
+        <div className="py-2 flex items-center">
+          <Link to="/" className="md:block hidden">
+            <img src={logo} className="h-9" alt="Desktop Logo" />
+          </Link>
+          <Link to="/" className="md:hidden flex items-center">
+            <img src={mobileLogo} className="h-9" alt="Mobile Logo" />
           </Link>
         </div>
-        <ul className="flex space-x-10 font-albert text-base text-black font-medium">
+
+        {/* Desktop Menu */}
+        <ul className="hidden md:flex space-x-10  font-albert text-base text-black font-medium">
           <li>
             <Link to="/">About us</Link>
           </li>
@@ -19,9 +28,7 @@ const Navbar = () => {
             <Link to="/about">Customers</Link>
           </li>
           <li>
-            <Link to="/contact" className="">
-              Case Studies
-            </Link>
+            <Link to="/contact">Case Studies</Link>
           </li>
           <li>
             <Link to="/pricing">Pricing</Link>
@@ -30,7 +37,50 @@ const Navbar = () => {
             <Link to="/blogs">Blogs</Link>
           </li>
         </ul>
+
+        {/* Mobile Menu Toggle */}
+        <div className="flex items-center md:hidden">
+          <button
+            className="text-black ml-2 "
+            onClick={() => setMobileMenuOpen(!isMobileMenuOpen)}
+          >
+            <span className="text-2xl">{isMobileMenuOpen ? "✕" : "☰"}</span>
+          </button>
+        </div>
       </div>
+
+      {/* Mobile Menu */}
+      {isMobileMenuOpen && (
+        <div className="mt-4  pb-4 md:hidden bg-white shadow-lg rounded-bl-4xl px-4">
+          <ul className="space-y-6 font-albert text-base text-black font-medium">
+            <li>
+              <Link to="/" onClick={() => setMobileMenuOpen(false)}>
+                Home
+              </Link>
+            </li>
+            <li>
+              <Link to="/about" onClick={() => setMobileMenuOpen(false)}>
+                Customers
+              </Link>
+            </li>
+            <li>
+              <Link to="/contact" onClick={() => setMobileMenuOpen(false)}>
+                Case Studies
+              </Link>
+            </li>
+            <li>
+              <Link to="/pricing" onClick={() => setMobileMenuOpen(false)}>
+                Pricing
+              </Link>
+            </li>
+            <li>
+              <Link to="/blogs" onClick={() => setMobileMenuOpen(false)}>
+                Blogs
+              </Link>
+            </li>
+          </ul>
+        </div>
+      )}
     </nav>
   );
 };

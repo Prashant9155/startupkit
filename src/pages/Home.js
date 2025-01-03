@@ -24,7 +24,7 @@ const Home = () => {
   return (
     <div>
       <div className="">
-        <main className="mt-20 md:mt-6">
+        <main className="mt-8 md:mt-6">
           <Intro />
           <Kits />
           <TrustedBy />
