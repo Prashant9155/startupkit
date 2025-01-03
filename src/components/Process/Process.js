@@ -1,13 +1,12 @@
 import React from "react";
-import plus from "../../assets/plus.png";
-import call from "../../assets/call.png";
+import CardsSection from "./CardSection";
 
 const Process = () => {
   return (
-    <div className="mx-16">
+    <div className="md:mx-16 mx-8 mt-7 md:mt-0">
       {/* Heading Section */}
-      <div className="text-center mb-36">
-        <p className="text-4xl font-bold mb-4">Process</p>
+      <div className="text-center md:mb-36 mb-10">
+        <p className="md:text-4xl text-xl font-bold md:mb-4 mb-2">Process</p>
         <p
           style={{
             color: "transparent",
@@ -16,21 +15,23 @@ const Process = () => {
             WebkitBackgroundClip: "text",
             WebkitTextFillColor: "transparent",
           }}
-          className="text-2xl font-bold"
+          className="md:text-2xl text-sm font-bold"
         >
           How Indic StartupKit Works
         </p>
       </div>
 
-      <div className="grid grid-cols-12 gap-[118px] items-start">
+      {/* Content Section */}
+      <div className="flex flex-col md:flex-row md:gap-[19px]">
         {/* Left Column */}
-        <div className="col-span-4">
-          <p className="mb-7 text-2xl font-bold font-albert">
+        <div className="flex-1 md:max-w-[calc(100%-768px-19px)] text-center md:text-left">
+          <p className="md:mb-7 mb-3 md:text-2xl text-xl font-bold font-albert">
             How Indic StartupKit Works?
           </p>
-          <p className="mb-7 font-normal text-base font-albert text-[#191919]">
-            We're not just developers; we're your partners in innovation. Here's
-            what sets us apart:
+          <p className="mb-7 font-normal md:text-base text-xs font-albert text-[#191919]">
+            We're not just developers; we're your partners{" "}
+            <br className="hidden md:flex" />
+            in innovation. Here's what sets us apart:
           </p>
           <div>
             <button
@@ -38,7 +39,7 @@ const Process = () => {
                 background:
                   "linear-gradient(273deg, #A275DA 4.61%, #4141FA 96.42%)",
               }}
-              className="text-sm font-bold font-albert px-6 py-3 text-white rounded-lg"
+              className="text-sm hidden md:block font-bold font-albert px-6 py-3 text-white rounded-lg"
             >
               Get 3 Months Free Tech Support
             </button>
@@ -46,31 +47,20 @@ const Process = () => {
         </div>
 
         {/* Cards Section */}
-        {/* <div className="col-span-6 grid grid-cols-2 gap-[118px]  ">
-          {[1, 2, 3, 4].map((item) => (
-            <div
-              key={item}
-              className="flex flex-col items-start shadow-md bg-white w-[288px] h-80 rounded-lg p-6"
+        <div className="md:w-[768px]">
+          <CardsSection />
+          <div className=" flex justify-center mt-16">
+            <button
+              style={{
+                background:
+                  "linear-gradient(273deg, #A275DA 4.61%, #4141FA 96.42%)",
+              }}
+              className="md:text-sm text-xs block md:hidden font-bold font-albert px-6 py-3 text-white rounded-lg"
             >
-              <div className="flex items-center justify-center w-10 h-10 rounded-full bg-[#6927D2] text-2xl font-albert text-white font-bold">
-                {item}
-              </div>
-              <div className="text-center">
-                <div className="flex justify-center">
-                  <img
-                    src={call}
-                    alt="Book Discovery Call"
-                    className="mb-4 w-32 h-32"
-                  />
-                </div>
-                <p className="text-xl font-albert mb-4 font-bold">
-                  Book A Discovery Call
-                </p>
-                <img src={plus} className="w-11 h-11" />
-              </div>
-            </div>
-          ))}
-        </div> */}
+              Get 3 Months Free Tech Support
+            </button>
+          </div>
+        </div>
       </div>
     </div>
   );

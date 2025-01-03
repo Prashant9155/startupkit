@@ -11,14 +11,16 @@ import footerLogo from "../../assets/footerLogo.png";
 
 const Footer = () => {
   return (
-    <footer className="mx-9 mt-36 mb-11">
-      <div className="grid grid-cols-2 md:grid-cols-5">
+    <footer className="mx-7 md:mt-36 mt-20 mb-11">
+      <div className="grid grid-cols-1 md:grid-cols-5">
         {/* Our Brands */}
         <div>
-          <h3 className="text-2xl font-bold font-albert mb-5">Our Brands</h3>
-          <ul className="space-y-8">
+          <h3 className="md:text-2xl text-sm font-bold font-albert mb-5">
+            Our Brands
+          </h3>
+          <ul className="md:space-y-8 hidden md:block gap-2 md:gap-0">
             <li>
-              <img src={logo1} alt="Indie Learners" className="h-8" />
+              <img src={logo1} alt="Indie Learners" className=" h-8" />
             </li>
             <li>
               <img src={logo2} alt="Brand 2" className="h-8" />
@@ -34,8 +36,10 @@ const Footer = () => {
 
         {/* Main Pages */}
         <div>
-          <h3 className="text-2xl font-bold font-albert mb-5">Main Pages</h3>
-          <ul className="space-y-2 text-base font-albert font-light">
+          <h3 className="md:text-2xl text-sm font-bold font-albert mb-5">
+            Main Pages
+          </h3>
+          <ul className="space-y-2 md:text-base text-xs font-albert font-light">
             <li>
               <a href="#about" className="hover:underline">
                 About us
@@ -56,8 +60,10 @@ const Footer = () => {
 
         {/* Legal */}
         <div>
-          <h3 className="text-2xl font-bold font-albert mb-5">Legal</h3>
-          <ul className="space-y-2 text-base font-albert font-light">
+          <h3 className="md:text-2xl text-sm font-bold font-albert mb-5">
+            Legal
+          </h3>
+          <ul className="space-y-2 md:text-base text-xs font-albert font-light">
             <li>
               <a href="#privacy" className="hover:underline">
                 Privacy Policy
@@ -83,15 +89,19 @@ const Footer = () => {
 
         {/* Contact Us */}
         <div>
-          <h3 className="text-2xl font-bold font-albert mb-5">Contact us</h3>
-          <p className="text-base font-albert font-light">
+          <h3 className="md:text-2xl text-sm font-bold font-albert mb-5">
+            Contact us
+          </h3>
+          <p className="md:text-base text-xs font-albert font-light">
             support@indielearners.in
           </p>
         </div>
 
         {/* Follow Us */}
         <div>
-          <h3 className="text-2xl font-bold font-albert mb-9">Follow us</h3>
+          <h3 className="md:text-2xl text-sm font-bold font-albert mb-9">
+            Follow us
+          </h3>
           <div className="flex space-x-5 mb-11">
             <a href="#facebook">
               <img src={fb} className="w-5 h-5" alt="Facebook" />

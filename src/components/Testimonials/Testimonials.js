@@ -4,18 +4,18 @@ import stuffin from "../../assets/stuffin.png";
 
 const Testimonials = () => {
   return (
-    <div>
-      <div className="text-[#6927D2] text-5xl justify-center flex mb-16 font-bold text-center">
+    <div className="">
+      <div className="text-[#6927D2] md:text-5xl text-xl justify-center flex md:mb-16 mb-12 font-bold text-center">
         Built for founders like you <br /> loved by founders like you
       </div>
-      <div className="flex flex-col md:flex-row justify-between  mx-10">
+      <div className="flex flex-col md:flex-row justify-between m-6 md:mx-10">
         {/* Left Column with Two Cards */}
         <div className="flex flex-col w-full md:w-[386px] mx-2">
           {/* First Card */}
-          <div className="flex flex-col items-start border border-l-0 border-t-0 border-r-[#A275DA] border-b-[#A275DA] pt-7 pb-3 pr-7 ">
+          <div className="flex flex-col mb-10 md:mb-0 items-start md:border md:border-l-0 md:border-t-0 border-r-[#A275DA] border-b-[#A275DA] md:pt-7 md:pb-3 md:pr-7 ">
             <div className="flex items-center mb-4">
               <img src={testimonial} alt="Person" className="w-24 h-28" />
-              <div className="md:ml-5">
+              <div className="ml-5">
                 <p className="text-xs text-black font-normal font-albert mb-2">
                   LEADERSHIP
                 </p>
@@ -40,10 +40,10 @@ const Testimonials = () => {
           </div>
 
           {/* Second Card (Duplicate of Left Card) */}
-          <div className="flex flex-col items-start border border-l-0 border-t-0 border-r-[#A275DA] border-b-0 pt-7 pb-3 pr-7">
+          <div className="flex flex-col mb-10 md:mb-0 items-start md:border md:border-l-0 md:border-b-0 border-r-[#A275DA] border-b-[#A275DA] md:pt-7 md:pb-3 md:pr-7 ">
             <div className="flex items-center mb-4">
               <img src={testimonial} alt="Person" className="w-24 h-28" />
-              <div className="md:ml-5">
+              <div className="ml-5">
                 <p className="text-xs text-black font-normal font-albert mb-2">
                   LEADERSHIP
                 </p>
@@ -69,8 +69,8 @@ const Testimonials = () => {
         </div>
 
         {/* Center Card */}
-        <div className="flex flex-col  rounded-md  w-full md:w-[386px] mx-2 bg-white">
-          <div className="flex text-base font-albert gap-9 mb-2">
+        <div className="flex flex-col   rounded-md  w-full md:w-[386px] mx-2 bg-white">
+          <div className="flex md:text-base  text-xs font-albert gap-9 mb-2">
             <p className="  font-bold">Name</p>
             <p className="font-normal">Ceo and Founder Juno</p>
           </div>
@@ -79,27 +79,31 @@ const Testimonials = () => {
             <p className="text-xs font-extrabold font-montserrat mr-3">
               Stuffin
             </p>
-            <p className="font-normal">Ceo and Founder Juno</p>
+            <p className="font-normal md:text-base text-xs">
+              Ceo and Founder Juno
+            </p>
           </div>
-          <div className="bg-[#D9D9D9] w-[380px] my-7 h-[241px] pt-7 rounded-xl"></div>
-          <p className="text-sm font-albert font-normal  mb-8">
+          <div className="">
+            <div className="bg-[#D9D9D9] md:w-[380px] w-[370px] h-[299px] md:my-7 my-4 md:h-[241px] pt-7  rounded-xl"></div>
+          </div>
+          <p className="md:text-sm text-xs font-albert font-normal  mb-8">
             You can have an AI Writting Assistant, trained to write killer
             Tweets and replies, in your tone of voice, that also knows{" "}
           </p>
-          <div className="flex justify-center items-start">
-            <button className="bg-gradient-to-r from-blue-500 w-80 to-purple-500 text-white text-xl font-albert font-bold py-3 rounded-md mt-4">
+          <div className="md:flex justify-center items-start hidden ">
+            <button className="bg-gradient-to-r from-blue-500 md:w-80 w-32 to-purple-500 text-white text-xs md:text-xl font-albert font-bold py-3 rounded-md mt-4">
               Book a Demo
             </button>
           </div>
         </div>
 
         {/* Right Card */}
-        <div className="flex flex-col w-full md:w-[386px] mx-2">
+        <div className="flex flex-col w-full md:w-[386px] mx-2 md:mt-0 mt-10">
           {/* First Card */}
-          <div className="flex flex-col items-start border  border-t-0 border-l-[#A275DA] border-r-0 border-b-[#A275DA] pt-7 pb-3 pl-7 ">
+          <div className="flex flex-col mb-10 md:mb-0 items-start md:border md:border-r-0 md:border-t-0 border-l-[#A275DA] border-b-[#A275DA] md:pt-7 md:pb-3 md:pl-7 ">
             <div className="flex items-center mb-4">
               <img src={testimonial} alt="Person" className="w-24 h-28" />
-              <div className="md:ml-5">
+              <div className="ml-5">
                 <p className="text-xs text-black font-normal font-albert mb-2">
                   LEADERSHIP
                 </p>
@@ -124,10 +128,10 @@ const Testimonials = () => {
           </div>
 
           {/* Second Card (Duplicate of Left Card) */}
-          <div className="flex flex-col items-start border  border-b-0 border-l-[#A275DA] border-r-0 border-b-[#A275DA] pt-7 pl-7 pb-3 ">
+          <div className="flex flex-col mb-10 md:mb-0 items-start md:border md:border-r-0 md:border-b-0 border-l-[#A275DA] border-b-[#A275DA] md:pt-7 md:pb-3 md:pl-7 ">
             <div className="flex items-center mb-4">
               <img src={testimonial} alt="Person" className="w-24 h-28" />
-              <div className="md:ml-5">
+              <div className="ml-5">
                 <p className="text-xs text-black font-normal font-albert mb-2">
                   LEADERSHIP
                 </p>
@@ -150,6 +154,11 @@ const Testimonials = () => {
               you think about topics discussed. You can have an AI Writing 🤖
             </p>
           </div>
+        </div>
+        <div className="flex justify-center items-start md:hidden ">
+          <button className="bg-gradient-to-r from-blue-500 md:w-80 w-32 to-purple-500 text-white text-xs md:text-xl font-albert font-bold py-3 rounded-md ">
+            Book a Demo
+          </button>
         </div>
       </div>
     </div>

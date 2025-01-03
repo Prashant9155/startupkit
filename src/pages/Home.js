@@ -36,12 +36,12 @@ const Home = () => {
           <OurWorks />
           <OurToolkit />
           <Testimonials />
-          {/* <Princing />
+          <Princing />
           <CustomPlanCard />
           <Process />
           <AboutUs />
           <FAQ />
-          <BookCall /> */}
+          {/* <BookCall /> */}
         </main>
       </div>
     </div>

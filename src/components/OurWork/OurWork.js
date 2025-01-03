@@ -1,5 +1,5 @@
 import React, { useState } from "react";
-import Slider from "react-slick"; // Importing Slider from react-slick
+import Slider from "react-slick";
 import "slick-carousel/slick/slick.css";
 import "slick-carousel/slick/slick-theme.css";
 import elem1 from "../../assets/elem.png";
@@ -66,8 +66,6 @@ const OurWorks = () => {
     setActiveTab(index);
   };
 
-  const currentContent = workData.content[activeTab];
-
   const sliderSettings = {
     dots: true,
     infinite: true,
@@ -77,7 +75,10 @@ const OurWorks = () => {
     arrows: false,
     autoplay: true,
     autoplaySpeed: 3000,
+    beforeChange: (_, next) => setActiveTab(next), // Sync slider change with activeTab
   };
+
+  const currentContent = workData.content[activeTab];
 
   return (
     <div className="md:mx-24 mx-8">
@@ -113,15 +114,39 @@ const OurWorks = () => {
         </button>
       </div>
 
+      {/* Mobile Slider */}
       <div className="block md:hidden mt-9">
         <Slider {...sliderSettings}>
           {workData.content.map((content, index) => (
             <div key={index} className="relative">
-              <div className="relative h-56 w-full">
+              {/* Stats and Tech Stack for Mobile */}
+              <div className=" space-y-10">
+                {currentContent.stats.map((stat, index) => (
+                  <div key={index}>
+                    <h3 className="text-2xl font-medium md:mb-4 mb-2">
+                      {stat.number}
+                    </h3>
+                    <p className="text-sm font-albert font-normal">
+                      {stat.description}
+                    </p>
+                  </div>
+                ))}
+                <div>
+                  <h3 className="font-bold text-xs mb-2">Tech Stack</h3>
+                  <ul className="flex flex-col">
+                    {currentContent.techStack.map((tech, index) => (
+                      <li key={index} className="py-1 md:px-3 text-xs">
+                        {tech}
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              </div>
+              <div className="relative h-56 w-full mt-9 ">
                 <img
                   src={content.image}
                   alt={`Partner ${workData.partners[index]}`}
-                  className="h-56 w-full rounded-md object-cover"
+                  className="h-56 w-full rounded-md object-cover "
                 />
                 <div className="absolute inset-0 bg-gradient-to-b from-[rgba(0,0,0,0.10)] to-[rgba(105,39,210,0.60)] rounded-md"></div>
               </div>
@@ -134,15 +159,15 @@ const OurWorks = () => {
         </Slider>
       </div>
 
-      {/* Desktop tabs */}
+      {/* Desktop Tabs */}
       <div className="hidden md:block">
         <div className="md:mt-12 mt-11 grid grid-cols-1 lg:grid-cols-3 gap-10">
           {/* Stats Section */}
-          <div className="md:space-y-24 space-y-10 transition-opacity duration-500 ease-in-out">
+          <div className="md:space-y-24 space-y-10">
             {currentContent.stats.map((stat, index) => (
               <div key={index}>
                 <h3 className="text-2xl font-medium mb-4">{stat.number}</h3>
-                <p className="text-sm font-albert  font-normal">
+                <p className="text-sm font-albert font-normal">
                   {stat.description}
                 </p>
               </div>
@@ -167,7 +192,7 @@ const OurWorks = () => {
               alt={`Partner ${workData.partners[activeTab]}`}
               className="md:h-full md:w-[834px] object-cover transition-transform duration-500 ease-in-out group-hover:scale-105"
             />
-            <div className="absolute bottom-4 left-4 z-20 transition-all duration-500 ease-in-out group-hover:bottom-10">
+            <div className="absolute bottom-4 left-4 z-20">
               <p className="text-white font-bold">
                 {currentContent.description}
               </p>

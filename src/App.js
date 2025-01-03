@@ -20,7 +20,7 @@ function App() {
           <Route path="/blogs" element={<BlogsPage />} />
           <Route path="/contact" element={<ContactUsPage />} />
         </Routes>
-        {/* <Footer /> */}
+        <Footer />
       </div>
     </Router>
   );

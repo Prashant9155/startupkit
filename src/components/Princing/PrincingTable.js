@@ -36,7 +36,7 @@ const plans = [
 
 const PricingTable = () => {
   return (
-    <div className="mx-24 mt-24 mb-11">
+    <div className="mx-24 mt-24 mb-11 hidden md:flex">
       <div className="overflow-x-auto">
         {/* Grid container for the entire table */}
         <div

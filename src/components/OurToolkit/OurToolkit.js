@@ -7,13 +7,13 @@ import Marquee from "react-fast-marquee";
 const logos = [logo, logo2, logo3, logo, logo2, logo3, logo, logo2];
 const OurToolkit = () => {
   return (
-    <div>
-      <div className="flex justify-center items-center flex-col">
-        <h1 className="mb-4 text-4xl font-bold font-albert">
+    <div className="mx-3">
+      <div className="flex justify-center items-center flex-col mt-20 md:mt-0">
+        <h1 className="md:mb-4 mb-3 md:text-4xl text-xl font-bold font-albert">
           Our Tech Toolkit
         </h1>
         <h2
-          className="font-bold text-2xl font-albert mb-24"
+          className="font-bold md:text-2xl text-sm text-center font-albert md:mb-24 mb-11"
           style={{
             color: "transparent",
             background: "linear-gradient(0deg, #A275DA 0%, #4141FA 100%)",
@@ -26,7 +26,7 @@ const OurToolkit = () => {
           project.
         </h2>
       </div>
-      <div className="overflow-hidden relative mb-20">
+      <div className="overflow-hidden relative md:mb-20 mb-11">
         <div className="absolute top-0 left-0 h-full w-40 bg-gradient-to-r from-white to-transparent z-10 pointer-events-none"></div>
         <div className="absolute top-0 right-0 h-full w-40 bg-gradient-to-l from-white to-transparent z-10 pointer-events-none"></div>
 
@@ -36,7 +36,7 @@ const OurToolkit = () => {
               key={index}
               src={logo}
               alt={`Logo ${index + 1}`}
-              className="h-10 w-12 w-22 mx-14  object-contain"
+              className="h-10 w-12 w-22 md:mx-14 mx-8  object-contain"
             />
           ))}
         </Marquee>
@@ -51,7 +51,7 @@ const OurToolkit = () => {
               key={index}
               src={logo}
               alt={`Logo ${index + 1}`}
-              className="h-10 w-12 w-22 mx-14  object-contain"
+              className="h-10 w-12 w-22 md:mx-14 mx-10  object-contain"
             />
           ))}
         </Marquee>

@@ -10,7 +10,7 @@ const CustomPlanCard = () => {
   };
 
   return (
-    <div className="flex items-center gap-20 mb-36 px-16 justify-between bg-gradient-to-r from-blue-100 to-blue-200 rounded-lg shadow-lg py-9 mx-44">
+    <div className="flex flex-col md:flex-row items-center mt-16 md:mt-0 gap-20 md:mb-36 mb-0 md:px-16 px-3 justify-between bg-gradient-to-r from-blue-100 to-blue-200 rounded-lg shadow-lg md:py-9 py-6 md:mx-44 mx-8">
       {/* Left Section: Image */}
       <div className="flex-shrink-0">
         <img
@@ -22,23 +22,25 @@ const CustomPlanCard = () => {
 
       {/* Right Section: Text Content */}
       <div className="flex-grow">
-        <h2 className="text-3xl font-bold font-albert">
+        <h2 className="md:text-3xl text-2xl font-bold font-albert">
           Looking for a custom plan?
         </h2>
-        <p className="text-xl font-medium font-albert mt-6">
+        <p className="md:text-xl text-base text-center md:text-left font-medium font-albert md:mt-6 mt-5">
           Feels like something is missing in your plan? <br /> Let us know, we
           will add it.
         </p>
-        <button
-          onClick={handleContactClick} // Add the click handler
-          style={{
-            background:
-              "linear-gradient(273deg, #A275DA 4.61%, #4141FA 96.42%)",
-          }}
-          className="mt-6 w-60 leading-normal px-4 py-2 font-bold text-white rounded-lg shadow text-base"
-        >
-          Connect with us
-        </button>
+        <div className="flex md:block justify-center">
+          <button
+            onClick={handleContactClick}
+            style={{
+              background:
+                "linear-gradient(273deg, #A275DA 4.61%, #4141FA 96.42%)",
+            }}
+            className="md:mt-6 mt-4 w-60 leading-normal px-4 py-2 font-bold text-white rounded-lg shadow md:text-base text-xs"
+          >
+            Connect with us
+          </button>
+        </div>
       </div>
     </div>
   );
