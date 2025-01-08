@@ -1,5 +1,3 @@
-// schemas/kits.js
-
 export default {
   name: 'kit',
   title: 'Kit',
@@ -14,6 +12,8 @@ export default {
       name: 'bgColor',
       title: 'Background Color',
       type: 'string',
+      description: 'Optional background color for the kit',
+      initialValue: '#F3EBFF', // Default color
     },
     {
       name: 'description',
@@ -22,12 +22,12 @@ export default {
       fields: [
         {
           name: 'whatItDoes',
-          title: 'What It Does',
+          title: 'What it does',
           type: 'text',
         },
         {
           name: 'howItHelps',
-          title: 'How It Helps',
+          title: 'How it helps',
           type: 'text',
         },
       ],
