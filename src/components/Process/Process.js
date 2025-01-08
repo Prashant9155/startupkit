@@ -3,7 +3,7 @@ import CardsSection from "./CardSection";
 
 const Process = () => {
   return (
-    <div className="md:mx-16 mx-8 mt-7 md:mt-0">
+    <div className="md:mx-16 mx-10 mt-7 md:mt-0">
       {/* Heading Section */}
       <div className="text-center md:mb-36 mb-10">
         <p className="md:text-4xl text-xl font-bold md:mb-4 mb-2">Process</p>

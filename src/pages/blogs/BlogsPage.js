@@ -7,7 +7,7 @@ const BlogsPage = () => {
   return (
     <div className="mt-24 mx-28">
       <MainBlog />
-      <ArticleCard />
+      {/* <ArticleCard /> */}
       <SecondaryBlog />
     </div>
   );

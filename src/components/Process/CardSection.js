@@ -22,11 +22,11 @@ const CardsSection = () => {
       {/* Purple Background */}
       <div className="absolute md:block inset-0 h-80 mt-40 hidden bg-[#6927D2] rounded-lg -z-10"></div>
       {/* Cards */}
-      <div className="md:flex grid grid-cols-2  md:flex-wrap  md:justify-end justify-start gap-9 md:gap-[40px] p-6">
+      <div className="md:flex grid grid-cols-2  md:flex-wrap  md:justify-end justify-start gap-8 md:gap-[40px] md:p-6">
         {data.map((item) => (
           <div
             key={item.id}
-            className="flex flex-col  items-start shadow-md bg-white w-36 h-44 md:w-[270px] md:h-[290px] rounded-lg py-2 md:py-6 md:px-4 px-2"
+            className="flex flex-col  items-start shadow-md bg-white w-36 h-44 md:w-[270px] md:h-[290px] rounded-3xl py-2 md:py-6 md:px-4 px-2"
           >
             <div className="flex items-center mb-3 md:mb-0 justify-center py-3 w-6 h-5 md:w-8 md:h-8 rounded-full bg-[#6927D2] text-xs md:text-xl font-bold text-white">
               {item.id}

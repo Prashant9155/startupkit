@@ -84,7 +84,7 @@ const Testimonials = () => {
             </p>
           </div>
           <div className="">
-            <div className="bg-[#D9D9D9] md:w-[380px] w-[370px] h-[299px] md:my-7 my-4 md:h-[241px] pt-7  rounded-xl"></div>
+            <div className="bg-[#D9D9D9] md:w-[380px] w-full h-[299px] md:my-7 my-4 md:h-[241px] pt-7  rounded-xl"></div>
           </div>
           <p className="md:text-sm text-xs font-albert font-normal  mb-8">
             You can have an AI Writting Assistant, trained to write killer
@@ -98,7 +98,7 @@ const Testimonials = () => {
         </div>
 
         {/* Right Card */}
-        <div className="flex flex-col w-full md:w-[386px] mx-2 md:mt-0 mt-10">
+        <div className="flex flex-col w-[386px] mx-2 md:mt-0 mt-10">
           {/* First Card */}
           <div className="flex flex-col mb-10 md:mb-0 items-start md:border md:border-r-0 md:border-t-0 border-l-[#A275DA] border-b-[#A275DA] md:pt-7 md:pb-3 md:pl-7 ">
             <div className="flex items-center mb-4">

@@ -43,11 +43,11 @@ const Footer = () => {
         </div>
 
         {/* Main Pages */}
-        <div>
+        <div className="mb-6 md:mb-0">
           <div
             className={`flex justify-between items-center ${
               isMobile ? "cursor-pointer" : ""
-            } md:text-2xl text-sm font-bold font-albert mb-5`}
+            } md:text-2xl text-sm font-bold font-albert md:mb-5 mb-2`}
             onClick={() => isMobile && toggleSection("mainPages")}
           >
             Main Pages
@@ -158,25 +158,47 @@ const Footer = () => {
                   <img src={fb} className="w-5 h-5" alt="LinkedIn" />
                 </a>
               </div>
+              <div className="hidden md:block">
+                <h4 className="mb-6 text-lg font-bold font-albert">
+                  Newsletter
+                </h4>
+                <p className="text-sm font-albert font-normal">
+                  Sign up for Startupkit emails to be first to see new updates,
+                  news and offers.
+                </p>
+                <form className="flex justify-between mt-4 bg-black py-2 px-2 rounded-md">
+                  <input
+                    type="email"
+                    placeholder="Enter Your Email"
+                    className="bg-black w-[150px] rounded-md placeholder:text-xs placeholder:font-albert placeholder:font-medium placeholder:text-white text-white px-2 py-1 mb-2 sm:mb-0"
+                  />
+                  <button
+                    type="submit"
+                    className="bg-white flex items-center text-black py-1 px-3 rounded-md sm:w-auto text-center"
+                  >
+                    <span className="text-xs">Sign Up</span>
+                  </button>
+                </form>
+              </div>
             </>
           )}
         </div>
       </div>
-      <div>
+      <div className="block md:hidden">
         <h4 className="mb-6 text-lg font-bold font-albert">Newsletter</h4>
         <p className="text-sm font-albert font-normal">
           Sign up for Startupkit emails to be first to see new updates, news and
           offers.
         </p>
-        <form className="flex justify-between mt-4 bg-black py-2 px-2 rounded-md">
+        <form className="flex justify-between  mt-4 bg-black py-2 px-2 rounded-md">
           <input
             type="email"
             placeholder="Enter Your Email"
-            className="bg-black w-[150px] rounded-md placeholder:text-xs placeholder:font-albert placeholder:font-medium placeholder:text-white text-white px-2 py-1 mb-2 sm:mb-0"
+            className="bg-black w-[150px] rounded-md placeholder:text-xs placeholder:font-albert placeholder:font-medium placeholder:text-white text-white px-2 py-1 md:mb-2 sm:mb-0"
           />
           <button
             type="submit"
-            className="bg-white text-black py-1 px-3 rounded-md sm:w-auto text-center"
+            className="bg-white flex items-center text-black py-1 px-3 rounded-md sm:w-auto text-center"
           >
             <span className="text-xs">Sign Up</span>
           </button>

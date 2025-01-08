@@ -10,13 +10,13 @@ const CustomPlanCard = () => {
   };
 
   return (
-    <div className="flex flex-col md:flex-row items-center mt-16 md:mt-0 gap-20 md:mb-36 mb-0 md:px-16 px-3 justify-between bg-gradient-to-r from-blue-100 to-blue-200 rounded-lg shadow-lg md:py-9 py-6 md:mx-44 mx-8">
+    <div className="flex flex-col md:flex-row items-center mt-16 md:mt-0 md:gap-20 gap-1 md:mb-36 mb-0 md:px-16 px-3 justify-between  bg-gradient-to-r from-blue-100 to-blue-200 rounded-lg shadow-lg md:py-9 py-6 md:mx-44 mx-8">
       {/* Left Section: Image */}
       <div className="flex-shrink-0">
         <img
           src={customLogo}
           alt="Custom Plan"
-          className="w-52 h-52 object-cover"
+          className="md:w-52 md:h-52 object-cover"
         />
       </div>
 

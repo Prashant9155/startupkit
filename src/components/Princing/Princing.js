@@ -2,6 +2,7 @@ import React from "react";
 import cash from "../../assets/paylater-icon.png";
 import PricingTable from "./PrincingTable";
 import PricingPlans from "./PricingPlans";
+import TechKit from "./TechKit";
 
 const Princing = () => {
   return (
@@ -35,6 +36,7 @@ const Princing = () => {
       </div>
       <PricingPlans />
       <PricingTable />
+      {/* <TechKit /> */}
     </div>
   );
 };

@@ -1,5 +1,6 @@
 // MainBlog.js
-import React from "react";
+import React, { useState } from "react";
+import { useNavigate } from "react-router-dom"; // Import useNavigate instead of useHistory
 import mainImg from "../../assets/blogImg.png";
 
 const blogData = [
@@ -15,6 +16,18 @@ const blogData = [
 ];
 
 const MainBlog = () => {
+  const navigate = useNavigate(); // Use useNavigate for navigation
+
+  const handleCategoryChange = (event) => {
+    const selectedCategory = event.target.value;
+
+    if (selectedCategory === "Elympiad") {
+      // Redirect to Elympiad page when selected
+      navigate("/elempyad");
+    }
+    // You can add more conditions for other categories here if needed
+  };
+
   return (
     <div className="bg-white mb-24 ">
       {blogData.map((blog) => (
@@ -24,7 +37,7 @@ const MainBlog = () => {
         >
           {/* Text Section */}
           <div className="max-w-md text-center md:text-left">
-            <p className="font-raleway  text-sm  font-bold mb-7">
+            <p className="font-raleway text-sm font-bold mb-7">
               {blog.category}
             </p>
             <h1 className="text-5xl font-bold mb-5 font-raleway">
@@ -43,25 +56,6 @@ const MainBlog = () => {
           </div>
         </div>
       ))}
-
-      <div className="mt-20  flex flex-wrap justify-between gap-4">
-        <select className="border-b p-2n text-[#787979] border-[#6927D2]">
-          <option className="text-[#787979]">Categories</option>
-          <option className="text-[#787979]">Insights</option>
-          <option className="text-[#787979]">R&D</option>
-          <option className="text-[#787979]">Whitepapers</option>
-          <option className="text-[#787979]">News</option>
-        </select>
-        <select className="border-b border-[#6927D2] p-2 text-[#787979]">
-          <option className="">Services</option>
-        </select>
-        <select className=" border-b border-[#6927D2] p-2 text-[#787979]">
-          <option className="">Industries</option>
-        </select>
-        <select className="border-b border-[#6927D2] p-2 text-[#787979] ">
-          <option className="">Case Study</option>
-        </select>
-      </div>
     </div>
   );
 };

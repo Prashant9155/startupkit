@@ -1,106 +1,94 @@
+// src/components/SecondaryBlog.js
 import React, { useState } from "react";
-import blogImgOne from "../../assets/blogOne.png";
-import blogImgTwo from "../../assets/blogTwo.png";
+import { Link } from "react-router-dom";
+import blogData from "./blogData";
+import elem from "../../assets/elem.png";
 
-// Sample data array
-const data = [
-  {
-    id: 1,
-    title: "Who is the best singer on charts? Know here!",
-    description:
-      "Check out the trending singers and their performances that have taken the music charts by storm.",
-    image: blogImgOne,
-    buttonText: "Read More...",
-  },
-  {
-    id: 2,
-    title: "How to start an export-import business from home?",
-    description:
-      "Explore step-by-step guidance on launching an export-import business with handy tips and resources.",
-    image: blogImgTwo,
-    buttonText: "Read More...",
-  },
-  {
-    id: 3,
-    title: "Who is the best singer on charts? Know here!",
-    description:
-      "Check out the trending singers and their performances that have taken the music charts by storm.",
-    image: blogImgOne,
-    buttonText: "Read More...",
-  },
-  {
-    id: 4,
-    title: "How to start an export-import business from home?",
-    description:
-      "Explore step-by-step guidance on launching an export-import business with handy tips and resources.",
-    image: blogImgTwo,
-    buttonText: "Read More...",
-  },
-  {
-    id: 5,
-    title: "Top 10 travel destinations to explore this year!",
-    description:
-      "Discover the most popular travel spots that you should visit for an unforgettable experience.",
-    image: blogImgOne,
-    buttonText: "Read More...",
-  },
-  {
-    id: 6,
-    title: "Mastering the art of cooking: Tips for beginners",
-    description:
-      "Learn how to improve your cooking skills with simple techniques and delicious recipes.",
-    image: blogImgTwo,
-    buttonText: "Read More...",
-  },
-];
-
-const Card = ({ title, description, image, buttonText }) => (
-  <div className="overflow-hidden">
-    <img
-      src={image}
-      alt={title}
-      className="w-[522px] object-cover rounded-xl"
-    />
-    <div className="mt-7">
-      <h2 className="text-lg font-bold mb-3 font-albert">{title}</h2>
-      <p className="text-sm text-[#666] font-normal mb-2">{description}</p>
-      <button className="text-[#7C4EE4] underline text-sm font-bold font-albert">
-        {buttonText}
-      </button>
+const Card = ({ id, title, description, image, buttonText }) => (
+  <Link to={`/blog/${id}`} className="block overflow-hidden">
+    <div className="overflow-hidden cursor-pointer rounded-lg">
+      <img
+        src={image}
+        alt={title}
+        className="w-full h-[250px] object-cover rounded-t-lg"
+      />
+      <div className="p-4">
+        <h2 className="text-lg font-bold mb-3 font-albert">{title}</h2>
+        <p className="text-sm text-[#666] font-normal mb-2">{description}</p>
+        <button className="text-[#7C4EE4] underline text-sm font-bold font-albert">
+          {buttonText}
+        </button>
+      </div>
     </div>
-  </div>
+  </Link>
 );
 
 const SecondaryBlog = () => {
   const [currentPage, setCurrentPage] = useState(1);
+  const [showCaseStudy, setShowCaseStudy] = useState(false);
   const blogsPerPage = 4;
 
-  // Calculate total pages
-  const totalPages = Math.ceil(data.length / blogsPerPage);
-
-  // Get current blogs to display
+  const totalPages = Math.ceil(blogData.length / blogsPerPage);
   const startIndex = (currentPage - 1) * blogsPerPage;
-  const currentBlogs = data.slice(startIndex, startIndex + blogsPerPage);
+  const currentBlogs = blogData.slice(startIndex, startIndex + blogsPerPage);
 
-  // Handle page change
   const handlePageChange = (pageNumber) => {
     setCurrentPage(pageNumber);
   };
 
+  const handleCaseStudyClick = () => {
+    setShowCaseStudy(true);
+  };
+
   return (
     <div className="min-h-screen">
-      {/* Blogs Grid */}
-      <div className="mx-auto grid grid-cols-1 md:grid-cols-2 lg:grid-cols-2 gap-20">
-        {currentBlogs.map((item) => (
-          <Card
-            key={item.id}
-            title={item.title}
-            description={item.description}
-            image={item.image}
-            buttonText={item.buttonText}
-          />
-        ))}
+      <div className="mt-16 mb-24 flex flex-wrap justify-between gap-4">
+        <select className="border-b p-2 text-[#787979] border-[#6927D2]">
+          <option className="text-[#787979]">Categories</option>
+          <option className="text-[#787979]">Insights</option>
+          <option className="text-[#787979]">R&D</option>
+          <option className="text-[#787979]">Whitepapers</option>
+          <option className="text-[#787979]">News</option>
+        </select>
+        <select className="border-b border-[#6927D2] p-2 text-[#787979]">
+          <option className="">Services</option>
+        </select>
+        <select className="border-b border-[#6927D2] p-2 text-[#787979]">
+          <option className="">Industries</option>
+        </select>
+
+        <div
+          className="border-b border-[#6927D2] p-2 text-[#787979] cursor-pointer"
+          onClick={handleCaseStudyClick}
+        >
+          Case Study
+        </div>
       </div>
+
+      {showCaseStudy ? (
+        <div className="mx-auto grid grid-cols-1 gap-20">
+          <Card
+            key={1}
+            title="ElemPyad Case Study"
+            description="Discover how ElemPyad made an impact in the industry with their innovative solutions."
+            image={elem}
+            buttonText="Read More..."
+          />
+        </div>
+      ) : (
+        <div className="mx-auto grid grid-cols-1 md:grid-cols-2 lg:grid-cols-2 gap-20">
+          {currentBlogs.map((item) => (
+            <Card
+              key={item.id}
+              id={item.id}
+              title={item.title}
+              description={item.description}
+              image={item.image}
+              buttonText={item.buttonText}
+            />
+          ))}
+        </div>
+      )}
 
       {/* Pagination */}
       <div className="flex justify-center mt-40 space-x-3">
