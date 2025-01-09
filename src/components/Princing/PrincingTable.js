@@ -21,7 +21,7 @@ const plans = [
     highlight: false,
   },
   {
-    badgeText: "Best for brands",
+    // badgeText: "Best for brands",
     title: "Pro",
     price: "5600 USD",
     description: "Everything in Basic, plus:",
@@ -64,14 +64,24 @@ const PricingTable = () => {
   return (
     <div className="mx-36 mt-24 mb-11">
       {/* Pricing Table */}
-      <div className="overflow-x-auto hidden md:flex">
+      <div className=" hidden md:flex">
         <div
           className="grid grid-cols-[1fr,279px,279px,279px] gap-4"
           style={{ width: "calc(3 * 279px + 1fr)" }}
         >
           {/* First Column (Labels) */}
           <div className="py-4 px-6 font-medium text-center w-full">
-            <div className="text-xl font-bold "></div>
+            <div className="text-xl font-bold mb-4">
+              {" "}
+              {/* Empty for spacing */}{" "}
+            </div>
+
+            {/* "Suitable for" label added in first column */}
+            {plans.map((plan, index) => (
+              <div key={index} className="text-center font-medium">
+                {plan.badgeText}
+              </div>
+            ))}
           </div>
 
           {/* Other Columns (Plans) */}
@@ -143,7 +153,7 @@ const PricingTable = () => {
               </div>
               <hr />
               <div className="text-sm mt-4 text-center">
-                {/* Render introText separately */}
+                {/* Render introText */}
                 {plan.introText && (
                   <div className="flex items-center py-3">
                     <div className="text-center w-full font-medium text-black">

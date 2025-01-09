@@ -312,28 +312,6 @@ export default function PricingPlans() {
   if (loading) return <p>Loading...</p>;
   if (error) return <p>{error}</p>;
 
-  const sections = [
-    {
-      id: "techKit",
-      title: "Tech Kit",
-      details: ["Feature 1", "Feature 2", "Feature 3"],
-    },
-    {
-      id: "brandKit",
-      title: "Brand Kit",
-      details: ["Logo Design", "Brand Guidelines", "Stationery Design"],
-    },
-    {
-      id: "socialKit",
-      title: "Social Kit",
-      details: [
-        "Social Media Templates",
-        "Content Plan",
-        "Campaign Management",
-      ],
-    },
-  ];
-
   return (
     <div className="mx-5 max-w-md mt-8 block md:hidden">
       {/* Dropdown */}

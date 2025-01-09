@@ -23,6 +23,9 @@ import PricingHeader from '../schema/pricing/PricingHeader'
 import PricingPlan from '../schema/pricing/PricingPlan'
 import section from '../schema/pricing/section'
 import KitFeature from '../schema/pricing/KitFeature'
+import customPlanCard from '../schema/customPlanCard'
+import ProcessText from '../schema/ProcessText'
+import ProcessStep from '../schema/ProcessStep'
 export default createSchema({
   name: 'default',
   types: schemaTypes.concat([
@@ -48,5 +51,8 @@ export default createSchema({
     PricingHeader,
     PricingPlan,
     KitFeature,
+    customPlanCard,
+    ProcessText,
+    ProcessStep,
   ]),
 })

@@ -1,4 +1,5 @@
 import chooseUs from '../schema/chooseUs'
+import customPlanCard from '../schema/customPlanCard'
 import featuredContent from '../schema/featuredContent'
 import headerContent from '../schema/headerContent'
 import industry from '../schema/industry'
@@ -10,6 +11,8 @@ import KitFeature from '../schema/pricing/KitFeature'
 import PricingHeader from '../schema/pricing/PricingHeader'
 import PricingPlan from '../schema/pricing/PricingPlan'
 import section from '../schema/pricing/section'
+import ProcessStep from '../schema/ProcessStep'
+import ProcessText from '../schema/ProcessText'
 import ratingSection from '../schema/ratingSection'
 import startupIdea from '../schema/startupIdea'
 import startupKit from '../schema/startupKit'
@@ -45,4 +48,7 @@ export const schemaTypes = [
   PricingHeader,
   PricingPlan,
   KitFeature,
+  customPlanCard,
+  ProcessText,
+  ProcessStep,
 ]
