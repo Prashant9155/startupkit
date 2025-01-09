@@ -9,6 +9,13 @@ import OurWork from '../schema/OurWork'
 import ratingSection from '../schema/ratingSection'
 import startupIdea from '../schema/startupIdea'
 import startupKit from '../schema/startupKit'
+import testimonial from '../schema/testimonial'
+import centerCard from '../schema/Testimonials/centerCard'
+import firstTestimonial from '../schema/Testimonials/firstTestimonial'
+import fourthTestimonial from '../schema/Testimonials/fourthTestimonial'
+import secondTestimonial from '../schema/Testimonials/secondTestimonial'
+import thirdTestimonial from '../schema/Testimonials/thirdTestimonial'
+import toolkit from '../schema/toolkit'
 import trustedBy from '../schema/trustedBy'
 
 export const schemaTypes = [
@@ -24,4 +31,11 @@ export const schemaTypes = [
   chooseUs,
   industry,
   OurWork,
+  toolkit,
+  // testimonial,
+  firstTestimonial,
+  secondTestimonial,
+  thirdTestimonial,
+  fourthTestimonial,
+  centerCard,
 ]

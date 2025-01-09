@@ -8,6 +8,7 @@ module.exports = {
         montserrat: ["Montserrat", "sans-serif"],
         inter: ["Inter", "serif"],
         raleway: ["Raleway", "serif"],
+        montserrat: ["Montserrat", "serif"],
       },
     },
   },

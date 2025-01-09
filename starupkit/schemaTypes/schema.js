@@ -12,6 +12,13 @@ import startupIdea from '../schema/startupIdea'
 import chooseUs from '../schema/chooseUs'
 import industry from '../schema/industry'
 import OurWork from '../schema/OurWork'
+import toolkit from '../schema/toolkit'
+import testimonial from '../schema/testimonial'
+import firstTestimonial from '../schema/Testimonials/firstTestimonial'
+import secondTestimonial from '../schema/Testimonials/secondTestimonial'
+import thirdTestimonial from '../schema/Testimonials/thirdTestimonial'
+import fourthTestimonial from '../schema/Testimonials/fourthTestimonial'
+import centerCard from '../schema/Testimonials/centerCard'
 export default createSchema({
   name: 'default',
   types: schemaTypes.concat([
@@ -27,5 +34,12 @@ export default createSchema({
     chooseUs,
     industry,
     OurWork,
+    toolkit,
+    // testimonial,
+    firstTestimonial,
+    secondTestimonial,
+    thirdTestimonial,
+    fourthTestimonial,
+    centerCard,
   ]),
 })

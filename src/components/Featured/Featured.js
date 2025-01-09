@@ -82,7 +82,7 @@ const Featured = () => {
         </p>
       </div>
 
-      <div className="md:mt-20 mt-5 overflow-hidden relative">
+      <div className="md:mt-20   mt-5 overflow-hidden relative">
         <div className="absolute top-0 left-0 h-full md:w-40 w-5 bg-gradient-to-r from-white to-transparent z-10 pointer-events-none"></div>
         <div className="absolute top-0 right-0 h-full md:w-40 w-5 bg-gradient-to-l from-white to-transparent z-10 pointer-events-none"></div>
 

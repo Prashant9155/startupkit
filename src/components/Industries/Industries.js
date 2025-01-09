@@ -117,7 +117,7 @@ const Industries = () => {
               background: "rgba(105, 39, 210, 0.80)",
               boxShadow: "-4px 4px 10px 0px rgba(105, 39, 210, 0.62)",
             }}
-            className="text-white md:py-6 py-4 md:px-10 px-7 rounded-tr-3xl rounded-bl-3xl text-center font-bold md:text-base text-sm"
+            className="text-white md:py-4 py-4 md:px-12 px-7 rounded-tr-3xl rounded-bl-3xl text-center font-bold md:text-base text-sm"
           >
             {industry}
           </div>

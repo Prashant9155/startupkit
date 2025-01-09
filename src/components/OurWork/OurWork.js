@@ -380,6 +380,7 @@ const OurWorks = () => {
           </div>
 
           {/* Image Section */}
+          {/* Image Section */}
           <div className="col-span-2 relative group overflow-hidden">
             <div className="absolute inset-0 bg-gradient-to-t from-purple-700/60 to-black/10 z-10"></div>
             <img
@@ -387,7 +388,7 @@ const OurWorks = () => {
               alt={`Partner ${currentPartner.name}`}
               className="md:h-full rounded-md md:w-[834px] object-cover transition-transform duration-500 ease-in-out group-hover:scale-105"
             />
-            <div className="absolute bottom-4 left-4 z-20">
+            <div className="absolute bottom-4 left-4 z-20 transition-all duration-500 ease-in-out group-hover:bottom-12">
               <p className="text-white font-bold">
                 {currentPartner.description}
               </p>
@@ -400,18 +401,22 @@ const OurWorks = () => {
 
         {/* Partners Tabs */}
         <div className="mt-16 mb-36 flex justify-between">
-          {workData.partners.map((partner, index) => (
+          {workData.partners?.map((partner, index) => (
             <div
               key={index}
               onClick={() => handleTabClick(index)}
-              className={`cursor-pointer text-lg font-semibold ${
+              className={`cursor-pointer text-lg font-semibold transition duration-300 ${
                 activeTab === index ? "text-[#03736D]" : "text-gray-400"
-              } transition duration-300`}
+              }`}
             >
               <img
                 src={partner.logo.asset.url}
                 alt={`Logo of ${partner.name}`}
-                className="h-12 w-full object-cover rounded-full"
+                className={`h-12 w-full object-cover rounded-full transition duration-300 ${
+                  activeTab !== index
+                    ? "blur-[0.7px] opacity-60"
+                    : "blur-0 opacity-100"
+                }`}
               />
             </div>
           ))}
