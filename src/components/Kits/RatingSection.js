@@ -86,7 +86,7 @@ const RatingSection = () => {
       .catch(console.error);
   }, []);
 
-  if (!ratingData) return <div>Loading...</div>; // Show loading state while fetching data
+  if (!ratingData) return <div></div>; // Show loading state while fetching data
 
   return (
     <div>

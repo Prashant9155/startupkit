@@ -29,7 +29,7 @@ const Home = () => {
           <Kits />
           <TrustedBy />
           <Featured />
-          <StartUpKit />
+          {/* <StartUpKit /> */}
           <StartupIdeaUI />
           <ChooseUs />
           <Industries />

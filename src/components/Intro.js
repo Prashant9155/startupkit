@@ -41,7 +41,7 @@ const Intro = () => {
       .catch(console.error);
   }, []);
 
-  if (!introContent) return <p>Loading...</p>;
+  if (!introContent) return <p></p>;
 
   return (
     <div className=" flex justify-center items-center flex-col mx-24">
