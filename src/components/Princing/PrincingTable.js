@@ -71,7 +71,7 @@ const PricingTable = () => {
         >
           {/* First Column (Labels) */}
           <div className="py-4 px-6 font-medium text-center w-full">
-            <div className="text-xl font-bold">Tech Kit</div>
+            <div className="text-xl font-bold "></div>
           </div>
 
           {/* Other Columns (Plans) */}

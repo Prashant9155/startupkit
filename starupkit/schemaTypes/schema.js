@@ -19,6 +19,10 @@ import secondTestimonial from '../schema/Testimonials/secondTestimonial'
 import thirdTestimonial from '../schema/Testimonials/thirdTestimonial'
 import fourthTestimonial from '../schema/Testimonials/fourthTestimonial'
 import centerCard from '../schema/Testimonials/centerCard'
+import PricingHeader from '../schema/pricing/PricingHeader'
+import PricingPlan from '../schema/pricing/PricingPlan'
+import section from '../schema/pricing/section'
+import KitFeature from '../schema/pricing/KitFeature'
 export default createSchema({
   name: 'default',
   types: schemaTypes.concat([
@@ -41,5 +45,8 @@ export default createSchema({
     thirdTestimonial,
     fourthTestimonial,
     centerCard,
+    PricingHeader,
+    PricingPlan,
+    KitFeature,
   ]),
 })

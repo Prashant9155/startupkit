@@ -6,6 +6,10 @@ import intro from '../schema/intro'
 import kits from '../schema/kits'
 import Navbar from '../schema/Navbar'
 import OurWork from '../schema/OurWork'
+import KitFeature from '../schema/pricing/KitFeature'
+import PricingHeader from '../schema/pricing/PricingHeader'
+import PricingPlan from '../schema/pricing/PricingPlan'
+import section from '../schema/pricing/section'
 import ratingSection from '../schema/ratingSection'
 import startupIdea from '../schema/startupIdea'
 import startupKit from '../schema/startupKit'
@@ -38,4 +42,7 @@ export const schemaTypes = [
   thirdTestimonial,
   fourthTestimonial,
   centerCard,
+  PricingHeader,
+  PricingPlan,
+  KitFeature,
 ]
