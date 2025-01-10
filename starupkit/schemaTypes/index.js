@@ -1,6 +1,12 @@
+import AboutUsHeader from '../schema/aboutUsSection/AboutUsHeader'
+import portfolio from '../schema/aboutUsSection/portfolio'
+import ProfileOne from '../schema/aboutUsSection/ProfileOne'
+import ProfileTwo from '../schema/aboutUsSection/ProfileTwo'
 import chooseUs from '../schema/chooseUs'
 import customPlanCard from '../schema/customPlanCard'
+import Faq from '../schema/Faq'
 import featuredContent from '../schema/featuredContent'
+import footer from '../schema/footer'
 import headerContent from '../schema/headerContent'
 import industry from '../schema/industry'
 import intro from '../schema/intro'
@@ -51,4 +57,10 @@ export const schemaTypes = [
   customPlanCard,
   ProcessText,
   ProcessStep,
+  AboutUsHeader,
+  ProfileOne,
+  ProfileTwo,
+  portfolio,
+  Faq,
+  footer,
 ]

@@ -26,7 +26,7 @@ const Home = () => {
       <div className="">
         <main className="mt-8 md:mt-6">
           <Intro />
-          <Kits />
+          {/* <Kits /> */}
           <TrustedBy />
           <Featured />
           {/* <StartUpKit /> */}

@@ -26,6 +26,12 @@ import KitFeature from '../schema/pricing/KitFeature'
 import customPlanCard from '../schema/customPlanCard'
 import ProcessText from '../schema/ProcessText'
 import ProcessStep from '../schema/ProcessStep'
+import AboutUsHeader from '../schema/aboutUsSection/AboutUsHeader'
+import ProfileOne from '../schema/aboutUsSection/ProfileOne'
+import ProfileTwo from '../schema/aboutUsSection/ProfileTwo'
+import portfolio from '../schema/aboutUsSection/portfolio'
+import Faq from '../schema/Faq'
+import footer from '../schema/footer'
 export default createSchema({
   name: 'default',
   types: schemaTypes.concat([
@@ -54,5 +60,11 @@ export default createSchema({
     customPlanCard,
     ProcessText,
     ProcessStep,
+    AboutUsHeader,
+    ProfileOne,
+    ProfileTwo,
+    portfolio,
+    Faq,
+    footer,
   ]),
 })
