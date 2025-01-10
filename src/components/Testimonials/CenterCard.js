@@ -88,16 +88,16 @@ const CenterCard = () => {
       </div>
 
       {/* Company Image */}
-      <div className="md:w-[380px] w-full h-[299px] md:my-7 my-4 md:h-[241px] pt-7 rounded-xl">
+      <div className="">
         <img
           src={content.companyImage?.asset.url}
           alt="Company"
-          className="md:w-full h-full"
+          className="md:w-[380px] flex  w-full h-[299px] md:my-7 my-4 md:h-[241px] pt-7 rounded-xl"
         />
       </div>
 
       {/* Description */}
-      <p className="md:text-sm text-xs font-albert font-normal mb-8">
+      <p className="md:text-sm text-xs font-albert font-normal   md:mt-0">
         {content.description}
       </p>
 

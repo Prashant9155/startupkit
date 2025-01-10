@@ -31,9 +31,9 @@ const Home = () => {
 
           <TrustedBy />
           <Featured />
-          <StartUpKit />
+          {/* <StartUpKit /> */}
           <StartupIdeaUI />
-          {/* <ChooseUs />
+          <ChooseUs />
           <Industries />
           <OurWorks />
           <OurToolkit />
@@ -42,7 +42,7 @@ const Home = () => {
           <CustomPlanCard />
           <Process />
           <AboutUs />
-          <FAQ /> */}
+          <FAQ />
           {/* <BookCall /> */}
         </main>
       </div>

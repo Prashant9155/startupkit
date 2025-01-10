@@ -70,13 +70,13 @@ const ProfileTwo = () => {
   }
 
   return (
-    <div>
+    <div className="flex flex-col-reverse">
       {/* Happy Clients Badge */}
       <div
         style={{
           background: "linear-gradient(283deg, #A275DA 2.56%, #4141FA 96.37%)",
         }}
-        className="flex flex-col mt-4 md:mt-0 gap-3 text-white p-3 rounded-lg"
+        className="flex mb-7 md:mb-0 flex-col mt-4 md:mt-0 gap-3 text-white p-3 rounded-lg"
       >
         <span className="text-xl">
           <img src={smile} className="w-6 h-6" alt="Happy Clients Icon" />
@@ -103,7 +103,7 @@ const ProfileTwo = () => {
           <img
             src={profile.profileImage.asset.url}
             alt={profile.name}
-            className="rounded-full md:w-full md:h-full w-32 h-32"
+            className="rounded-full w-full h-full"
           />
         </div>
       </div>
