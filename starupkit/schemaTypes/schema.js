@@ -32,6 +32,11 @@ import ProfileTwo from '../schema/aboutUsSection/ProfileTwo'
 import portfolio from '../schema/aboutUsSection/portfolio'
 import Faq from '../schema/Faq'
 import footer from '../schema/footer'
+import startupIdeaUI from '../schema/startupUIdea/startupIdeaUI'
+import BudgetConstraint from '../schema/startupUIdea/BudgetConstraint'
+import reliableTech from '../schema/startupUIdea/reliableTech'
+import mvpProblem from '../schema/startupUIdea/mvpProblem'
+import timeConstraint from '../schema/startupUIdea/timeConstraint'
 export default createSchema({
   name: 'default',
   types: schemaTypes.concat([
@@ -43,7 +48,11 @@ export default createSchema({
     trustedBy,
     featuredContent,
     startupKit,
-    startupIdea,
+    startupIdeaUI,
+    BudgetConstraint,
+    reliableTech,
+    mvpProblem,
+    timeConstraint,
     chooseUs,
     industry,
     OurWork,

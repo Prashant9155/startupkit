@@ -22,6 +22,11 @@ import ProcessText from '../schema/ProcessText'
 import ratingSection from '../schema/ratingSection'
 import startupIdea from '../schema/startupIdea'
 import startupKit from '../schema/startupKit'
+import BudgetConstraint from '../schema/startupUIdea/BudgetConstraint'
+import mvpProblem from '../schema/startupUIdea/mvpProblem'
+import reliableTech from '../schema/startupUIdea/reliableTech'
+import startupIdeaUI from '../schema/startupUIdea/startupIdeaUI'
+import timeConstraint from '../schema/startupUIdea/timeConstraint'
 import testimonial from '../schema/testimonial'
 import centerCard from '../schema/Testimonials/centerCard'
 import firstTestimonial from '../schema/Testimonials/firstTestimonial'
@@ -40,7 +45,11 @@ export const schemaTypes = [
   trustedBy,
   featuredContent,
   startupKit,
-  startupIdea,
+  startupIdeaUI,
+  BudgetConstraint,
+  reliableTech,
+  mvpProblem,
+  timeConstraint,
   chooseUs,
   industry,
   OurWork,
