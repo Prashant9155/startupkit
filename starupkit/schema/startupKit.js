@@ -1,5 +1,3 @@
-// schemas/startupKit.js
-
 export default {
   name: 'startupKit',
   title: 'Startup Kit',
@@ -50,7 +48,7 @@ export default {
     {
       name: 'thirdColumnContent',
       title: 'Third Column Content',
-      type: 'text',
+      type: 'image',
     },
   ],
 }

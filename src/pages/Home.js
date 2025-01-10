@@ -19,6 +19,7 @@ import AboutUs from "../components/AboutUs/AboutUs";
 import FAQ from "../components/FAQ/FAQ";
 import BookCall from "../components/BookCall/BookCall";
 import Footer from "../components/Footer/Footer";
+import OneStopKit from "../components/Kits/OneStopKit";
 
 const Home = () => {
   return (
@@ -26,12 +27,13 @@ const Home = () => {
       <div className="">
         <main className="mt-8 md:mt-6">
           <Intro />
-          {/* <Kits /> */}
+          <Kits />
+
           <TrustedBy />
           <Featured />
-          {/* <StartUpKit /> */}
+          <StartUpKit />
           <StartupIdeaUI />
-          <ChooseUs />
+          {/* <ChooseUs />
           <Industries />
           <OurWorks />
           <OurToolkit />
@@ -40,7 +42,7 @@ const Home = () => {
           <CustomPlanCard />
           <Process />
           <AboutUs />
-          <FAQ />
+          <FAQ /> */}
           {/* <BookCall /> */}
         </main>
       </div>

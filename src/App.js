@@ -1,4 +1,4 @@
-import React from "react";
+import React, { useState, useEffect } from "react";
 import { BrowserRouter as Router, Routes, Route } from "react-router-dom";
 import Navbar from "./components/Navbar/Navbar";
 import Home from "./pages/Home";
@@ -13,12 +13,30 @@ import BlogDetail from "./pages/blogs/BlogDetail";
 import ScrollToTop from "./ScrollToTop";
 
 function App() {
+  const [isFixed, setIsFixed] = useState(false);
+
+  useEffect(() => {
+    const handleScroll = () => {
+      // If the scroll position is more than 50px from the top, set navbar as fixed
+      if (window.scrollY > 50) {
+        setIsFixed(true);
+      } else {
+        setIsFixed(false);
+      }
+    };
+
+    window.addEventListener("scroll", handleScroll);
+    return () => {
+      window.removeEventListener("scroll", handleScroll);
+    };
+  }, []);
+
   return (
     <Router>
-      <ScrollToTop /> {/* Place ScrollToTop inside Router */}
+      <ScrollToTop />
       <div>
         <Header />
-        <Navbar />
+        <Navbar isFixed={isFixed} /> {/* Pass isFixed as prop to Navbar */}
         <Routes>
           <Route path="/" element={<Home />} />
           <Route path="/pricing" element={<PricingPage />} />
@@ -26,7 +44,6 @@ function App() {
           <Route path="/contact" element={<ContactUsPage />} />
           <Route path="/elempyad" element={<ElympiadPage />} />
           <Route path="/blog/:id" element={<BlogDetail />} />
-          {/* <Route path="/case-study-detail" component={<CaseStudyDetail />} /> */}
         </Routes>
         <Footer />
       </div>

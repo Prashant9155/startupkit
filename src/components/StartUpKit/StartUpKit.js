@@ -297,21 +297,16 @@
 // export default StartUpKit;
 
 import React, { useState, useEffect } from "react";
-import sanityClient from "@sanity/client"; // Sanity Client import
-
-// Images (unchanged)
-import techKit from "../../assets/techKit.png";
-import socialKit from "../../assets/socialKit.png";
-import brandKit from "../../assets/brandKit.png";
+import sanityClient from "@sanity/client";
 import check from "../../assets/check.png";
-import topLogo from "../../assets/topLogo.png";
-import leftLogo from "../../assets/leftLogo.png";
-import dashboardImage from "../../assets/dashboardImage.png";
-import websiteImage from "../../assets/websiteImage.png";
-import appImage from "../../assets/appImg.png";
-import brandKitImage from "../../assets/brandKitImage.png";
 import client from "../../sanityClient";
+import imageUrlBuilder from "@sanity/image-url";
 
+const builder = imageUrlBuilder(client);
+
+function urlFor(source) {
+  return builder.image(source);
+}
 const StartUpKit = () => {
   const [kits, setKits] = useState([]);
   const [activeKit, setActiveKit] = useState(null);
@@ -357,9 +352,9 @@ const StartUpKit = () => {
                     ? "linear-gradient(0deg, rgba(105, 39, 210, 0.20) -80.68%, rgba(43, 146, 249, 0.20) 100%)"
                     : "transparent",
               }}
-              className={`px-5 py-5 rounded-lg text-black group cursor-pointer transition-all duration-300`}
+              className={`px-4 py-4 rounded-lg text-black group cursor-pointer transition-all duration-300`}
             >
-              <img src={kit.logo} className="w-auto h-8 mb-3" />
+              <img src={urlFor(kit.logo).url()} className="w-auto h-8 mb-3" />
               <div className="flex items-center">
                 <h3
                   style={{
@@ -379,7 +374,7 @@ const StartUpKit = () => {
                 </h3>
               </div>
 
-              <p className="text-sm font-normal mt-4 font-albert leading-7">
+              <p className="text-sm font-normal mt-2 font-albert leading-7">
                 {kit.details}
               </p>
             </div>
@@ -410,88 +405,14 @@ const StartUpKit = () => {
           </ul>
         </div>
         {/* Third Column */}
-        <div className="bg-[#EFF0E9] rounded-lg relative flex justify-center items-center p-5">
-          {activeKit.title === "Tech Kit" && (
-            <div
-              className="absolute top-[-20px] left-[0rem] w-[200px] h-[150px]"
-              style={{
-                backgroundImage: `url(${topLogo})`,
-                backgroundSize: "cover",
-                backgroundPosition: "center",
-              }}
-            ></div>
+        <div className="   ">
+          {activeKit.thirdColumnContent && (
+            <img
+              src={urlFor(activeKit.thirdColumnContent.asset).url()}
+              alt={`${activeKit.title} Content`}
+              className=" md:h-[650px]"
+            />
           )}
-
-          {/* Left logo */}
-          {activeKit.title === "Tech Kit" && (
-            <div
-              className="absolute top-[60px] right-[-40px] w-[150px] h-[150px] rounded-full"
-              style={{
-                backgroundImage: `url(${leftLogo})`,
-                backgroundSize: "cover",
-                backgroundPosition: "center",
-              }}
-            ></div>
-          )}
-
-          {/* Main content */}
-          <div className="relative flex flex-col items-center">
-            {activeKit.title === "Tech Kit" && (
-              <div className="relative">
-                <img
-                  src={dashboardImage}
-                  alt="Dashboard"
-                  className="rounded-lg w-[300px] h-[243px]"
-                />
-                <span className="absolute top-[-20px] left-[50%] translate-x-[-50%] text-black text-sm font-semibold">
-                  Dashboard
-                </span>
-              </div>
-            )}
-
-            {activeKit.title === "Tech Kit" && (
-              <div className="relative w-full">
-                <div className="absolute top-[50%] left-[20%] translate-x-[-50%] translate-y-[-50%]">
-                  <img
-                    src={appImage}
-                    alt="App"
-                    className="rounded-lg w-16 h-32 z-[10]"
-                  />
-                  <span className="absolute top-[100%] left-[50%] translate-x-[-50%] mt-2 text-black text-sm font-semibold">
-                    App
-                  </span>
-                </div>
-
-                <div className="absolute top-[50%] w-[206px] left-[70%] translate-x-[-50%] translate-y-[-50%]">
-                  <img
-                    src={websiteImage}
-                    alt="Website"
-                    className="w-[200px] h-[147px] z-[10]"
-                  />
-                </div>
-              </div>
-            )}
-
-            {activeKit.title === "Brand Kit" && (
-              <div className="mt-2">
-                <img
-                  src={brandKitImage}
-                  alt="Brand Kit Special Features"
-                  className="mx-auto"
-                />
-              </div>
-            )}
-
-            {activeKit.title === "Social Kit" && (
-              <div className="mt-2">
-                <img
-                  src={brandKitImage}
-                  alt="Social Kit Special Features"
-                  className="mx-auto"
-                />
-              </div>
-            )}
-          </div>
         </div>
       </div>
     </div>

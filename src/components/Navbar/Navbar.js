@@ -90,7 +90,7 @@ import React, { useState, useEffect } from "react";
 import { Link } from "react-router-dom";
 import client, { urlFor } from "../../sanityClient";
 
-const Navbar = () => {
+const Navbar = ({ isFixed }) => {
   const [isMobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [navData, setNavData] = useState(null);
 
@@ -114,7 +114,11 @@ const Navbar = () => {
   if (!navData) return null; // Show nothing until data is loaded
 
   return (
-    <nav className="bg-white px-0 md:px-14 md:mt-6 mt-3">
+    <nav
+      className={`bg-white px-0 md:px-14 md:mt-0  navbar  ${
+        isFixed ? "fixed top-0 left-0 w-full z-50 shadow-lg" : ""
+      }`}
+    >
       <div className="flex justify-between px-4 items-center">
         {/* Logo */}
         <div className="py-2 flex items-center">

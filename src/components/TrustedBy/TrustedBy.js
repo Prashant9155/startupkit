@@ -147,9 +147,16 @@ const TrustedBy = () => {
 
   return (
     <div className="bg-white md:mt-36 mt-20">
-      <div className="text-center">
-        <h2 className="md:text-4xl text-xl font-bold text-black font-albert">
+      <div className="text-center mx-24 md:mx-0">
+        {/* <h2 className="md:text-4xl text-xl font-bold text-black font-albert">
           {title}
+        </h2> */}
+
+        <h2 className="md:text-4xl text-xl font-bold text-black font-albert">
+          Trusted by Start-Ups big <br className="md:hidden" /> and small ,
+          <span className="bg-gradient-to-r from-purple-500 to-purple-500 bg-clip-text text-transparent">
+            everyone.
+          </span>
         </h2>
         <p className="font-albert font-medium md:text-2xl text-sm md:mt-9 mt-6">
           {description}
@@ -161,7 +168,7 @@ const TrustedBy = () => {
         <div className="absolute top-0 left-0 h-full w-40 bg-gradient-to-r from-white to-transparent z-10 pointer-events-none"></div>
         <div className="absolute top-0 right-0 h-full w-40 bg-gradient-to-l from-white to-transparent z-10 pointer-events-none"></div>
 
-        <Marquee gradient={false} speed={70} loop={0} pauseOnHover={true}>
+        <Marquee gradient={false} speed={40} loop={0} pauseOnHover={true}>
           {rows.map((row, rowIndex) => (
             <div key={rowIndex} className="flex space-x-6">
               {row.map((logo, index) => (
@@ -182,7 +189,7 @@ const TrustedBy = () => {
         <div className="absolute top-0 left-0 h-full md:w-40 w-5 bg-gradient-to-r from-white to-transparent z-10 pointer-events-none"></div>
         <div className="absolute top-0 right-0 h-full md:w-40 w-5 bg-gradient-to-l from-white to-transparent z-10 pointer-events-none"></div>
 
-        <Marquee gradient={false} speed={70} loop={0} pauseOnHover={true}>
+        <Marquee gradient={false} speed={40} loop={0} pauseOnHover={true}>
           {rows.map((row, rowIndex) => (
             <div key={rowIndex} className="flex space-x-6">
               {row.map((logo, index) => (

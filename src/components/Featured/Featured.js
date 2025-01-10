@@ -86,7 +86,7 @@ const Featured = () => {
         <div className="absolute top-0 left-0 h-full md:w-40 w-5 bg-gradient-to-r from-white to-transparent z-10 pointer-events-none"></div>
         <div className="absolute top-0 right-0 h-full md:w-40 w-5 bg-gradient-to-l from-white to-transparent z-10 pointer-events-none"></div>
 
-        <Marquee gradient={false} speed={70} loop={0} pauseOnHover={true}>
+        <Marquee gradient={false} speed={40} loop={0} pauseOnHover={true}>
           {featuredContent.logos.map((logo, index) => (
             <img
               key={index}
