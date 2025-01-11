@@ -1,5 +1,6 @@
 import React from "react";
-import CallCalender from "./CallCalender";
+import CallCalender from "./ScheduleMeeting";
+import ScheduleMeeting from "./ScheduleMeeting";
 
 const BookCall = () => {
   return (
@@ -24,8 +25,9 @@ const BookCall = () => {
           captivating visual experiences.
         </p>
       </div>
+      <div>{/* <CallCalender /> */}</div>
       <div>
-        <CallCalender />
+        <ScheduleMeeting />
       </div>
     </div>
   );

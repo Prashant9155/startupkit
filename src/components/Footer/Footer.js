@@ -244,11 +244,11 @@ const Footer = () => {
   if (!footerData) return null;
 
   return (
-    <footer className="mx-7 md:mt-36 mt-20 mb-11">
+    <footer className="mx-4 md:mt-36 mt-20 mb-11">
       <div className="grid grid-cols-1 md:grid-cols-5">
         {/* Our Brands */}
         <div className="mb-8 md:mb-0">
-          <h3 className="md:text-2xl text-sm font-bold font-albert mb-5">
+          <h3 className="md:text-2xl text-sm font-bold font-albert md:mb-5 mb-2">
             Our Brands
           </h3>
           <ul className="md:space-y-8 flex  md:block  gap-2 md:gap-0">
@@ -295,7 +295,7 @@ const Footer = () => {
           <div
             className={`flex justify-between items-center ${
               isMobile ? "cursor-pointer" : ""
-            } md:text-2xl text-sm font-bold font-albert mb-5`}
+            } md:text-2xl text-sm font-bold font-albert md:mb-5 mb-2`}
             onClick={() => isMobile && toggleSection("legal")}
           >
             Legal
@@ -319,7 +319,7 @@ const Footer = () => {
           <div
             className={`flex justify-between items-center ${
               isMobile ? "cursor-pointer" : ""
-            } md:text-2xl text-sm font-bold font-albert mb-5`}
+            } md:text-2xl text-sm font-bold font-albert md:mb-5 mb-2 mt-3 md:mt-0`}
             onClick={() => isMobile && toggleSection("contact")}
           >
             Contact us
@@ -337,7 +337,7 @@ const Footer = () => {
           <div
             className={`flex justify-between items-center ${
               isMobile ? "cursor-pointer" : ""
-            } md:text-2xl text-sm font-bold font-albert mb-5`}
+            } md:text-2xl text-sm font-bold font-albert md:mb-5 mb-2 mt-3 md:mt-0`}
             onClick={() => isMobile && toggleSection("follow")}
           >
             Follow us

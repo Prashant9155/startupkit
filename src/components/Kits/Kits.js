@@ -156,6 +156,7 @@ import RatingSection from "./RatingSection";
 import "slick-carousel/slick/slick.css";
 import "slick-carousel/slick/slick-theme.css";
 import OneStopKit from "./OneStopKit";
+import SliderKit from "./SliderKit";
 
 const Kits = () => {
   const [kitData, setKitData] = useState([]);
@@ -172,7 +173,7 @@ const Kits = () => {
 
   useEffect(() => {
     const fetchData = async () => {
-      const query = `*[_type == "kit"]{title, bgColor, description}`;
+      const query = `*[_type == "kit"]{title, description}`;
       try {
         const data = await client.fetch(query);
         setKitData(data);
@@ -185,38 +186,44 @@ const Kits = () => {
   }, []);
 
   return (
-    <div className="mt-4 flex md:flex-col flex-col-reverse items-center text-center mx:20">
-      {/* Main Header */}
+    <>
+      <div className="mt-4 flex md:flex-col flex-col-reverse items-center text-center mx:20">
+        <div className="hidden md:block">
+          <OneStopKit />
+        </div>
 
-      <div className="hidden md:block">
-        <OneStopKit />
-      </div>
+        <div
+          style={{ filter: "drop-shadow(0px 4.5px 0px rgba(0, 0, 0, 0.20))" }}
+          className="grid md:grid-cols-3 gap-12 mt-20"
+        >
+          {kitData.map((kit, index) => (
+            <div
+              key={index}
+              className={`bg-[#F3EBFF] hidden md:block pb-4 pt-5 px-4 w-[238px] text-center rounded-tl-[30px] rounded-tr-[30px] rounded-br-[30px] rounded-bl-[30px]`}
+            >
+              <h3 className="text-2xl font-bold font-albert mb-4 mt-3">
+                {kit.title}
+              </h3>
+              <p className="text-sm mb-6">
+                <strong className="font-bold font-albert">
+                  What It Does:{" "}
+                </strong>
+                <span className="font-light">
+                  {kit.description?.whatItDoes}
+                </span>
+              </p>
+              <p className="text-sm">
+                <strong className="font-bold font-albert">
+                  How It Helps:{" "}
+                </strong>
+                <span className="font-light">
+                  {kit.description?.howItHelps}
+                </span>
+              </p>
+            </div>
+          ))}
 
-      {/* Kits Section */}
-      <div
-        style={{ filter: "drop-shadow(0px 4.5px 0px rgba(0, 0, 0, 0.20))" }}
-        className="grid grid-cols-1 sm:grid-cols-3 gap-12 mt-20"
-      >
-        {kitData.map((kit, index) => (
-          <div
-            key={index}
-            className={`bg-[#F3EBFF] hidden md:block pb-4 pt-5 px-4 w-[238px] text-center rounded-tl-[30px] rounded-tr-[30px] rounded-br-[30px] rounded-bl-[30px]`}
-          >
-            <h3 className="text-2xl font-bold font-albert mb-4 mt-3">
-              {kit.title}
-            </h3>
-            <p className="text-sm mb-6">
-              <strong className="font-bold font-albert">What It Does: </strong>
-              <span className="font-light">{kit.description?.whatItDoes}</span>
-            </p>
-            <p className="text-sm">
-              <strong className="font-bold font-albert">How It Helps: </strong>
-              <span className="font-light">{kit.description?.howItHelps}</span>
-            </p>
-          </div>
-        ))}
-
-        <div className="block  md:hidden  mt-6 mx-16">
+          {/* <div className="block  md:hidden  mt-6 mx-16">
           <Slider {...settings} className="">
             {kitData.map((kit, index) => (
               <div
@@ -241,14 +248,17 @@ const Kits = () => {
               </div>
             ))}
           </Slider>
+        </div> */}
         </div>
+
+        <div className="inline md:hidden">
+          <OneStopKit />
+        </div>
+        <RatingSection />
       </div>
 
-      <div className="block md:hidden">
-        <OneStopKit />
-      </div>
-      <RatingSection />
-    </div>
+      <SliderKit />
+    </>
   );
 };
 

@@ -28,7 +28,6 @@ const Home = () => {
         <main className="mt-8 md:mt-6">
           <Intro />
           <Kits />
-
           <TrustedBy />
           <Featured />
           {/* <StartUpKit /> */}

@@ -153,7 +153,7 @@ const FAQ = () => {
               }}
             >
               {activeIndex === index && (
-                <p className="ml-14 md:text-sm text-xs text-[#363049] font-normal font-inter">
+                <p className="md:ml-14 md:text-sm text-xs text-[#363049] font-normal font-inter">
                   {faq.answer}
                 </p>
               )}

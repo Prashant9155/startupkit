@@ -37,6 +37,7 @@ import BudgetConstraint from '../schema/startupUIdea/BudgetConstraint'
 import reliableTech from '../schema/startupUIdea/reliableTech'
 import mvpProblem from '../schema/startupUIdea/mvpProblem'
 import timeConstraint from '../schema/startupUIdea/timeConstraint'
+import pricingPlanCard from '../schema/pricing/pricingPlanCard'
 export default createSchema({
   name: 'default',
   types: schemaTypes.concat([
@@ -65,6 +66,7 @@ export default createSchema({
     centerCard,
     PricingHeader,
     PricingPlan,
+    pricingPlanCard,
     KitFeature,
     customPlanCard,
     ProcessText,

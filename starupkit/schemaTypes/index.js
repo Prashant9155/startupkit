@@ -16,6 +16,7 @@ import OurWork from '../schema/OurWork'
 import KitFeature from '../schema/pricing/KitFeature'
 import PricingHeader from '../schema/pricing/PricingHeader'
 import PricingPlan from '../schema/pricing/PricingPlan'
+import pricingPlanCard from '../schema/pricing/pricingPlanCard'
 import section from '../schema/pricing/section'
 import ProcessStep from '../schema/ProcessStep'
 import ProcessText from '../schema/ProcessText'
@@ -62,6 +63,7 @@ export const schemaTypes = [
   centerCard,
   PricingHeader,
   PricingPlan,
+  pricingPlanCard,
   KitFeature,
   customPlanCard,
   ProcessText,

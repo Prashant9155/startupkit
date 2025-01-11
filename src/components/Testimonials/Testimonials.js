@@ -13,31 +13,24 @@ const Testimonials = () => {
       <div className="text-[#6927D2] md:text-5xl text-xl justify-center flex md:mb-16 mb-12 font-bold text-center">
         Built for founders like you <br /> loved by founders like you
       </div>
-      <div className="flex flex-col md:flex-row justify-between m-6 md:mx-10">
-        {/* Left Column with Two Cards */}
-        <div className="flex flex-col w-full md:w-[386px] mx-2">
-          {/* First Card */}
+      <div className="flex flex-col md:flex-row justify-between m-4 md:mx-10">
+        <div className="flex flex-col  md:w-[386px] mx-2">
           <FirstTestimonial />
 
-          {/* Second Card  */}
           <div className="flex flex-col mb-10 md:mb-0 items-start md:border md:border-l-0 md:border-b-0 border-r-[#A275DA] border-b-[#A275DA] md:pt-7 md:pb-3 md:pr-7 ">
             <SecondTestimonial />
           </div>
         </div>
 
-        {/* Center Card */}
-        <div className="flex flex-col   rounded-md  w-full md:w-[386px] mx-2 bg-white">
+        <div className="flex flex-col   rounded-md   md:w-[386px] mx-2 bg-white">
           <CenterCard />
         </div>
 
-        {/* Right Card */}
-        <div className="flex flex-col w-[386px] mx-2 md:mt-0 mt-10">
-          {/* third Card */}
+        <div className="flex flex-col md:w-[386px] mx-2 md:mt-0 mt-10">
           <div className="flex flex-col mb-10 md:mb-0 items-start md:border md:border-r-0 md:border-t-0 border-l-[#A275DA] border-b-[#A275DA] md:pt-7 md:pb-3 md:pl-7 ">
             <ThirdTestimonial />
           </div>
 
-          {/* Second Card (Duplicate of Left Card) */}
           <div className="flex flex-col mb-10 md:mb-0 items-start md:border md:border-r-0 md:border-b-0 border-l-[#A275DA] border-b-[#A275DA] md:pt-7 md:pb-3 md:pl-7 ">
             <FourthTestimonial />
           </div>
