@@ -2,6 +2,7 @@ import AboutUsHeader from '../schema/aboutUsSection/AboutUsHeader'
 import portfolio from '../schema/aboutUsSection/portfolio'
 import ProfileOne from '../schema/aboutUsSection/ProfileOne'
 import ProfileTwo from '../schema/aboutUsSection/ProfileTwo'
+import blog from '../schema/blogPage/blog'
 import chooseUs from '../schema/chooseUs'
 import customPlanCard from '../schema/customPlanCard'
 import Faq from '../schema/Faq'
@@ -74,4 +75,5 @@ export const schemaTypes = [
   portfolio,
   Faq,
   footer,
+  blog,
 ]

@@ -99,7 +99,7 @@ const CustomPlanCard = () => {
 
       {/* Right Section: Text Content */}
       <div className="flex-grow">
-        <h2 className="md:text-3xl text-2xl font-bold font-albert">
+        <h2 className="md:text-3xl text-center md:text-left text-xl font-bold font-albert">
           {customPlanData.title}
         </h2>
         <p className="md:text-xl text-base text-center md:text-left font-medium font-albert md:mt-6 mt-5">

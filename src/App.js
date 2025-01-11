@@ -11,6 +11,7 @@ import ElympiadPage from "./pages/caseStudy/ElympiadPage";
 import CaseStudyDetail from "./pages/caseStudy/CaseStudyDetail";
 import BlogDetail from "./pages/blogs/BlogDetail";
 import ScrollToTop from "./ScrollToTop";
+import CaseStudyDetailPage from "./pages/blogs/CaseStudyDetailPage";
 
 function App() {
   const [isFixed, setIsFixed] = useState(false);
@@ -44,6 +45,7 @@ function App() {
           <Route path="/contact" element={<ContactUsPage />} />
           <Route path="/elempyad" element={<ElympiadPage />} />
           <Route path="/blog/:id" element={<BlogDetail />} />
+          <Route path="/case-study/:id" element={<CaseStudyDetailPage />} />
         </Routes>
         <Footer />
       </div>

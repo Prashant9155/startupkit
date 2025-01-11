@@ -76,7 +76,7 @@ const ProfileTwo = () => {
         style={{
           background: "linear-gradient(283deg, #A275DA 2.56%, #4141FA 96.37%)",
         }}
-        className="flex mb-7 md:mb-0 flex-col mt-4 md:mt-0 gap-3 text-white p-3 rounded-lg"
+        className="flex mb-7 md:mb-0 flex-col mt-4 md:mt-0 gap-3 text-white p-3 rounded-lg "
       >
         <span className="text-xl">
           <img src={smile} className="w-6 h-6" alt="Happy Clients Icon" />
@@ -92,7 +92,7 @@ const ProfileTwo = () => {
       </div>
 
       {/* Profile 2 */}
-      <div className="flex flex-col gap-4 border border-[#A275DA] md:w-56 md:h-[302px] h-[386px] w-full rounded-lg">
+      <div className="flex flex-col gap-4 md:mb-3   border border-[#A275DA] md:w-56 md:h-[302px] h-[386px] w-full rounded-lg">
         <div className="text-left p-3">
           <h4 className="font-bold text-base font-albert text-left mt-2 md:mt-0 mb-1">
             {profile.name}

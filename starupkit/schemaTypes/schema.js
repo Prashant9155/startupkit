@@ -77,5 +77,6 @@ export default createSchema({
     portfolio,
     Faq,
     footer,
+    blog,
   ]),
 })
