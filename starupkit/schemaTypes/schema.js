@@ -38,6 +38,9 @@ import reliableTech from '../schema/startupUIdea/reliableTech'
 import mvpProblem from '../schema/startupUIdea/mvpProblem'
 import timeConstraint from '../schema/startupUIdea/timeConstraint'
 import pricingPlanCard from '../schema/pricing/pricingPlanCard'
+import contactHeader from '../schema/contactUsPage/contactHeader'
+import contactInfo from '../schema/contactUsPage/contactInfo'
+import newsletter from '../schema/contactUsPage/newsletter'
 export default createSchema({
   name: 'default',
   types: schemaTypes.concat([
@@ -78,5 +81,8 @@ export default createSchema({
     Faq,
     footer,
     blog,
+    contactHeader,
+    contactInfo,
+    newsletter,
   ]),
 })

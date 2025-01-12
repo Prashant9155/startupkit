@@ -4,6 +4,9 @@ import ProfileOne from '../schema/aboutUsSection/ProfileOne'
 import ProfileTwo from '../schema/aboutUsSection/ProfileTwo'
 import blog from '../schema/blogPage/blog'
 import chooseUs from '../schema/chooseUs'
+import contactHeader from '../schema/contactUsPage/contactHeader'
+import contactInfo from '../schema/contactUsPage/contactInfo'
+import newsletter from '../schema/contactUsPage/newsletter'
 import customPlanCard from '../schema/customPlanCard'
 import Faq from '../schema/Faq'
 import featuredContent from '../schema/featuredContent'
@@ -76,4 +79,7 @@ export const schemaTypes = [
   Faq,
   footer,
   blog,
+  contactHeader,
+  contactInfo,
+  newsletter,
 ]

@@ -28,10 +28,10 @@ const Home = () => {
         <main className="mt-8 md:mt-6">
           <Intro />
           <Kits />
-          <TrustedBy />
-          <Featured />
+          {/* <TrustedBy /> */}
+          {/* <Featured /> */}
           {/* <StartUpKit /> */}
-          <StartupIdeaUI />
+          {/* <StartupIdeaUI />
           <ChooseUs />
           <Industries />
           <OurWorks />
@@ -41,7 +41,7 @@ const Home = () => {
           <CustomPlanCard />
           <Process />
           <AboutUs />
-          <FAQ />
+          <FAQ /> */}
           {/* <BookCall /> */}
         </main>
       </div>

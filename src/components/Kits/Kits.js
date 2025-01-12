@@ -157,6 +157,7 @@ import "slick-carousel/slick/slick.css";
 import "slick-carousel/slick/slick-theme.css";
 import OneStopKit from "./OneStopKit";
 import SliderKit from "./SliderKit";
+import OneStopKitMobile from "./OneStopKitMobile";
 
 const Kits = () => {
   const [kitData, setKitData] = useState([]);
@@ -187,7 +188,7 @@ const Kits = () => {
 
   return (
     <>
-      <div className="mt-4 flex md:flex-col flex-col-reverse items-center text-center mx:20">
+      <div className="mt-5 flex md:flex-col flex-col-reverse items-center text-center mx:20">
         <div className="hidden md:block">
           <OneStopKit />
         </div>
@@ -252,12 +253,12 @@ const Kits = () => {
         </div>
 
         <div className="inline md:hidden">
-          <OneStopKit />
+          <OneStopKitMobile />
         </div>
         <RatingSection />
       </div>
 
-      <SliderKit />
+      {/* <SliderKit /> */}
     </>
   );
 };

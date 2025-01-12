@@ -44,7 +44,7 @@ const Intro = () => {
   if (!introContent) return <p></p>;
 
   return (
-    <div className=" flex justify-center items-center flex-col md:mx-24">
+    <div className=" flex justify-center items-center flex-col mx-4 md:mx-24">
       <h1 className="md:text-7xl text-4xl font-albert font-bold text-center bg-clip-text text-transparent bg-gradient-to-l from-[#A275DA] via-[#A275DA] to-[#4141FA]">
         {introContent.title}
       </h1>

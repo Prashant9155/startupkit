@@ -68,6 +68,7 @@ import React, { useEffect, useState } from "react";
 import client from "../../sanityClient";
 import reviewStar from "../../assets/reviewStar.png";
 import imageUrlBuilder from "@sanity/image-url";
+import { useNavigate } from "react-router-dom";
 
 // Initialize the image URL builder with your Sanity client
 const builder = imageUrlBuilder(client);
@@ -77,7 +78,7 @@ function urlFor(source) {
 
 const RatingSection = () => {
   const [ratingData, setRatingData] = useState(null);
-
+  const navigate = useNavigate();
   useEffect(() => {
     // Fetch the rating data from Sanity
     client
@@ -91,7 +92,7 @@ const RatingSection = () => {
   return (
     <div>
       <div className="md:mt-8 mt-1 text-center">
-        <div className="flex items-center justify-center md:mb-4 mb-2 space-x-8">
+        <div className="flex items-center justify-center md:mb-4 mb-5 space-x-8">
           <div>
             <p className="text-2xl font-bold text-black flex items-center space-x-2">
               <span className="font-bold font-albert md:text-2xl text-lg">
@@ -135,6 +136,7 @@ const RatingSection = () => {
         <button
           className="bg-black rounded-lg text-white md:px-6 px-4 md:py-3 py-2 md:text-base text-xs font-albert font-semibold"
           style={{ boxShadow: "0px 4px 4px 0px rgba(0, 0, 0, 0.25)" }}
+          onClick={() => navigate("/contact")}
         >
           {ratingData.buttonText}
         </button>
