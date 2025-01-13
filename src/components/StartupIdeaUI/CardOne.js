@@ -38,11 +38,11 @@ const CardOne = () => {
         <div></div>
         <div></div>
 
-        <div className="col-span-2 flex md:pt-0 flex-col justify-center md:items-center items-end px-2 pt-3">
+        <div className="col-span-2 pr-[1.4rem] md:pr-0 flex md:pt-0 flex-col justify-center md:items-center items-end px-2 pt-3">
           <h2 className="text-center uppercase font-semibold font-albert md:text-sm text-[10px] text-black mb-2">
             <PortableText value={cardContent.title} />
           </h2>
-          <p className="text-center font-albert font-medium text-black md:text-xs text-[8px]">
+          <p className="md:text-center text-right font-albert font-medium text-black md:text-xs text-[8px]">
             <PortableText value={cardContent.description} />
           </p>
         </div>

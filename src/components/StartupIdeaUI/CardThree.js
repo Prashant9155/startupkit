@@ -39,11 +39,11 @@ const CardThree = () => {
         <div></div>
         <div></div>
 
-        <div className="col-span-2 flex flex-col justify-center md:items-center items-end px-2 pt-3">
-          <h2 className="text-center uppercase font-semibold font-albert md:text-sm text-[10px] text-black mb-2">
+        <div className="col-span-2 pl-[1.4rem] md:pl-0 flex flex-col justify-center md:items-center items-end px-2 pt-3">
+          <h2 className="md:text-center text-right uppercase font-semibold font-albert md:text-sm text-[10px] text-black mb-2">
             <PortableText value={cardContent.title} />
           </h2>
-          <p className=" md:text-center font-albert font-medium text-black md:text-xs text-[8px]">
+          <p className=" md:text-center text-right font-albert font-medium text-black md:text-xs text-[8px]">
             <PortableText value={cardContent.description} />
           </p>
         </div>

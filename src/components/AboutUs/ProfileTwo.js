@@ -92,7 +92,7 @@ const ProfileTwo = () => {
       </div>
 
       {/* Profile 2 */}
-      <div className="flex flex-col gap-4 md:mb-3   border border-[#A275DA] md:w-56 md:h-[302px] h-[386px] w-full rounded-lg">
+      <div className="flex flex-col gap-4 md:mb-3   border border-[#A275DA] md:w-56 md:h-[302px] h-[436px] w-full rounded-lg">
         <div className="text-left p-3">
           <h4 className="font-bold text-base font-albert text-left mt-2 md:mt-0 mb-1">
             {profile.name}

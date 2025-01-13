@@ -36,7 +36,7 @@ const StartupIdeaUI = () => {
   }
 
   return (
-    <div className="flex flex-col md:mx-20 mx-3">
+    <div className="flex mt-20 md:mt-0 flex-col md:mx-20 mx-3">
       {/* Heading Section */}
       <div className="text-center md:mb-20 mb-8">
         <h1 className="md:text-4xl text-xl font-bold font-albert md:mb-4 mb-2">
@@ -73,13 +73,13 @@ const StartupIdeaUI = () => {
         </div>
 
         <div className="relative flex flex-col items-center">
-          <div className="grid grid-cols-2 gap-5 lg:gap-8">
+          <div className="grid grid-rows-2  grid-cols-2 gap-5 lg:gap-8">
             <CardOne />
-            <CardTwo />
-            <CardThree />
             <CardFour />
+            <CardThree />
+            <CardTwo />
           </div>
-          <div className="md:mt-12 mt-10 flex mx-10 md:mx-0">
+          <div className="md:mt-12 mt-0 flex mx-10 md:mx-0">
             <button
               style={{
                 background:
@@ -93,7 +93,7 @@ const StartupIdeaUI = () => {
           <img
             src={urlFor(content.questionImage).url()}
             alt="Question Mark"
-            className="absolute md:top-[15rem] top-[7rem] md:left-1/2 transform md:-translate-x-1/2 md:-translate-y-1/2 md:w-40 md:h-60 w-28 h-44"
+            className="absolute md:top-[15rem] top-[7rem] md:left-1/2 transform md:-translate-x-1/2 md:-translate-y-1/2 md:w-40 md:h-60 w-[108px] h-[166px]"
           />
         </div>
       </div>

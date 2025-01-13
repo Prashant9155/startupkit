@@ -26,7 +26,11 @@ export default {
           type: 'object',
           fields: [
             {name: 'title', type: 'string', title: 'Page Title'},
-            {name: 'link', type: 'url', title: 'Page Link'},
+            {
+              name: 'path',
+              title: 'Path',
+              type: 'string',
+            },
           ],
         },
       ],
@@ -40,7 +44,11 @@ export default {
           type: 'object',
           fields: [
             {name: 'title', type: 'string', title: 'Page Title'},
-            {name: 'link', type: 'url', title: 'Page Link'},
+            {
+              name: 'path',
+              title: 'Path',
+              type: 'string',
+            },
           ],
         },
       ],

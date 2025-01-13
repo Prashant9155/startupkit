@@ -329,7 +329,7 @@ const StartUpKit = () => {
   if (!kits.length || !activeKit) return <div></div>;
 
   return (
-    <div className="md:mx-10 mx-3 md:mt-32 mt-20 mb-36 space-y-16">
+    <div className="hidden md:block md:mx-10 mx-3 md:mt-32 mt-20 mb-36 space-y-16">
       <div className="text-center flex justify-center items-center flex-col">
         <h1 className="md:text-4xl text-xl font-bold font-albert md:mb-3 mb-2">
           Indic StartUp Kit:

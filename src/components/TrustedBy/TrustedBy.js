@@ -147,13 +147,13 @@ const TrustedBy = () => {
 
   return (
     <div className="bg-white md:mt-36 mt-20">
-      <div className="text-center mx-24 md:mx-0">
+      <div className="text-center mx-4 md:mx-0">
         {/* <h2 className="md:text-4xl text-xl font-bold text-black font-albert">
           {title}
         </h2> */}
 
-        <h2 className="md:text-4xl text-xl font-bold text-black font-albert">
-          Trusted by Start-Ups big <br className="md:hidden" /> and small ,
+        <h2 className="md:text-4xl text-xl font-bold px-14 md:px-0 text-black font-albert">
+          Trusted by Start-Ups big and small,
           <span className="bg-gradient-to-r from-purple-500 to-purple-500 bg-clip-text text-transparent">
             everyone.
           </span>
@@ -176,7 +176,7 @@ const TrustedBy = () => {
                   key={index}
                   src={logo.asset.url}
                   alt={`Logo ${rowIndex * logosPerRow + index + 1}`}
-                  className="h-6 w-22 md:mx-14 mx-7 object-contain"
+                  className="h-6 w-20 md:mx-14 mx-7 object-contain"
                 />
               ))}
             </div>
@@ -207,7 +207,7 @@ const TrustedBy = () => {
 
       {/* Button Section */}
       <div
-        className="text-center flex justify-center items-center md:mt-20 mt-9 md:mb-36 mb-20"
+        className="text-center flex justify-center items-center md:mt-20 mt-10 md:mb-36 mb-20"
         style={{
           boxShadow: "0px 4.5px 6px 0px rgba(0, 0, 0, 0.25);",
         }}
@@ -220,7 +220,7 @@ const TrustedBy = () => {
             WebkitBackgroundClip: "text",
             WebkitTextFillColor: "transparent",
           }}
-          className="shadow-md px-6 py-2 rounded-2xl md:text-xl text-xs font-albert font-bold text-white"
+          className="shadow-md px-6 py-2 rounded-md  md:text-xl text-xs font-albert font-bold text-white"
         >
           {buttonText} →
         </button>

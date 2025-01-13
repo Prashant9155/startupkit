@@ -23,13 +23,13 @@ const SliderKit = () => {
     speed: 500,
     slidesToShow: 1,
     slidesToScroll: 1,
-    // autoplay: true,
+    autoplay: true,
     autoplaySpeed: 3000,
     arrows: false,
   };
   return (
     <div>
-      <div className="block  md:hidden  mt-6 mx-16">
+      <div className="block  md:hidden  mt-24 mx-16">
         <Slider {...settings} className="">
           {kitData.map((kit, index) => (
             <div className="mb-3">

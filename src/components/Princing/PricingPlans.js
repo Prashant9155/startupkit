@@ -267,6 +267,7 @@
 import React, { useState, useEffect } from "react";
 import client from "../../sanityClient";
 import KitFeature from "./KitFeature";
+import { useNavigate } from "react-router-dom";
 
 export default function PricingPlans() {
   const [plans, setPlans] = useState([]);
@@ -276,6 +277,7 @@ export default function PricingPlans() {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
   const [expandedFeatures, setExpandedFeatures] = useState({});
+  const navigate = useNavigate();
 
   // Fetch data from Sanity
   useEffect(() => {
@@ -376,6 +378,7 @@ export default function PricingPlans() {
       <div className="mt-16 flex md:hidden justify-center text-white">
         <button
           className="py-2 px-3 rounded-md"
+          onClick={() => navigate("/contact")}
           style={{
             background: "linear-gradient(272deg, #A275DA 0%, #4141FA 104.62%)",
           }}

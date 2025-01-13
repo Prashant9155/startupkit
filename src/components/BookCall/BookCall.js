@@ -26,9 +26,7 @@ const BookCall = () => {
         </p>
       </div>
       <div>{/* <CallCalender /> */}</div>
-      <div>
-        <ScheduleMeeting />
-      </div>
+      <div>{/* <ScheduleMeeting /> */}</div>
     </div>
   );
 };

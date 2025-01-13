@@ -258,7 +258,7 @@ const Kits = () => {
         <RatingSection />
       </div>
 
-      {/* <SliderKit /> */}
+      <SliderKit />
     </>
   );
 };

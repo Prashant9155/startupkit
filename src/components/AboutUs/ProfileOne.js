@@ -72,7 +72,7 @@ const ProfileOne = () => {
   return (
     <div>
       {/* Profile 1 */}
-      <div className="flex flex-col  border border-[#A275DA] md:w-56  h-full w-full rounded-lg">
+      <div className="flex flex-col  border border-[#A275DA] md:w-56  md:h-[275px] h-[400px] w-full rounded-lg">
         <div className="text-left p-3">
           <h4 className="font-bold text-base font-albert text-left mt-2 md:mt-0 mb-1">
             {profile.name}
@@ -83,7 +83,7 @@ const ProfileOne = () => {
           <img
             src={profile.profileImage.asset.url}
             alt={profile.name}
-            className="rounded-full w-full  "
+            className="rounded-full w-full "
           />
         </div>
       </div>

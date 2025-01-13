@@ -22,6 +22,7 @@ import PricingHeader from '../schema/pricing/PricingHeader'
 import PricingPlan from '../schema/pricing/PricingPlan'
 import pricingPlanCard from '../schema/pricing/pricingPlanCard'
 import section from '../schema/pricing/section'
+import privacyPolicy from '../schema/privacyPolicy'
 import ProcessStep from '../schema/ProcessStep'
 import ProcessText from '../schema/ProcessText'
 import ratingSection from '../schema/ratingSection'
@@ -82,4 +83,5 @@ export const schemaTypes = [
   contactHeader,
   contactInfo,
   newsletter,
+  privacyPolicy,
 ]

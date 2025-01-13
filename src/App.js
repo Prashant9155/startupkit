@@ -12,6 +12,7 @@ import CaseStudyDetail from "./pages/caseStudy/CaseStudyDetail";
 import BlogDetail from "./pages/blogs/BlogDetail";
 import ScrollToTop from "./ScrollToTop";
 import CaseStudyDetailPage from "./pages/blogs/CaseStudyDetailPage";
+import PrivacyPolicy from "./components/privacyPolicy/PrivacyPolicy";
 
 function App() {
   const [isFixed, setIsFixed] = useState(false);
@@ -43,6 +44,7 @@ function App() {
           <Route path="/pricing" element={<PricingPage />} />
           <Route path="/blogs" element={<BlogsPage />} />
           <Route path="/contact" element={<ContactUsPage />} />
+          <Route path="/privacy" element={<PrivacyPolicy />} />
           <Route path="/elempyad" element={<ElympiadPage />} />
           <Route path="/blog/:id" element={<BlogDetail />} />
           <Route path="/case-study/:id" element={<CaseStudyDetailPage />} />
