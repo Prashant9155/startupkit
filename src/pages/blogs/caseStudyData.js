@@ -1,8 +1,10 @@
 const caseStudyData = [
   {
     id: 1,
+    image: require("../../assets/elem.png"),
     case: "Elympiad",
     title: "Elympiad Case Study",
+    buttonText: "read more",
     founder: "John Doe",
     quote:
       "“The client is a passionate entrepreneur with a vision to create a competitive quiz platform that engages participants, brands, and educational institutions. They identified a gap in the market for quizzes that go beyond entertainment, focusing on skill development and brand engagement.”",
@@ -40,6 +42,7 @@ const caseStudyData = [
         ],
       },
       solution: {
+        image: require("../../assets/dashboardImage.png"),
         title: "Solution",
         content: [
           "Indic Lancers leveraged the Indic StartUp Kit to transform the client’s vision into a scalable and engaging platform. Key steps included:",

@@ -5,7 +5,7 @@ import caseStudyData from "./caseStudyData"; // Import case study data
 
 const CaseStudy = () => {
   return (
-    <div className="mx-auto grid grid-cols-2 gap-20">
+    <div className="mx-auto grid grid-cols-1 md:grid-cols-2 gap-20">
       {caseStudyData.map((caseStudy) => (
         <Link
           to={`/case-study/${caseStudy.id}`}

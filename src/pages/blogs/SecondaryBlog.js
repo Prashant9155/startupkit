@@ -11,7 +11,7 @@ const Card = ({ id, title, description, image, buttonText }) => (
         alt={title}
         className="w-full h-[250px] object-cover md:rounded-t-lg rounded-lg"
       />
-      <div className="p-4">
+      <div className="md:p-4 mt-5 md:mt-0">
         <h2 className="md:text-lg text-sm font-bold mb-3 font-albert">
           {title}
         </h2>
@@ -30,7 +30,7 @@ const SecondaryBlog = () => {
   const [blogs, setBlogs] = useState([]);
   const [currentPage, setCurrentPage] = useState(1);
   const [showCaseStudy, setShowCaseStudy] = useState(false);
-  const blogsPerPage = 4;
+  const [blogsPerPage, setBlogsPerPage] = useState(4);
 
   useEffect(() => {
     const fetchBlogs = async () => {
@@ -57,6 +57,27 @@ const SecondaryBlog = () => {
     };
 
     fetchBlogs();
+  }, []);
+
+  useEffect(() => {
+    // Adjust number of blogs per page based on window width
+    const updateBlogsPerPage = () => {
+      if (window.innerWidth < 768) {
+        setBlogsPerPage(2); // 2 blogs per page on mobile/tablet
+      } else {
+        setBlogsPerPage(4); // 4 blogs per page on desktop
+      }
+    };
+
+    updateBlogsPerPage(); // Set initial value based on current window size
+
+    // Add event listener to update blogsPerPage on window resize
+    window.addEventListener("resize", updateBlogsPerPage);
+
+    // Cleanup the event listener on component unmount
+    return () => {
+      window.removeEventListener("resize", updateBlogsPerPage);
+    };
   }, []);
 
   const totalPages = Math.ceil(blogs.length / blogsPerPage);
