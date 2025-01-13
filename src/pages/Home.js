@@ -1,6 +1,5 @@
 import React from "react";
-import Navbar from "../components/Navbar/Navbar";
-import Header from "../components/Header/Header";
+
 import Intro from "../components/Intro";
 import Kits from "../components/Kits/Kits";
 import TrustedBy from "../components/TrustedBy/TrustedBy";
@@ -18,7 +17,6 @@ import Process from "../components/Process/Process";
 import AboutUs from "../components/AboutUs/AboutUs";
 import FAQ from "../components/FAQ/FAQ";
 import BookCall from "../components/BookCall/BookCall";
-import Footer from "../components/Footer/Footer";
 import OneStopKit from "../components/Kits/OneStopKit";
 
 const Home = () => {
@@ -31,8 +29,8 @@ const Home = () => {
           <TrustedBy />
           <Featured />
           <StartUpKit />
-          {/* <StartupIdeaUI />
-          <ChooseUs /> */}
+          <StartupIdeaUI />
+          <ChooseUs />
           <Industries />
           <OurWorks />
           <OurToolkit />

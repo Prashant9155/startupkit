@@ -82,7 +82,7 @@ const Footer = () => {
             <ul className="space-y-2 md:text-base text-xs font-albert font-light">
               {footerData.legalPages.map((page, index) => (
                 <li key={index}>
-                  <Link to={page.link}>{page.title}</Link>
+                  <Link to={page.path}>{page.title}</Link>
 
                   {/* <a href={page.link} className="hover:underline">
                     {page.title}

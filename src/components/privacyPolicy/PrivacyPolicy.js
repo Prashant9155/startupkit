@@ -22,7 +22,7 @@ const PrivacyPolicy = () => {
   }, []);
 
   if (!privacyPolicy) {
-    return <div>Loading...</div>;
+    return <div></div>;
   }
 
   return (

@@ -42,6 +42,9 @@ import contactHeader from '../schema/contactUsPage/contactHeader'
 import contactInfo from '../schema/contactUsPage/contactInfo'
 import newsletter from '../schema/contactUsPage/newsletter'
 import privacyPolicy from '../schema/privacyPolicy'
+import TermPage from '../schema/TermPage'
+import cookies from '../schema/cookies'
+import disclaimer from '../schema/disclaimer'
 export default createSchema({
   name: 'default',
   types: schemaTypes.concat([
@@ -86,5 +89,8 @@ export default createSchema({
     contactInfo,
     newsletter,
     privacyPolicy,
+    TermPage,
+    cookies,
+    disclaimer,
   ]),
 })

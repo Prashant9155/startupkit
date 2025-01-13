@@ -7,7 +7,9 @@ import chooseUs from '../schema/chooseUs'
 import contactHeader from '../schema/contactUsPage/contactHeader'
 import contactInfo from '../schema/contactUsPage/contactInfo'
 import newsletter from '../schema/contactUsPage/newsletter'
+import cookies from '../schema/cookies'
 import customPlanCard from '../schema/customPlanCard'
+import disclaimer from '../schema/disclaimer'
 import Faq from '../schema/Faq'
 import featuredContent from '../schema/featuredContent'
 import footer from '../schema/footer'
@@ -33,6 +35,7 @@ import mvpProblem from '../schema/startupUIdea/mvpProblem'
 import reliableTech from '../schema/startupUIdea/reliableTech'
 import startupIdeaUI from '../schema/startupUIdea/startupIdeaUI'
 import timeConstraint from '../schema/startupUIdea/timeConstraint'
+import TermPage from '../schema/TermPage'
 import testimonial from '../schema/testimonial'
 import centerCard from '../schema/Testimonials/centerCard'
 import firstTestimonial from '../schema/Testimonials/firstTestimonial'
@@ -84,4 +87,7 @@ export const schemaTypes = [
   contactInfo,
   newsletter,
   privacyPolicy,
+  TermPage,
+  cookies,
+  disclaimer,
 ]

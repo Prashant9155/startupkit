@@ -112,11 +112,10 @@
 
 // export default SecondaryBlog;
 
-// src/components/SecondaryBlog.js
 import React, { useState, useEffect } from "react";
 import { Link } from "react-router-dom";
-import client from "../../sanityClient"; // Make sure you import your Sanity client
-import CaseStudy from "./CaseStudy"; // Import the CaseStudy component
+import client from "../../sanityClient";
+import CaseStudy from "./CaseStudy";
 
 const Card = ({ id, title, description, image, buttonText }) => (
   <Link to={`/blog/${id}`} className="block overflow-hidden">
@@ -186,23 +185,26 @@ const SecondaryBlog = () => {
 
   return (
     <div className="min-h-screen">
-      <div className="mt-16 mb-24 flex flex-wrap justify-between gap-4">
-        <select className="border-b p-2 text-[#787979] border-[#6927D2]">
-          <option className="text-[#787979]">Categories</option>
+      <div className="mt-16 mb-24 flex md:flex-row md:flex-wrap flex-col md:justify-between  gap-4">
+        <select
+          // style={{ boxShadow: "4px 4px 4px 0px rgba(0, 0, 0, 0.25)" }}
+          className="md:border-b p-2 text-[#787979] border-[#6927D2] rounded-md md:rounded-[0px] shadow-lg md:shadow-none"
+        >
+          <option className="text-[#787979]">All</option>
           <option className="text-[#787979]">Insights</option>
           <option className="text-[#787979]">R&D</option>
           <option className="text-[#787979]">Whitepapers</option>
           <option className="text-[#787979]">News</option>
         </select>
-        <select className="border-b border-[#6927D2] p-2 text-[#787979]">
+        <select className="md:border-b p-2 text-[#787979] border-[#6927D2] rounded-md md:rounded-[0px] shadow-lg md:shadow-none">
           <option className="">Services</option>
         </select>
-        <select className="border-b border-[#6927D2] p-2 text-[#787979]">
+        <select className="md:border-b p-2 text-[#787979] border-[#6927D2] rounded-md md:rounded-[0px] shadow-lg md:shadow-none">
           <option className="">Industries</option>
         </select>
 
         <div
-          className="border-b border-[#6927D2] p-2 text-[#787979] cursor-pointer"
+          className="md:border-b p-2 text-[#787979] border-[#6927D2] rounded-md md:rounded-[0px] shadow-lg md:shadow-none"
           onClick={handleCaseStudyClick}
         >
           Case Study
@@ -227,7 +229,7 @@ const SecondaryBlog = () => {
       )}
 
       {/* Pagination */}
-      <div className="flex justify-center mt-40 space-x-3">
+      <div className="flex justify-center md:mt-40 mt-16 space-x-3">
         {Array.from({ length: totalPages }, (_, index) => (
           <button
             key={index + 1}
