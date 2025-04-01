@@ -1,5 +1,4 @@
 import React from "react";
-
 import Intro from "../components/Intro";
 import Kits from "../components/Kits/Kits";
 import TrustedBy from "../components/TrustedBy/TrustedBy";
@@ -17,13 +16,13 @@ import Process from "../components/Process/Process";
 import AboutUs from "../components/AboutUs/AboutUs";
 import FAQ from "../components/FAQ/FAQ";
 import BookCall from "../components/BookCall/BookCall";
-import OneStopKit from "../components/Kits/OneStopKit";
+
 
 const Home = () => {
   return (
     <div>
       <div className="">
-        <main className="mt-8 md:mt-6">
+        <main className="mt-4 md:mt-2">
           <Intro />
           <Kits />
           <TrustedBy />
@@ -36,6 +35,7 @@ const Home = () => {
           <OurToolkit />
           <Testimonials />
           <Princing />
+          <br/><br />
           <CustomPlanCard />
           <Process />
           <AboutUs />

@@ -6,6 +6,7 @@ module.exports = {
       fontFamily: {
         albert: ["Albert Sans", "sans-serif"],
         montserrat: ["Montserrat", "sans-serif"],
+        montserratTwo: ['"Montserrat Alternates"', 'sans-serif'],
         inter: ["Inter", "serif"],
         raleway: ["Raleway", "serif"],
         montserrat: ["Montserrat", "serif"],

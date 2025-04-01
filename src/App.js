@@ -5,17 +5,16 @@ import Home from "./pages/Home";
 import PricingPage from "./pages/Pricing/PricingPage";
 import Header from "./components/Header/Header";
 import Footer from "./components/Footer/Footer";
-import BlogsPage from "./pages/blogs/BlogsPage";
 import ContactUsPage from "./pages/contactUs/ContactUsPage";
-import ElympiadPage from "./pages/caseStudy/ElympiadPage";
-import CaseStudyDetail from "./pages/caseStudy/CaseStudyDetail";
 import BlogDetail from "./pages/blogs/BlogDetail";
 import ScrollToTop from "./ScrollToTop";
-import CaseStudyDetailPage from "./pages/blogs/CaseStudyDetailPage";
+import CaseStudyDetailPage from "./pages/caseStudy/CaseStudyDetailPage";
 import PrivacyPolicy from "./components/privacyPolicy/PrivacyPolicy";
 import TermPage from "./components/privacyPolicy/TermPage";
 import Cookies from "./components/privacyPolicy/Cookies";
 import Disclaimers from "./components/privacyPolicy/Disclamier";
+import FooterText from "./components/FooterText/FooterText";
+import BlogFilterPage from "./pages/blogs/BlogFilterPage";
 
 function App() {
   const [isFixed, setIsFixed] = useState(false);
@@ -45,17 +44,19 @@ function App() {
         <Routes>
           <Route path="/" element={<Home />} />
           <Route path="/pricing" element={<PricingPage />} />
-          <Route path="/blogs" element={<BlogsPage />} />
           <Route path="/contact" element={<ContactUsPage />} />
           <Route path="/privacy" element={<PrivacyPolicy />} />
           <Route path="/term-condition" element={<TermPage />} />
           <Route path="/cookies" element={<Cookies />} />
           <Route path="/disclaimer" element={<Disclaimers />} />
-          <Route path="/elempyad" element={<ElympiadPage />} />
-          <Route path="/blog/:id" element={<BlogDetail />} />
-          <Route path="/case-study/:id" element={<CaseStudyDetailPage />} />
+        <Route path="/blogs" element={<BlogFilterPage />} />
+        <Route path="/blog/:slug" element={<BlogDetail />} />
+          <Route path="/case-study" element={<CaseStudyDetailPage />} />
+          <Route path="/case-study/:title" element={<CaseStudyDetailPage />} />  {/* Dynamic route for each section */}
+
         </Routes>
         <Footer />
+        <FooterText />
       </div>
     </Router>
   );

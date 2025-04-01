@@ -3,7 +3,7 @@ import imageUrlBuilder from "@sanity/image-url"; // Import the image URL builder
 
 // Initialize the Sanity client
 const client = sanityClient({
-  projectId: "0d4xeaqu", // Your Sanity project ID
+  projectId: "3rdqg85t", // Your Sanity project ID
   dataset: "production", // The dataset you're using
   apiVersion: "2023-01-01", // Sanity API version
   useCdn: false, // Set to true for faster response with cached data

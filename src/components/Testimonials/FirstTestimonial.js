@@ -75,18 +75,18 @@ const FirstTestimonial = () => {
             className="w-24 h-28"
           />
           <div className="ml-5">
-            <p className="text-xs text-black font-normal font-albert mb-2">
+            <p className="text-xs text-black font-normal font-albert mb-1">
               {testimonialData.leadership}
             </p>
-            <h2 className="text-sm font-bold font-albert mb-2">
+            <h2 className="text-sm font-bold font-albert mb-1">
               {testimonialData.name}
             </h2>
-            <p className="text-sm font-normal font-albert mb-2">
+            <p className="text-sm font-normal font-albert mb-1">
               {testimonialData.position} at {testimonialData.company}
             </p>
 
             <div className="flex gap-1 items-center">
-              <img src={testimonialData.companyLogo} className="md:w-20 h-7" />
+              <img src={testimonialData.companyLogo} />
               {/* <p className="text-xs font-extrabold font-montserrat">
                 {testimonialData.company}
               </p> */}

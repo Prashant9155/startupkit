@@ -21,7 +21,7 @@ const Footer = () => {
   if (!footerData) return null;
 
   return (
-    <footer className="mx-4 md:mt-36 mt-20 mb-11">
+    <footer className="mx-4 md:mx-12 md:mt-36 mt-20 mb-11">
       <div className="grid grid-cols-1 md:grid-cols-5">
         {/* Our Brands */}
         <div className="mb-8 md:mb-0">
@@ -186,19 +186,25 @@ const Footer = () => {
 
       {/* Footer Text */}
       <div className="flex md:justify-center justify-center flex-col md:items-center items-center">
-        <div className="mt-8 text-center flex bg-black w-40 p-1 justify-center items-center rounded text-white md:col-span-2">
+        <div>
           <img
             src={urlFor(footerData.footerLogo).url()}
-            className="w-3 h-3 mr-1"
+            className="w-full"
             alt="Footer Logo"
           />
-          <button className="font-albert font-bold text-xs">
-            Made By Indic Lancers
-          </button>
         </div>
-        <p className="text-xs text-center font-albert font-normal mt-3">
+        <p className="text-xs text-center font-albert font-normal">
           {footerData.footerText}
         </p>
+      </div>
+      <div>
+        <hr
+          className="md:mt-20 mt-4 h-[0.75px]"
+          style={{
+            backgroundImage:
+              "linear-gradient(0deg, rgb(162, 117, 218) 0%, rgb(65, 65, 250) 100%)",
+          }}
+        />
       </div>
     </footer>
   );

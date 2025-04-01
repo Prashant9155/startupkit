@@ -1,27 +1,3 @@
-// import React from "react";
-
-// const Intro = () => {
-//   return (
-//     <div className="">
-//       <h1 className="md:text-7xl text-4xl font-albert font-bold text-center bg-clip-text text-transparent bg-gradient-to-l from-[#A275DA] via-[#A275DA] to-[#4141FA]">
-//         The Startup Kit
-//       </h1>
-
-//       <p className="text-center font-medium md:mt-4 mt-4 md:text-xl text-[10px] font-albert text-black">
-//         The StartUp
-//         <span className="text-[#6927D2]">Kit is an all-inclusive </span>
-//         solution designed to take your startup from concept to market in a
-//         <span className="text-[#6927D2]">
-//           streamlined, <br className="hidden md:inline" /> efficient, and
-//           cost-effective manner.
-//         </span>
-//       </p>
-//     </div>
-//   );
-// };
-
-// export default Intro;
-
 import React, { useEffect, useState } from "react";
 import client from "../../src/sanityClient";
 
@@ -41,17 +17,20 @@ const Intro = () => {
       .catch(console.error);
   }, []);
 
-  if (!introContent) return <p></p>;
+  if (!introContent)
+    return <p className="text-center py-8 text-sm">Loading...</p>;
 
   return (
-    <div className=" flex justify-center items-center flex-col mx-4 md:mx-24">
-      <h1 className="md:text-7xl text-4xl font-albert font-bold text-center bg-clip-text text-transparent bg-gradient-to-l from-[#A275DA] via-[#A275DA] to-[#4141FA]">
+    <div className="container mx-auto px-4  flex flex-col items-center">
+      <h1 className="font-albert font-bold text-center bg-clip-text text-transparent bg-gradient-to-l from-[#A275DA] via-[#A275DA] to-[#4141FA] text-3xl sm:text-4xl md:text-6xl lg:text-7xl">
         {introContent.title}
       </h1>
-
-      <p className="text-center font-medium md:mt-4 mt-4 md:text-xl text-[10px] font-albert text-black">
-        {introContent.description}
-        <span className="text-[#6927D2]"> {introContent.highlightedText}</span>
+      <p className="mt-1 text-center font-albert font-medium text-black text-xs sm:text-sm md:text-base lg:text-xl">
+        {introContent.description || "The StartUp Kit is an all-inclusive solution designed to take your startup from concept to market in a"}
+        <br />
+        <span className="text-[#6927D2]">
+          {introContent.highlightedText || "streamlined, efficient, and cost-effective manner."}
+        </span>
       </p>
     </div>
   );

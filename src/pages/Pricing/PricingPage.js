@@ -7,7 +7,7 @@ import FAQ from "../../components/FAQ/FAQ";
 
 const PricingPage = () => {
   return (
-    <div className="md:mt-24  mt-8">
+    <div className="md:mt-12  mt-4">
       <PriceList />
       <div className="hidden md:block">
         <TrustedBy />
