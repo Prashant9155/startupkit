@@ -44,9 +44,9 @@ import TermPage from '../schema/TermPage'
 import cookies from '../schema/cookies'
 import disclaimer from '../schema/disclaimer'
 import pricingTable from '../schema/pricingTable'
-import caseStudy from '../schema/blogPage/caseStudy'
 import blog from '../schema/blogPage/blog'
 import blogCategory from '../schema/blogPage/blogCategory'
+import caseStudy from '../schema/caseStudy'
 
 export default createSchema({
   name: 'default',

@@ -3,6 +3,7 @@ import Slider from "react-slick";
 import "slick-carousel/slick/slick.css";
 import "slick-carousel/slick/slick-theme.css";
 import client from "../../sanityClient";
+import { fbqTrackEvent } from "../../utils/fbqTrackEvent";
 
 const OurWorks = () => {
   const [workData, setWorkData] = useState(null);
@@ -34,6 +35,10 @@ const OurWorks = () => {
       .then((data) => setWorkData(data))
       .catch((error) => console.error(error));
   }, []);
+
+  const handelscheduleClick = () => {
+    fbqTrackEvent("Schedule");
+  };
 
   if (!workData) return <p></p>;
   if (!workData.partners || workData.partners.length === 0)
@@ -82,6 +87,7 @@ const OurWorks = () => {
             href={workData.buttonLink}
             target="_blank"
             rel="noopener noreferrer"
+            onClick={handelscheduleClick}
           >
             <button
               style={{

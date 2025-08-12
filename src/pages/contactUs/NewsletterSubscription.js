@@ -58,7 +58,7 @@ function NewsletterSubscription() {
       .catch(console.error);
   }, []);
 
-  if (!content) return <p>Loading...</p>;
+  if (!content) return <p></p>;
 
   return (
     <div className="md:mt-20 mt-16 mx-4 md:mx-0 rounded-lg flex items-center justify-center px-9 py-24 bg-gradient-to-r from-indigo-500 to-purple-500">

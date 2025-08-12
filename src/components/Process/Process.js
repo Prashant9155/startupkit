@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from "react";
 import client from "../../sanityClient";
 import CardsSection from "./CardSection";
+import { fbqTrackEvent } from "../../utils/fbqTrackEvent";
 
 const Process = () => {
   const [processData, setProcessData] = useState(null);
@@ -16,6 +17,10 @@ const Process = () => {
         console.error("Error fetching data from Sanity:", error);
       });
   }, []);
+
+  const handleScheduleClick = () => {
+    fbqTrackEvent("Schedule");
+  }
 
   // Render loading state if data is not available
   if (!processData) {
@@ -63,6 +68,7 @@ const Process = () => {
               className="text-sm hidden md:block font-bold font-albert px-6 py-3 text-white rounded-lg"
             >
                  <a
+                  onClick={handleScheduleClick}
                 href={processData.buttonUrl}
                 target="_blank"
                 rel="noopener noreferrer"

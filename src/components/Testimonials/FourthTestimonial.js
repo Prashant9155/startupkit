@@ -23,7 +23,7 @@ const FourthTestimonial = () => {
   }, []);
 
   if (!testimonialData) {
-    return <p>Loading...</p>;
+    return <p></p>;
   }
 
   return (

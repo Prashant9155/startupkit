@@ -1,7 +1,7 @@
 import React, { useEffect, useState } from "react";
 import client from "../../sanityClient";
 import Marquee from "react-fast-marquee";
-
+import { Link } from "react-router-dom";
 
 const TrustedBy = () => {
   const [content, setContent] = useState(null);
@@ -95,7 +95,10 @@ const TrustedBy = () => {
           boxShadow: "0px 4.5px 6px 0px rgba(0, 0, 0, 0.25);",
         }}
       >
-        <button
+        <a
+          href="https://calendar.google.com/calendar/u/0/appointments/schedules/AcZssZ0W7ZA0PVXZ-ro5OBAdjNWx3V6Ym5kXIToIg7mg-i77-ZTHuox1JKshJ1jyc4RzKdJGX7tSuAqy"
+          target="_blank"
+          rel="noopener noreferrer"
           style={{
             color: "transparent",
             background: "linear-gradient(0deg, #A275DA 0%, #4141FA 100%)",
@@ -103,10 +106,10 @@ const TrustedBy = () => {
             WebkitBackgroundClip: "text",
             WebkitTextFillColor: "transparent",
           }}
-          className="shadow-md px-6 py-2 rounded-md  md:text-xl text-xs font-albert font-bold text-white flex items-center justify-center gap-1"
+          className="shadow-md px-6 py-2 rounded-md md:text-xl text-xs font-albert font-bold text-white flex items-center justify-center gap-1"
         >
           <span>{buttonText}</span> <span className="mt-1">→</span>
-        </button>
+        </a>
       </div>
     </div>
   );

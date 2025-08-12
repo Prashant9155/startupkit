@@ -1,6 +1,12 @@
 import React from "react";
+import { fbqTrackEvent } from "../../utils/fbqTrackEvent";
 
 const PricingAction = ({ pricingPlans, highlightId = "pro" }) => {
+
+  const handleScheduleClick = () => {
+    fbqTrackEvent("Schedule");
+  }
+
   return (
     <tr>
       <td className="p-4 text-white">Action</td>
@@ -15,6 +21,7 @@ const PricingAction = ({ pricingPlans, highlightId = "pro" }) => {
             href="https://calendar.app.google/MTUvMT4bMevBWC166"
             target="_blank"
             rel="noopener noreferrer"
+            onClick={handleScheduleClick}
           >
             <button
               className={`px-4 py-2 mb-8 font-bold text-sm rounded-lg transition ${

@@ -38,9 +38,20 @@ const KitBox = () => {
         <div key={index} className="relative">
           {/* Background Image */}
           <img
-            src={urlFor(kit.image).width(238).url()}
+            src={urlFor(kit.image).width(480).auto("format").url()}
+            srcSet={[
+              urlFor(kit.image).width(320).auto("format").url() + " 320w",
+              urlFor(kit.image).width(480).auto("format").url() + " 480w",
+              urlFor(kit.image).width(640).auto("format").url() + " 640w",
+            ].join(", ")}
+            sizes="(min-width: 768px) 238px, 50vw" // pick a sensible size for your layout
             alt={kit.title}
-            className="md:h-56 md:w-[238px]"
+            width={238} // reserve space to reduce CLS
+            height={224} // match your md:h-56
+            className="md:h-56 md:w-[238px] object-contain"
+            loading="lazy" // ✅ lazy here
+            decoding="async" // ✅ decode off main thread when possible
+            fetchpriority="low" // ✅ hint: deprioritize network
           />
 
           {/* Text Overlay */}

@@ -2,6 +2,7 @@ import React, { useState, useEffect } from "react";
 import client from "../../sanityClient";
 import tick from "../../assets/tick.png";
 import PricingMobile from "./PricingMobile";
+import { fbqTrackEvent } from "../../utils/fbqTrackEvent";
 
 const PriceList = () => {
   const [pricingPlans, setPricingPlans] = useState([]);
@@ -20,6 +21,10 @@ const PriceList = () => {
 
     fetchPricingPlans();
   }, []);
+
+  const handleScheduleClick = () => {
+    fbqTrackEvent("Schedule");
+  };
 
   if (!pricingPlans.length) {
     return <p></p>;
@@ -95,7 +100,12 @@ const PriceList = () => {
                   : { boxShadow: "0px 4.5px 6px 0px rgba(0, 0, 0, 0.25)" }
               }
             >
-              <a href={plan.buttonLink}>
+              <a
+                href={plan.buttonLink}
+                target="_blank"
+                rel="noopener noreferrer"
+                onClick={handleScheduleClick}
+              >
                 <p
                   className={`text-lg font-bold font-albert ${
                     plan.highlight

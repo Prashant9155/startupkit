@@ -2,6 +2,7 @@ import React, { useEffect, useState } from "react";
 import client from "../../sanityClient";
 import reviewStar from "../../assets/reviewStar.png";
 import imageUrlBuilder from "@sanity/image-url";
+import { fbqTrackEvent } from "../../utils/fbqTrackEvent";
 
 // Initialize the image URL builder with your Sanity client
 const builder = imageUrlBuilder(client);
@@ -21,13 +22,9 @@ const RatingSection = () => {
 
   if (!ratingData) return <div></div>;
 
-  const handleButtonClick = () => {
-    if (ratingData.buttonLink) {
-      window.open(ratingData.buttonLink, "_blank"); // Open in new tab
-    }
+  const handleScheduleClick = () => {
+    fbqTrackEvent("Schedule");
   };
-
-  console.log("rating data", ratingData);
 
   return (
     <div className="md:mt-2 mt-1 text-center">
@@ -77,19 +74,16 @@ const RatingSection = () => {
       </div>
 
       {/* Button */}
-      <button
+      <a
+        href="https://calendar.google.com/calendar/u/0/appointments/schedules/AcZssZ0W7ZA0PVXZ-ro5OBAdjNWx3V6Ym5kXIToIg7mg-i77-ZTHuox1JKshJ1jyc4RzKdJGX7tSuAqy"
+        target="_blank"
+        rel="noopener noreferrer"
         className="bg-black rounded-lg text-white px-[1.25rem] md:w-full w-full md:px-6 md:py-3 py-2 md:text-base text-xs font-albert font-semibold"
         style={{ boxShadow: "0px 4px 4px 0px rgba(0, 0, 0, 0.25)" }}
-        onClick={handleButtonClick}
+        onClick={handleScheduleClick}
       >
-        <a
-          href="https://calendar.google.com/calendar/u/0/appointments/schedules/AcZssZ0W7ZA0PVXZ-ro5OBAdjNWx3V6Ym5kXIToIg7mg-i77-ZTHuox1JKshJ1jyc4RzKdJGX7tSuAqy"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          {ratingData.buttonText}
-        </a>
-      </button>
+        {ratingData.buttonText}
+      </a>
     </div>
   );
 };

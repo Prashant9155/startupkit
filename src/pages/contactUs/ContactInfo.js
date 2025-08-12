@@ -56,7 +56,7 @@ const ContactInfo = () => {
       .catch(console.error);
   }, []);
 
-  if (!contactInfo) return <p>Loading...</p>;
+  if (!contactInfo) return <p></p>;
 
   return (
     <>

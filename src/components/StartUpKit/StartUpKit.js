@@ -40,7 +40,7 @@ const StartUpKit = () => {
           Your Complete Solution to Launch, Brand, and Scale
         </h2>
       </div>
-      <div className="flex  justify-center gap-x-5 md:gap-y-4 gap-y-10 md:flex-nowrap item-center flex-col md:flex-row">
+      <div className="flex justify-center gap-x-5 md:gap-y-4 gap-y-10 md:flex-nowrap item-center flex-col md:flex-row">
         {/* Kits List */}
         <div className="space-y-6 flex flex-col ">
           {kits.map((kit, index) => (

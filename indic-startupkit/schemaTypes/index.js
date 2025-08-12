@@ -4,7 +4,7 @@ import ProfileOne from '../schema/aboutUsSection/ProfileOne'
 import ProfileTwo from '../schema/aboutUsSection/ProfileTwo'
 import blog from '../schema/blogPage/blog'
 import blogCategory from '../schema/blogPage/blogCategory'
-import caseStudy from '../schema/blogPage/caseStudy'
+import caseStudy from '../schema/caseStudy'
 import chooseUs from '../schema/chooseUs'
 import contactHeader from '../schema/contactUsPage/contactHeader'
 import contactInfo from '../schema/contactUsPage/contactInfo'
@@ -86,7 +86,7 @@ export const schemaTypes = [
   footer,
   blog,
   blogCategory,
-  caseStudy,
+caseStudy,
   contactHeader,
   contactInfo,
   newsletter,
@@ -94,4 +94,5 @@ export const schemaTypes = [
   TermPage,
   cookies,
   disclaimer,
+  
 ]

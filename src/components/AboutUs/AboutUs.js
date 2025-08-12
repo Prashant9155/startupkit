@@ -21,7 +21,7 @@ const AboutUs = () => {
       .catch((err) => console.error(err));
   }, []);
 
-  if (!aboutContent) return <p>Loading...</p>;
+  if (!aboutContent) return <p></p>;
 
   return (
     <div className="md:mt-20 mt-10 md:mx-40 mx-7">

@@ -73,7 +73,7 @@ const ContactHeader = () => {
   }, []);
 
   if (!contactData) {
-    return <div>Loading...</div>;
+    return <div></div>;
   }
 
   return (

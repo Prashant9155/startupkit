@@ -5,6 +5,7 @@ import CardOne from "./CardOne";
 import CardTwo from "./CardTwo";
 import CardThree from "./CardThree";
 import CardFour from "./CardFour";
+import { fbqTrackEvent } from "../../utils/fbqTrackEvent";
 
 const builder = imageUrlBuilder(client);
 
@@ -31,6 +32,10 @@ const StartupIdeaUI = () => {
       .then((data) => setContent(data[0]))
       .catch(console.error);
   }, []);
+
+  const handleScheduleClick = () => {
+    fbqTrackEvent("Schedule");
+  };
 
   if (!content) {
     return <div></div>;
@@ -86,6 +91,7 @@ const StartupIdeaUI = () => {
               href={content.buttonTextLink}
               target="_blank"
               rel="noopener noreferrer"
+              onClick={handleScheduleClick}
             >
               <button
                 style={{

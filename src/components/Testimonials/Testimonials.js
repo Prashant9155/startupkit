@@ -7,7 +7,15 @@ import SecondTestimonial from "./SecondTestimonial";
 import ThirdTestimonial from "./ThirdTestimonial";
 import FourthTestimonial from "./FourthTestimonial";
 import circle from "../../assets/circleYou.png";
+import { fbqTrackEvent } from "../../utils/fbqTrackEvent";
+
 const Testimonials = () => {
+
+  const handleScheduleClick = () => {
+    fbqTrackEvent("Schedule");
+
+  }
+
   return (
     <div className="" id="testimonial">
       <div className="text-[#6927D2] md:text-5xl my-8 text-xl items-center justify-center md:leading-[140%] flex  font-bold ">
@@ -56,12 +64,13 @@ const Testimonials = () => {
           className="flex justify-center items-start md:hidden"
         >
           <a
-            href="https://calendar.app.google/MTUvMT4bMevBWC166"
-            target="_blank"
-          >
-            <button className="bg-gradient-to-r from-blue-500 md:w-80 w-32 to-purple-500 text-white text-xs md:text-xl font-albert font-bold py-3 rounded-md z-10">
-              Book a Demo
-            </button>
+                onClick={handleScheduleClick}
+                href="https://calendar.google.com/calendar/u/0/appointments/schedules/AcZssZ0W7ZA0PVXZ-ro5OBAdjNWx3V6Ym5kXIToIg7mg-i77-ZTHuox1JKshJ1jyc4RzKdJGX7tSuAqy"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-center bg-gradient-to-r from-blue-500 md:w-80 w-32 to-purple-500 text-white text-xs md:text-xl font-albert font-bold py-3 rounded-md mt-4"
+                >
+            Book a Demo
           </a>
         </div>
       </div>
@@ -70,4 +79,3 @@ const Testimonials = () => {
 };
 
 export default Testimonials;
-
