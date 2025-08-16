@@ -28,12 +28,12 @@ const CardFour = () => {
       />
       <div className="absolute bottom-[1.2rem] left-0 w-full grid grid-cols-2 gap-2 z-10">
         <div className="col-span-2 pr-[1.4rem] md:pb-6 flex md:pt-0 flex-col justify-center md:items-start  md:pl-[3rem] items-start px-2 pt-3">
-          <h2 className="text-left md:text-left md:pl-0 pl-3 uppercase  font-semibold font-albert md:text-sm text-[10px] text-black mb-2">
+          <div className="text-left md:text-left md:pl-0 pl-3 uppercase  font-semibold font-albert md:text-sm text-[10px] text-black mb-2">
             <PortableText value={cardContent.title} />
-          </h2>
-          <p className="md:text-left text-left md:pl-0 pl-3 font-albert font-medium text-black md:text-xs text-[8px]">
+          </div>
+          <div className="md:text-left text-left md:pl-0 pl-3 font-albert font-medium text-black md:text-xs text-[8px]">
             <PortableText value={cardContent.description} />
-          </p>
+          </div>
         </div>
       </div>
     </div>

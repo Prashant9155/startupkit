@@ -52,10 +52,7 @@ export default function Home() {
   return (
     <div>
       <main className="mt-4 md:mt-2">
-        {/* Above-the-fold */}
         <Intro />
-
-        {/* Below-the-fold (lazy + defer + tiny fallback) */}
         <Suspense fallback={<SectionFallback />}>
           <DeferOnView><Kits /></DeferOnView>
           <DeferOnView><TrustedBy /></DeferOnView>
@@ -68,7 +65,6 @@ export default function Home() {
           <DeferOnView><OurToolkit /></DeferOnView>
           <DeferOnView><Testimonials /></DeferOnView>
           <DeferOnView><Princing /></DeferOnView>
-          <div className="my-8" />
           <DeferOnView><CustomPlanCard /></DeferOnView>
           <DeferOnView><Process /></DeferOnView>
           <DeferOnView><AboutUs /></DeferOnView>
@@ -79,3 +75,5 @@ export default function Home() {
     </div>
   );
 }
+  
+

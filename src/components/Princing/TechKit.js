@@ -1,6 +1,3 @@
-import React from "react";
-
-
 const TechKitRow = ({ highlightId = "pro", pricingPlans }) => {
   return (
     <tr className="mt-14 items-center">

@@ -1,4 +1,3 @@
-// src/pages/caseStudy/CaseStudyDetailPage.jsx
 import React, { useEffect, useMemo, useState, useRef } from "react";
 import { useParams } from "react-router-dom";
 import client from "../../sanityClient";
@@ -46,51 +45,48 @@ export default function CaseStudyDetailPage() {
       .fetch(DETAIL_QUERY, { slug }, { signal: controller.signal })
       .then((res) => setData(res || null))
       .catch((err) => {
-        if (err.name !== "AbortError") console.error("Error fetching case study:", err);
+        if (err.name !== "AbortError") console.error("CaseStudy detail error:", err);
       })
       .finally(() => setLoading(false));
 
     return () => controller.abort();
   }, [slug]);
 
-  const showcaseUrls = useMemo(() => {
-    return (data?.designShowcase || [])
-      .slice(0, 5)
-      .map((img) => urlFor(img)?.width(1800).auto("format").url())
-      .filter(Boolean);
-  }, [data]);
-
-  const sectionBlocks = useMemo(() => {
-    return (data?.sections || []).map((sec) => ({
-      title: sec.title,
-      images: (sec.images || [])
-        .map((img) => urlFor(img)?.width(1600).auto("format").url())
+  const showcaseUrls = useMemo(
+    () =>
+      (data?.designShowcase || [])
+        .slice(0, 5)
+        .map((img) => urlFor(img)?.width(1800).auto("format").url())
         .filter(Boolean),
-    }));
-  }, [data]);
+    [data]
+  );
 
-  if (loading) {
-    return <div className="p-8 text-center text-gray-500">Loading case study…</div>;
-  }
+  const sectionBlocks = useMemo(
+    () =>
+      (data?.sections || []).map((sec) => ({
+        title: sec.title,
+        images: (sec.images || [])
+          .map((img) => urlFor(img)?.width(1600).auto("format").url())
+          .filter(Boolean),
+      })),
+    [data]
+  );
 
-  if (!data) {
-    return <div className="p-8 text-center text-red-500">Case study not found.</div>;
-  }
+  if (loading) return <div className="p-8 text-center text-gray-500"></div>;
+  if (!data) return <div className="p-8 text-center text-red-500"></div>;
 
   return (
     <div className="container mx-auto mt-16 px-4">
       <h1 className="text-4xl font-bold mb-4">{data.title}</h1>
 
-      {/* Summary as rich text */}
       {data.summary && (
         <div className="text-gray-600 mb-8 prose max-w-none">
           <PortableText value={data.summary} />
         </div>
       )}
 
-      {/* Meta Info */}
+      {/* Meta */}
       <div className="flex lg:flex-row flex-col gap-8 lg:gap-[30vw]">
-        {/* Left Column */}
         <div>
           {[
             { label: "Client", value: data.client },
@@ -105,20 +101,18 @@ export default function CaseStudyDetailPage() {
               ),
             },
           ].map(
-            (meta, idx) =>
-              meta.value && (
-                <div key={idx} className="mb-4">
-                  <p className="text-sm text-gray-500">{meta.label}</p>
-                  <p className="font-semibold text-xl lg:text-2xl">{meta.value}</p>
+            (m, i) =>
+              m.value && (
+                <div key={i} className="mb-4">
+                  <p className="text-sm text-gray-500">{m.label}</p>
+                  <p className="font-semibold text-xl lg:text-2xl">{m.value}</p>
                 </div>
               )
           )}
         </div>
 
-        {/* Right Column */}
         <div>
-          {/* Tech Stack */}
-          {data.techStack?.length > 0 && (
+          {!!(data.techStack || []).length && (
             <div className="mb-4">
               <p className="text-sm text-gray-500">Tech Stack</p>
               <div className="flex flex-wrap gap-2">
@@ -134,8 +128,7 @@ export default function CaseStudyDetailPage() {
             </div>
           )}
 
-          {/* Industry */}
-          {data.industry?.length > 0 && (
+          {!!(data.industry || []).length && (
             <div className="mb-4">
               <p className="text-sm text-gray-500">Industry</p>
               <div className="flex flex-wrap gap-2">
@@ -151,8 +144,7 @@ export default function CaseStudyDetailPage() {
             </div>
           )}
 
-          {/* Scope of Work */}
-          {data.scopeOfWork?.length > 0 && (
+          {!!(data.scopeOfWork || []).length && (
             <div>
               <p className="text-sm text-gray-500">Scope of work</p>
               <div className="flex flex-wrap gap-2">
@@ -174,7 +166,7 @@ export default function CaseStudyDetailPage() {
       <div className="mt-12 border-t pt-8" />
 
       {/* Design Overview */}
-      {showcaseUrls.length > 0 && (
+      {!!showcaseUrls.length && (
         <>
           <h2 className="text-center my-4 bg-gradient-to-r from-[#A275DA] to-[#4141FA] bg-clip-text text-transparent font-semibold text-xl lg:text-3xl">
             Design Overview
@@ -183,7 +175,7 @@ export default function CaseStudyDetailPage() {
         </>
       )}
 
-      {/* Section Sliders */}
+      {/* Sections */}
       {sectionBlocks.map(
         (sec, i) =>
           sec.images.length > 0 && (

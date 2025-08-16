@@ -1,37 +1,52 @@
 // src/App.js
 import React, { useEffect, useState, Suspense, lazy } from "react";
-import { BrowserRouter as Router, Routes, Route /*, Navigate*/ } from "react-router-dom";
+import { BrowserRouter as Router, Routes, Route } from "react-router-dom";
 import ScrollToTop from "./ScrollToTop";
-
-// Eager (small, above-the-fold)
 import Header from "./components/Header/Header";
 import Navbar from "./components/Navbar/Navbar";
 
-// Lazy: routes & below-the-fold UI
+function withChunkRetry(loader) {
+  return async () => {
+    try {
+      return await loader();
+    } catch (err) {
+      const m = String(err?.message || err);
+      if (/ChunkLoadError|Loading chunk \d+ failed|import\(\) failed/i.test(m)) {
+        // Reload to fetch fresh index.html + manifest
+        window.location.reload();
+        return new Promise(() => {}); // never resolves
+      }
+      throw err;
+    }
+  };
+}
+
+// --- Route-level lazy imports (OK to split) ---
 const Home                = lazy(() => import("./pages/Home"));
 const PricingPage         = lazy(() => import("./pages/Pricing/PricingPage"));
 const ContactUsPage       = lazy(() => import("./pages/contactUs/ContactUsPage"));
-const BlogDetail          = lazy(() => import("./pages/blogs/BlogDetail"));
-const BlogFilterPage      = lazy(() => import("./pages/blogs/BlogFilterPage"));
+// const BlogDetail          = lazy(() => import("./pages/blogs/BlogDetail"));
+// const BlogFilterPage      = lazy(() => import("./pages/blogs/BlogFilterPage"));
 const CaseStudy           = lazy(() => import("./pages/caseStudy/CaseStudy"));
-const CaseStudyDetailPage = lazy(() => import("./pages/caseStudy/CaseStudyDetailPage"));
+const CaseStudyDetailPage = lazy(withChunkRetry(() => import("./pages/caseStudy/CaseStudyDetailPage")));
 const PrivacyPolicy       = lazy(() => import("./components/privacyPolicy/PrivacyPolicy"));
 const TermPage            = lazy(() => import("./components/privacyPolicy/TermPage"));
 const Cookies             = lazy(() => import("./components/privacyPolicy/Cookies"));
 const Disclaimers         = lazy(() => import("./components/privacyPolicy/Disclamier"));
-const Footer              = lazy(() => import("./components/Footer/Footer"));
-const FooterText          = lazy(() => import("./components/FooterText/FooterText"));
-const BottomFixedBanner   = lazy(() => import("../src/utils/BottomFixedBanner")); // put your banner component in src/BottomFixedBanner.jsx
+
+// Below-the-fold UI (lazy + deferred render)
+const Footer            = lazy(() => import("./components/Footer/Footer"));
+const FooterText        = lazy(() => import("./components/FooterText/FooterText"));
+const BottomFixedBanner = lazy(() => import("./utils/BottomFixedBanner"));
 
 function PageFallback() {
-  return (
-    <div className="px-4 py-12 text-center text-sm text-gray-500">
-      
-    </div>
-  );
+  // small skeleton to avoid layout shift
+  return <div className="px-4 py-8 text-center text-sm text-gray-400">Loading…</div>;
 }
 
-/** Defer rendering child content until it comes into view */
+
+
+/** Defer rendering children until it scrolls near viewport */
 function DeferOnView({ children, rootMargin = "200px" }) {
   const [show, setShow] = useState(false);
   const ref = React.useRef(null);
@@ -57,17 +72,31 @@ function DeferOnView({ children, rootMargin = "200px" }) {
 export default function App() {
   const [isFixed, setIsFixed] = useState(false);
 
+  // Sticky navbar threshold (cheap, passive listener)
   useEffect(() => {
     const handleScroll = () => setIsFixed(window.scrollY > 50);
     window.addEventListener("scroll", handleScroll, { passive: true });
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
 
+  // Warm-up common routes after idle to speed subsequent navigation
+  useEffect(() => {
+    const idle = window.requestIdleCallback || ((cb) => setTimeout(cb, 1500));
+    const cancel = window.cancelIdleCallback || clearTimeout;
+    const id = idle(() => {
+      // trigger background prefetch; safe no-ops if already loaded
+      import("./pages/Pricing/PricingPage");
+      import("./pages/blogs/BlogFilterPage");
+      import("./pages/caseStudy/CaseStudy");
+    });
+    return () => cancel(id);
+  }, []);
+
   return (
     <Router>
       <ScrollToTop />
 
-      {/* Above-the-fold UI kept eager for faster FCP */}
+      {/* Above-the-fold: keep eager for best LCP */}
       <Header />
       <Navbar isFixed={isFixed} />
 
@@ -80,15 +109,13 @@ export default function App() {
           <Route path="/term-condition" element={<TermPage />} />
           <Route path="/cookies" element={<Cookies />} />
           <Route path="/disclaimer" element={<Disclaimers />} />
-          <Route path="/blogs" element={<BlogFilterPage />} />
-          <Route path="/blog/:slug" element={<BlogDetail />} />
+          {/* <Route path="/blogs" element={<BlogFilterPage />} />
+          <Route path="/blogs/:slug" element={<BlogDetail />} /> */}
           <Route path="/case-study" element={<CaseStudy />} />
           <Route path="/case-study/:slug" element={<CaseStudyDetailPage />} />
-          {/* Optional legacy redirect:
-          <Route path="/case-study/:title" element={<Navigate to="/case-study" replace />} /> */}
         </Routes>
 
-        {/* Defer below-the-fold UI to reduce LCP/TBT */}
+        {/* Defer heavy, non-critical UI to reduce main bundle & LCP */}
         <DeferOnView>
           <Footer />
         </DeferOnView>
@@ -102,3 +129,4 @@ export default function App() {
     </Router>
   );
 }
+

@@ -1,5 +1,3 @@
-import React from "react";
-
 const SocialKitRow = ({ pricingPlans, highlightId = "pro" }) => {
   return (
     <tr className="mt-14 items-center">

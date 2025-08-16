@@ -9,7 +9,7 @@ const ProfileTwo = () => {
     // Fetch ProfileTwo data from Sanity
     client
       .fetch(
-        `*[_type == "profileTwo"][0]{
+        `*[_type == "profileTwo" && name == "Pratyush Anand"][0]{
           name,
           role,
           profileImage {
@@ -30,18 +30,18 @@ const ProfileTwo = () => {
   }
 
   return (
-    <div className="flex flex-col gap-4">
+    <div className="flex flex-col-reverse items-center md:items-start">
       {/* Happy Clients Badge */}
       <div
         style={{
           background: "linear-gradient(283deg, #A275DA 2.56%, #4141FA 96.37%)",
         }}
-        className="flex mb-7 md:mb-0 flex-col mt-4 md:mt-0 gap-3 text-white p-3 rounded-lg "
+        className="w-full flex flex-col items-center gap-3 text-white p-4 rounded-lg shadow-lg mt-2"
       >
         <span className="text-xl">
           <img src={smile} className="w-6 h-6" alt="Happy Clients Icon" />
         </span>
-        <div>
+        <div className="text-center">
           <p className="font-bold text-base font-albert">
             {profile.happyClientsBadge.title}
           </p>
@@ -52,18 +52,16 @@ const ProfileTwo = () => {
       </div>
 
       {/* Profile 2 */}
-      <div className="flex flex-col  border border-[#A275DA] md:w-56 md:max-h-lvh w-full rounded-lg mb-">
+      <div className="flex flex-col border border-[#A275DA] md:w-56 w-full rounded-lg overflow-hidden shadow-md">
         <div className="text-left p-2">
-          <h4 className="font-bold text-base font-albert text-left mt-2 md:mt-0 mb-1">
-            {profile.name}
-          </h4>
+          <h4 className="font-bold text-lg font-albert mb-0.5">{profile.name}</h4>
           <p className="text-sm font-albert font-normal">{profile.role}</p>
         </div>
         <div className="flex items-center justify-center">
           <img
             src={profile.profileImage.asset.url}
             alt={profile.name}
-            className="w-full object-cover h-52 rounded-lg"
+            className="w-full h-52 object-cover"
           />
         </div>
       </div>

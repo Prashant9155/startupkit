@@ -109,8 +109,8 @@ const OurWorks = () => {
               {/* <div className="absolute left-0 top-0 bottom-0 border-l-2 border-gray-300"></div>
               <div className="absolute left-0 top-0 md:h-8 h-8 w-[0.9px] bg-[#4141FA]"></div> */}
               <div className="space-y-10 ">
-                {partner.stats.map((stat, index) => (
-                  <div className="relative pl-4">
+                {partner.stats.map((stat, id) => (
+                  <div key={id} className="relative pl-4">
                     <div className="absolute left-0 top-0 bottom-0 border-l-2 border-gray-300"></div>
                     <div className="absolute left-0 top-0 h-8 w-[0.9px] bg-[#4141FA]"></div>
                     <div key={index}>

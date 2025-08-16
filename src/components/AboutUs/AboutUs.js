@@ -1,12 +1,15 @@
 import React, { useEffect, useState } from "react";
+import profileOne from "../../assets/profile1.png";
+import star from "../../assets/star.png";
 import ProfileOne from "./ProfileOne";
 import ProfileTwo from "./ProfileTwo";
 import Portfolio from "./Portfolio";
-import client from "../../sanityClient";
+import client from "../../sanityClient"; // Import Sanity client
 
 const AboutUs = () => {
   const [aboutContent, setAboutContent] = useState(null);
 
+  // Fetch content from Sanity
   useEffect(() => {
     client
       .fetch(
@@ -24,14 +27,14 @@ const AboutUs = () => {
   if (!aboutContent) return <p></p>;
 
   return (
-    <div className="md:mt-20 mt-10 md:mx-40 mx-7">
+    <div className="md:mt-20 mt-20 md:mx-40 mx-7">
       {/* About Us Section */}
       <div className="text-center">
-        <p className="text-4xl font-bold font-albert md:mb-3 mb-3">
+        <p className="text-4xl font-bold font-albert md:mb-3 mb-2">
           {aboutContent.title}
         </p>
         <p
-          className="md:text-2xl text-sm text-center font-bold font-albert md:leading-7"
+          className="md:text-2xl text-sm text-center font-bold font-albert leading-7"
           style={{
             color: "transparent",
             background:
@@ -61,18 +64,19 @@ const AboutUs = () => {
       </div>
 
       {/* Profile and Portfolio Sections */}
-      <div className="flex md:flex-wrap flex-wrap flex-col md:flex-row md:justify-between md:items-start bg-white">
-        <div className="flex flex-col gap-4">
+      <div className="flex flex-col md:flex-row md:justify-between md:items-start items-center bg-white gap-4">
+        {/* Left Section */}
+        <div className="flex flex-col gap-6">
           <ProfileOne />
         </div>
 
         {/* Center Section */}
-        <div className="flex-1 md:px-6 relative mt-10 md:mt-0">
+        <div className="flex-1 md:px-6 relative">
           <Portfolio />
         </div>
 
         {/* Right Section */}
-        <div className="flex md:flex-col flex-col-reverse mt-9 md:mt-0 gap-4">
+        <div className="flex flex-col gap-6">
           <ProfileTwo />
         </div>
       </div>

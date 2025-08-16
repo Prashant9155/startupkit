@@ -66,7 +66,7 @@ const CustomPlanCard = () => {
             style={{
               background:
                 "linear-gradient(273deg, #A275DA 4.61%, #4141FA 96.42%)",
-              boxShadow: "0px 6px 8px 0px rgba(0, 0, 0, 0.25);",
+              boxShadow: "0px 6px 8px 0px rgba(0, 0, 0, 0.25)",
             }}
             className="mt-5 lg:mt-6 w-60 px-4 py-2 font-bold text-white rounded-lg shadow text-sm lg:text-base"
           >

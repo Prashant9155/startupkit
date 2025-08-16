@@ -35,7 +35,7 @@ const FeaturedBlog = () => {
         <h2 className="text-2xl font-bold mb-2">{featured.title}</h2>
         <p className="mb-4">{featured.description}</p>
         <button 
-          onClick={() => navigate(`/blog/${featured.slug.current}`)}
+          onClick={() => navigate(`/blogs/${featured.slug.current}`)}
           className="bg-gradient-to-r from-purple-500 to-purple-400 text-white px-4 py-2 rounded w-fit">
           Read More
         </button>

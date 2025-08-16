@@ -11,9 +11,21 @@ const PriceList = () => {
     const fetchPricingPlans = async () => {
       try {
         const data = await client.fetch(
-          `*[_type == "pricingPlan"] | order(_createdAt asc)`
+          `*[_type == "pricingPlan"] | order(coalesce(order, _createdAt) asc){
+            _id,
+            id,
+            title,
+            priceIndia,
+            priceOutsideIndia,
+            price, // legacy fallback if old docs still use it
+            description,
+            features,
+            buttonText,
+            buttonLink,
+            highlight
+          }`
         );
-        setPricingPlans(data);
+        setPricingPlans(data || []);
       } catch (error) {
         console.error("Error fetching pricing plans:", error);
       }
@@ -26,15 +38,12 @@ const PriceList = () => {
     fbqTrackEvent("Schedule");
   };
 
-  if (!pricingPlans.length) {
-    return <p></p>;
-  }
+  if (!pricingPlans.length) return <p />;
 
   return (
     <div className="flex flex-col items-center md:px-6 md:py-4 mx-5">
-      <h1 className="md:mb-6 mb-3 md:text-4xl text-xl font-bold">
-        From zero to IPO
-      </h1>
+      <h1 className="md:mb-6 mb-3 md:text-4xl text-xl font-bold">From zero to IPO</h1>
+
       <p
         style={{
           color: "transparent",
@@ -45,83 +54,79 @@ const PriceList = () => {
         }}
         className="md:text-2xl text-sm font-bold text-center mb-10 md:mb-12"
       >
-        Designed for every stage of your journey. <br /> Start today, no credit
-        card required.
+        Designed for every stage of your journey. <br /> Start today, no credit card required.
       </p>
 
-      {/* Desktop Layout: Show all pricing cards side by side */}
+      {/* Desktop Layout */}
       <div className="md:flex hidden justify-center gap-10 mx-10 w-full">
-        {pricingPlans.map((plan, index) => (
-          <div
-            key={plan._id || index}
-            className={`w-full border border-[#A275DA] rounded-lg p-6 flex flex-col text-center ${
-              plan.highlight
-                ? "bg-[linear-gradient(0deg,rgba(105,39,210,0.20)_-80.68%,rgba(43,146,249,0.20)_100%)]"
-                : "bg-white"
-            }`}
-            style={
-              plan.highlight
-                ? { boxShadow: "0px 4.5px 6px 0px rgba(0, 0, 0, 0.25)" }
-                : { boxShadow: "0px 4.5px 6px 0px rgba(0, 0, 0, 0.25)" }
-            }
-          >
-            <h2 className="text-2xl font-bold font-albert text-left mb-4">
-              {plan.title}
-            </h2>
-            <p className="text-lg font-bold font-albert text-left mb-4">
-              {plan.price}
-            </p>
-            <p className="font-albert font-light text-sm mb-7 text-left">
-              {plan.description}
-            </p>
-            <ul className="mb-6 space-y-2">
-              {plan.features.map((feature, i) => (
-                <li
-                  key={i}
-                  className="flex items-center text-black text-sm font-albert font-normal text-left"
-                >
-                  <img src={tick} alt="tick" className="w-4 h-4 mr-2" />
-                  {feature}
-                </li>
-              ))}
-            </ul>
+        {pricingPlans.map((plan, index) => {
+          const displayedPrice = plan.priceOutsideIndia || plan.price || ""; // ✅ India first
+          return (
             <div
-              className={`rounded-xl flex justify-center items-center px-2 py-3 ${
+              key={plan._id || index}
+              className={`w-full border border-[#A275DA] rounded-lg p-6 flex flex-col text-center ${
                 plan.highlight
-                  ? "bg-gradient-to-r from-purple-500 to-blue-500 text-white"
-                  : ""
+                  ? "bg-[linear-gradient(0deg,rgba(105,39,210,0.20)_-80.68%,rgba(43,146,249,0.20)_100%)]"
+                  : "bg-white"
               }`}
-              style={
-                plan.highlight
-                  ? {
-                      boxShadow:
-                        "0px 4.5px 6px 0px var(--Miscellaneous-Floating-Tab---Text-Selected, #007AFF)",
-                    }
-                  : { boxShadow: "0px 4.5px 6px 0px rgba(0, 0, 0, 0.25)" }
-              }
+              style={{ boxShadow: "0px 4.5px 6px 0px rgba(0, 0, 0, 0.25)" }}
             >
-              <a
-                href={plan.buttonLink}
-                target="_blank"
-                rel="noopener noreferrer"
-                onClick={handleScheduleClick}
+              <h2 className="text-2xl font-bold font-albert text-left mb-4">{plan.title}</h2>
+
+              <p className="text-lg font-bold font-albert text-left mb-4">
+                {displayedPrice}
+              </p>
+
+              <p className="font-albert font-light text-sm mb-7 text-left">
+                {plan.description}
+              </p>
+
+              {Array.isArray(plan.features) && (
+                <ul className="mb-6 space-y-2">
+                  {plan.features.map((feature, i) => (
+                    <li
+                      key={`${plan._id}-feat-${i}`}
+                      className="flex items-center text-black text-sm font-albert font-normal text-left"
+                    >
+                      <img src={tick} alt="tick" className="w-4 h-4 mr-2" />
+                      {feature}
+                    </li>
+                  ))}
+                </ul>
+              )}
+
+              <div
+                className={`rounded-xl flex justify-center items-center px-2 py-3 ${
+                  plan.highlight ? "bg-gradient-to-r from-purple-500 to-blue-500 text-white" : ""
+                }`}
+                style={{
+                  boxShadow: "0px 4.5px 6px 0px rgba(0, 0, 0, 0.25)",
+                }}
               >
-                <p
-                  className={`text-lg font-bold font-albert ${
-                    plan.highlight
-                      ? "text-white"
-                      : "text-transparent bg-gradient-to-r from-purple-500 to-blue-500 bg-clip-text"
-                  }`}
+                <a
+                  href={plan.buttonLink}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  onClick={handleScheduleClick}
                 >
-                  {plan.buttonText}
-                </p>
-              </a>
+                  <p
+                    className={`text-lg font-bold font-albert ${
+                      plan.highlight
+                        ? "text-white"
+                        : "text-transparent bg-gradient-to-r from-purple-500 to-blue-500 bg-clip-text"
+                    }`}
+                  >
+                    {plan.buttonText || "Get Started"}
+                  </p>
+                </a>
+              </div>
+
+              <p className="text-left italic text-xs font-albert font-normal mt-5">
+                * applicable taxes
+              </p>
             </div>
-            <p className="text-left italic text-xs font-albert font-normal mt-5">
-              * applicable taxes
-            </p>
-          </div>
-        ))}
+          );
+        })}
       </div>
 
       <PricingMobile />

@@ -2,16 +2,7 @@ import React from "react";
 import { Link, NavLink, useLocation } from "react-router-dom";
 import client, { urlFor } from "../../sanityClient";
 
-const CACHE_KEY = "navbar:v1";
-
-function readCache() {
-  try { const raw = sessionStorage.getItem(CACHE_KEY); return raw ? JSON.parse(raw) : null; } catch { return null; }
-}
-function writeCache(data) {
-  try { sessionStorage.setItem(CACHE_KEY, JSON.stringify(data)); } catch {}
-}
-
-function LogoImg({ src, alt, className, width, height, priority = false }) {
+function LogoImg({ src, alt, className, width, height }) {
   if (!src) return null;
   const src320 = urlFor(src).width(320).auto("format").url();
   const src480 = urlFor(src).width(480).auto("format").url();
@@ -25,17 +16,13 @@ function LogoImg({ src, alt, className, width, height, priority = false }) {
       width={width}
       height={height}
       className={className}
-      // Above-the-fold: keep eager to help LCP
-      loading={priority ? "eager" : "auto"}
-      decoding="async"
-      fetchpriority={priority ? "high" : "auto"}
     />
   );
 }
 
 function NavbarInner({ isFixed }) {
   const [isMobileMenuOpen, setMobileMenuOpen] = React.useState(false);
-  const [navData, setNavData] = React.useState(() => readCache());
+  const [navData, setNavData] = React.useState(null);
   const location = useLocation();
 
   const handleScrollToTestimonial = React.useCallback((e) => {
@@ -46,41 +33,32 @@ function NavbarInner({ isFixed }) {
   }, []);
 
   React.useEffect(() => {
-    if (navData) return; // already cached/loaded
-    const controller = new AbortController();
-    // fetch only what you need
+    let isMounted = true;
     client
       .fetch(
         `*[_type == "navbar"][0]{
           logo, mobileLogo,
           links[]{ title, path }
-        }`,
-        {},
-        { signal: controller.signal }
+        }`
       )
       .then((data) => {
-        if (data) {
-          writeCache(data);
-          setNavData(data);
-        }
+        if (isMounted) setNavData(data || {});
       })
-      .catch(() => {})
-    return () => controller.abort();
-  }, [navData]);
+      .catch(() => {
+        if (isMounted) setNavData({});
+      });
+    return () => {
+      isMounted = false;
+    };
+  }, []);
 
-  // Don’t render until we at least have cached data (prevents flashing)
   if (!navData) return null;
-
-  // Resolve active state via location (no extra state)
-  const isActive = (path) =>
-    path && (location.pathname === path || location.pathname.startsWith(path + "/"));
 
   return (
     <nav
       className={`bg-white px-0 md:px-14 md:mt-0 navbar ${
         isFixed ? "fixed top-0 left-0 w-full z-50 md:shadow-sm" : ""
       }`}
-      style={{ contain: "layout paint style" }} // tiny containment hint
     >
       <div className="flex justify-between px-4 py-2 items-center">
         {/* Logo */}
@@ -92,7 +70,6 @@ function NavbarInner({ isFixed }) {
               className="h-9 w-auto"
               width={192}
               height={36}
-              priority
             />
           </Link>
           <Link to="/" className="md:hidden flex items-center" aria-label="Go home">
@@ -102,7 +79,6 @@ function NavbarInner({ isFixed }) {
               className="h-9 w-auto"
               width={160}
               height={36}
-              priority
             />
           </Link>
         </div>
@@ -113,7 +89,6 @@ function NavbarInner({ isFixed }) {
             const title = link.title?.trim();
             if (!title) return null;
 
-            // “Customers” uses scroll, others are routes
             if (title.toLowerCase() === "customers") {
               return (
                 <li key={title}>
@@ -132,7 +107,9 @@ function NavbarInner({ isFixed }) {
               <li key={title}>
                 <NavLink
                   to={link.path || "/"}
-                  className={`hover:text-purple-600 ${isActive(link.path) ? "text-purple-600" : ""}`}
+                  className={({ isActive }) =>
+                    `hover:text-purple-600 ${isActive ? "text-purple-600" : ""}`
+                  }
                 >
                   {title}
                 </NavLink>
@@ -164,7 +141,6 @@ function NavbarInner({ isFixed }) {
               const title = link.title?.trim();
               if (!title) return null;
 
-              // fix: title check matches desktop (“Customers”)
               if (title.toLowerCase() === "customers") {
                 return (
                   <li key={title}>
@@ -183,9 +159,11 @@ function NavbarInner({ isFixed }) {
                 <li key={title}>
                   <NavLink
                     to={link.path || "/"}
-                    className={`text-bold text-base font-albert ${
-                      isActive(link.path) ? "text-purple-600" : ""
-                    }`}
+                    className={({ isActive }) =>
+                      `text-bold text-base font-albert ${
+                        isActive ? "text-purple-600" : ""
+                      }`
+                    }
                     onClick={() => setMobileMenuOpen(false)}
                   >
                     {title}
@@ -200,5 +178,4 @@ function NavbarInner({ isFixed }) {
   );
 }
 
-// Prevent unnecessary re-renders when parent updates
-export default React.memo(NavbarInner);
+export default NavbarInner;

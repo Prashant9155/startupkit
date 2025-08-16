@@ -5,7 +5,6 @@ import { useNavigate } from "react-router-dom";
 import i1 from "../../assets/basic.svg";
 import i2 from "../../assets/enter.svg";
 import i3 from "../../assets/pro.svg";
-
 import wallet from "../../assets/wallet.svg";
 export default function PricingPlans() {
   const [plans, setPlans] = useState([]);
@@ -35,19 +34,19 @@ export default function PricingPlans() {
 
   const currentPlan = plans.find((plan) => plan.id === selectedPlan);
 
-  const toggleSection = (id) => {
-    setExpandedSections((prevState) => ({
-      ...prevState,
-      [id]: !prevState[id],
-    }));
-  };
+  // const toggleSection = (id) => {
+  //   setExpandedSections((prevState) => ({
+  //     ...prevState,
+  //     [id]: !prevState[id],
+  //   }));
+  // };
 
-  const toggleFeature = (index) => {
-    setExpandedFeatures((prevState) => ({
-      ...prevState,
-      [index]: !prevState[index],
-    }));
-  };
+  // const toggleFeature = (index) => {
+  //   setExpandedFeatures((prevState) => ({
+  //     ...prevState,
+  //     [index]: !prevState[index],
+  //   }));
+  // };
 
   if (loading) return <p></p>;
   if (error) return <p>{error}</p>;
@@ -68,7 +67,7 @@ export default function PricingPlans() {
           onClick={() => setExpanded(!expanded)}
           // style={{ boxShadow: "0px 6px 8px 0px rgba(0, 0, 0, 0.25)" }}
         >
-          <div className="flex gap-4">
+          <div className="flex items-center gap-2 mb-4">
             <img
               src={
                 selectedPlan === "basic"
@@ -77,6 +76,7 @@ export default function PricingPlans() {
                   ? i2
                   : i3
               }
+              className="w-8 h-8"
             />
             <span className="font-bold text-sm font-raleway">
               {currentPlan?.name || "Select a plan"}
@@ -97,7 +97,7 @@ export default function PricingPlans() {
               return (
                 <li
                   key={plan._id}
-                  className={`mt-2 cursor-pointer flex items-center gap-4 hover:text-[#6927D2] ${
+                  className={`mt-5 cursor-pointer flex items-center gap-4 hover:text-[#6927D2] ${
                     selectedPlan === plan.id
                       ? "text-[#6927D2] font-semibold"
                       : ""
@@ -107,7 +107,7 @@ export default function PricingPlans() {
                     setExpanded(false);
                   }}
                 >
-                  <img src={planIcon} alt={plan.name} className="" />
+                  <img src={planIcon} alt={plan.name} className="w-8 h-8" />
                   <span>{plan.name}</span>
                 </li>
               );
@@ -130,9 +130,12 @@ export default function PricingPlans() {
               {currentPlan.name}
             </h2>
             <p className="text-[9px] mb-2">{currentPlan.description}</p>
-            <p className="font-semibold text-sm font-albert">
-              {currentPlan.price}
-            </p>
+      <p className="font-semibold text-sm font-albert">
+  {/* 🇮🇳 India (uncomment to use) */}
+  {/* {currentPlan?.priceIndia || currentPlan?.price} */}
+  {/* 🌍 Outside India – currently active */}
+  {currentPlan?.priceOutsideIndia || currentPlan?.price}
+</p>
           </div>
 
           <img src={wallet} className="w-20 h-20" />

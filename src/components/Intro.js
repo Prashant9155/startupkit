@@ -1,6 +1,7 @@
 // src/components/Intro.jsx
 import React from "react";
 import client from "../../src/sanityClient";
+
 import { PortableText } from "@portabletext/react";
 
 // Stable defaults so we can paint immediately

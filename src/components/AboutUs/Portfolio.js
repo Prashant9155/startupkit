@@ -19,14 +19,14 @@ const Portfolio = () => {
   if (!portfolioData) return <p></p>;
 
   return (
-    <div className="relative">
+    <div className="relative w-full rounded-lg overflow-hidden shadow-lg">
       <img
         src={portfolioData.imageUrl}
         alt={portfolioData.title}
-        className="w-full rounded-lg"
+        className="w-full max-h-lvh object-cover"
       />
-      <div className="absolute top-0  w-full  p-4 mb-1 bg-white bg-opacity-50 shadow-[0.985px_1.477px_0px_0px_rgba(255,255,255,0.60)_inset,_-9.132px_27.517px_33.676px_0px_rgba(81,78,120,0.18)] backdrop-blur-sm rounded-lg">
-        <h3 className="font-bold md:text-lg text-xs font-inter text-left text-black">
+      <div className="absolute top-0 left-0 w-full p-4 bg-white bg-opacity-70 shadow-md backdrop-blur-sm rounded-lg">
+        <h3 className="font-bold text-lg font-inter text-black">
           {portfolioData.title}
         </h3>
       </div>

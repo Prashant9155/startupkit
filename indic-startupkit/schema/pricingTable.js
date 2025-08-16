@@ -1,4 +1,3 @@
-// schemas/pricingTable.js
 export default {
     name: 'pricingTable',
     title: 'Pricing Table',
@@ -12,10 +11,17 @@ export default {
           {
             type: 'object',
             fields: [
-              { name: 'id', title: 'ID', type: 'string' },
-              { name: 'name', title: 'Plan Name', type: 'string' },
-              { name: 'price', title: 'Price', type: 'number' },
-              { name: 'currency', title: 'Currency', type: 'string' },
+              { name: 'id', title: 'ID', type: 'string', validation: Rule => Rule.required() },
+              { name: 'name', title: 'Plan Name', type: 'string', validation: Rule => Rule.required() },
+
+              // Indian pricing
+              { name: 'priceIndia', title: 'India Price', type: 'number', validation: Rule => Rule.min(0) },
+              { name: 'currencyIndia', title: 'India Currency (ISO 4217, e.g., INR)', type: 'string', validation: Rule => Rule.regex(/^[A-Z]{3}$/, { name: 'ISO currency code' }) },
+
+              // Outside India pricing
+              { name: 'priceOutsideIndia', title: 'Outside India Price', type: 'number', validation: Rule => Rule.min(0) },
+              { name: 'currencyOutsideIndia', title: 'Outside India Currency (ISO 4217, e.g., USD, AED)', type: 'string', validation: Rule => Rule.regex(/^[A-Z]{3}$/, { name: 'ISO currency code' }) },
+
               { name: 'description', title: 'Description', type: 'text' },
               { name: 'details', title: 'Details', type: 'text' },
               { name: 'buttonText', title: 'Button Text', type: 'string' },
@@ -61,4 +67,3 @@ export default {
       }
     ]
   };
-  

@@ -17,31 +17,31 @@ const PricingTable = () => {
   useEffect(() => {
     client
       .fetch(
-        `*[_type == "pricingTable"]{
-        plans[] {
-          id,
-          name,
-          price,
-          currency,
-          description,
-          details,
-          buttonText,
-          tag,
-          "icon": icon.asset->url,
-          isPopular,
-          "techKit": techKit[],
-          "brandKit": brandKit[],
-          "socialKit": socialKit[],
-          support,
-          manager,
-          payment
-        }
-      }`
+        `*[_type == "pricingTable"][0]{
+          "plans": plans[]{
+            id,
+            name,
+            priceIndia,
+            currencyIndia,
+            priceOutsideIndia,
+            currencyOutsideIndia,
+            description,
+            details,
+            buttonText,
+            tag,
+            "icon": icon.asset->url,
+            isPopular,
+            techKit,
+            brandKit,
+            socialKit,
+            support,
+            manager,
+            payment
+          }
+        }`
       )
       .then((data) => {
-        if (data.length > 0) {
-          setPricingPlans(data[0].plans); // Extract the first document's plans array
-        }
+        setPricingPlans(data?.plans ?? []);
       })
       .catch(console.error);
   }, []);
@@ -56,10 +56,7 @@ const PricingTable = () => {
 
         {/* Table Body */}
         <tbody>
-          <PricingAction
-            pricingPlans={pricingPlans}
-            highlightId={highlightId}
-          />
+          <PricingAction pricingPlans={pricingPlans} highlightId={highlightId} />
           <PricingDesc pricingPlans={pricingPlans} highlightId={highlightId} />
           <SuitableFor pricingPlans={pricingPlans} highlightId={highlightId} />
           <TechKitRow pricingPlans={pricingPlans} highlightId={highlightId} />
