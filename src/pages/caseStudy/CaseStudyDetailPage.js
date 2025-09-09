@@ -76,11 +76,11 @@ export default function CaseStudyDetailPage() {
   if (!data) return <div className="p-8 text-center text-red-500"></div>;
 
   return (
-    <div className="container mx-auto mt-16 px-4">
-      <h1 className="text-4xl font-bold mb-4">{data.title}</h1>
+    <div className="container mx-auto md:mt-16 mt-4 px-4 text-gray-50">
+      <h1 className="text-4xl font-bold mb-4 ">{data.title}</h1>
 
       {data.summary && (
-        <div className="text-gray-600 mb-8 prose max-w-none">
+        <div className=" mb-8 prose max-w-none">
           <PortableText value={data.summary} />
         </div>
       )}
@@ -103,8 +103,8 @@ export default function CaseStudyDetailPage() {
           ].map(
             (m, i) =>
               m.value && (
-                <div key={i} className="mb-4">
-                  <p className="text-sm text-gray-500">{m.label}</p>
+                <div key={i} className="mb-4 text-gray-50">
+                  <p className="text-sm ">{m.label}</p>
                   <p className="font-semibold text-xl lg:text-2xl">{m.value}</p>
                 </div>
               )
@@ -113,13 +113,13 @@ export default function CaseStudyDetailPage() {
 
         <div>
           {!!(data.techStack || []).length && (
-            <div className="mb-4">
-              <p className="text-sm text-gray-500">Tech Stack</p>
+            <div className="mb-4 text-gray-50">
+              <p className="text-sm ">Tech Stack</p>
               <div className="flex flex-wrap gap-2">
                 {data.techStack.map((tech, idx) => (
                   <span
                     key={idx}
-                    className="bg-[#DABCFF] text-gray-800 px-3 py-1 rounded-xl border border-black text-sm lg:text-xl font-semibold"
+                    className=" text-gray-50 bg-[#4141FA]/50 px-3 py-1 rounded-lg  text-sm lg:text-xl font-semibold"
                   >
                     {tech?.name || tech}
                   </span>
@@ -130,12 +130,12 @@ export default function CaseStudyDetailPage() {
 
           {!!(data.industry || []).length && (
             <div className="mb-4">
-              <p className="text-sm text-gray-500">Industry</p>
+              <p className="text-sm text-gray-50">Industry</p>
               <div className="flex flex-wrap gap-2">
                 {data.industry.map((ind, idx) => (
                   <span
                     key={idx}
-                    className="bg-[#4141FA]/20 px-3 py-1 rounded-xl text-sm lg:text-xl font-semibold text-gray-800 border-black border"
+                    className="bg-[#4141FA]/50 px-3 py-1 rounded-xl text-sm lg:text-xl font-semibold text-gray-50 border-black border"
                   >
                     {ind}
                   </span>
@@ -146,7 +146,7 @@ export default function CaseStudyDetailPage() {
 
           {!!(data.scopeOfWork || []).length && (
             <div>
-              <p className="text-sm text-gray-500">Scope of work</p>
+              <p className="text-sm text-gray-50">Scope of work</p>
               <div className="flex flex-wrap gap-2">
                 {data.scopeOfWork.map((scope, idx) => (
                   <span
@@ -168,7 +168,7 @@ export default function CaseStudyDetailPage() {
       {/* Design Overview */}
       {!!showcaseUrls.length && (
         <>
-          <h2 className="text-center my-4 bg-gradient-to-r from-[#A275DA] to-[#4141FA] bg-clip-text text-transparent font-semibold text-xl lg:text-3xl">
+          <h2 className="text-center my-4 gr-text font-semibold text-xl lg:text-3xl">
             Design Overview
           </h2>
           <CaseStudyShowcase images={showcaseUrls} />

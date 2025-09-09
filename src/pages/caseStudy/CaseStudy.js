@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import client from "../../sanityClient";
 import imageUrlBuilder from "@sanity/image-url";
+import SectionHeader from "../../utils/SectionHeader";
 
 const builder = imageUrlBuilder(client);
 const urlFor = (src) => (src ? builder.image(src) : null);
@@ -37,7 +38,8 @@ export default function CaseStudy() {
       .fetch(LIST_QUERY, {}, { signal: controller.signal })
       .then((res) => setItems(res || []))
       .catch((err) => {
-        if (err.name !== "AbortError") console.error("CaseStudy list error:", err);
+        if (err.name !== "AbortError")
+          console.error("CaseStudy list error:", err);
       })
       .finally(() => setLoading(false));
 
@@ -45,18 +47,28 @@ export default function CaseStudy() {
   }, []);
 
   return (
-    <div className="w-full px-4 py-8">
-      <div className="text-center mb-8">
-        <p className="text-indigo-500 font-medium">Case Studies</p>
-        <h1 className="text-3xl font-bold">Our Success Stories</h1>
-        <p className="text-gray-600 max-w-2xl mx-auto mt-2">
-          Explore how we've transformed digital experiences across diverse industries,
-          delivering impactful results for our clients.
-        </p>
-      </div>
+    <div className="w-full px-4">
+      <SectionHeader
+        badgeText="Case Studies"
+        title={
+          <>
+            <span>
+              Our Success <span className="gr-text">Stories</span>
+            </span>
+          </>
+        }
+        subtitle={
+          <>
+            <span className="text-xs md:text-base font-light text-gray-300">
+              Explore how we've transformed digital experiences<br /> across diverse
+              industries, delivering<br/> impactful results for our clients.
+            </span>
+          </>
+        }
+      />
 
       {loading ? (
-        <div className="text-center text-gray-500">Loading…</div>
+        <div className="text-center text-gray-50">Loading…</div>
       ) : (
         <div className="flex flex-col max-w-3xl mx-auto gap-20">
           {items.map((item) => {
@@ -94,12 +106,12 @@ export default function CaseStudy() {
                       decoding="async"
                     />
                   ) : (
-                    <div className="p-8 text-gray-400">{item.title}</div>
+                    <div className="p-8 text-gray-50">{item.title}</div>
                   )}
                 </div>
 
                 {/* Content */}
-                <div className="flex flex-col justify-center p-6 lg:w-1/2">
+                <div className="flex flex-col justify-center p-6 lg:w-1/2 text-gray-50">
                   <h3 className="text-xl font-bold mb-2">{item.title}</h3>
 
                   {/* Tech Stack */}

@@ -72,7 +72,7 @@ const TrustedBy = () => {
         <div className="absolute top-0 left-0 h-full md:w-40 w-5 bg-gradient-to-r from-white to-transparent z-10 pointer-events-none"></div>
         <div className="absolute top-0 right-0 h-full md:w-40 w-5 bg-gradient-to-l from-white to-transparent z-10 pointer-events-none"></div>
 
-        <Marquee gradient={false} speed={40} loop={0} pauseOnHover={true}>
+        <Marquee  speed={40} loop={0} pauseOnHover={true}>
           {rows.map((row, rowIndex) => (
             <div key={rowIndex} className="flex space-x-6">
               {row.map((logo, index) => (
@@ -96,7 +96,8 @@ const TrustedBy = () => {
         }}
       >
         <a
-          href="https://calendar.google.com/calendar/u/0/appointments/schedules/AcZssZ0W7ZA0PVXZ-ro5OBAdjNWx3V6Ym5kXIToIg7mg-i77-ZTHuox1JKshJ1jyc4RzKdJGX7tSuAqy"
+          // href="https://cal.com/indic-lancers-indicstartupkit/30min?overlayCalendar=true"
+          href="https://cal.com/indic-lancers-indicstartupkit/for-founders-uae?overlayCalendar=true"
           target="_blank"
           rel="noopener noreferrer"
           style={{

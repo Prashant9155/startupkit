@@ -1,61 +1,50 @@
 import React, { useEffect, useState } from "react";
-import client from "../../sanityClient"; // Your Sanity client
+import client from "../../sanityClient";
 
 const SecondTestimonial = () => {
-  const [testimonialData, setTestimonialData] = useState(null);
+  const [t, setT] = useState(null);
 
   useEffect(() => {
-    // Fetch data from Sanity
     client
-      .fetch(
-        `*[_type == "secondTestimonial" && featured == true][0]{
-          name,
-          position,
-          company,
-          leadership,
-          description,
-          "personImage": personImage.asset->url,
-          "companyLogo": companyLogo.asset->url
-        }`
-      )
-      .then((data) => setTestimonialData(data))
+      .fetch(`*[_type == "secondTestimonial" && featured == true][0]{
+        name, position, company, leadership, description,
+        "personImage": personImage.asset->url,
+        "companyLogo": companyLogo.asset->url
+      }`)
+      .then(setT)
       .catch(console.error);
   }, []);
 
-  if (!testimonialData) {
-    return <p></p>;
-  }
+  if (!t) return <div className="h-24" />;
 
   return (
-    <div>
-      <div className="flex items-center mb-4">
-        <img
-          src={testimonialData.personImage}
-          alt={testimonialData.name}
-          className="w-24 h-28"
-        />
-        <div className="ml-5">
-          <p className="text-xs text-black font-normal font-albert mb-1">
-            {testimonialData.leadership}
+    <div className="text-black">
+      <div className="flex items-center gap-4 mb-4">
+        <div className="relative w-24 md:w-24 aspect-[3/4] overflow-hidden rounded-md shrink-0">
+          <img
+            src={t.personImage}
+            alt={t.name}
+            className="absolute inset-0 h-full w-full object-cover"
+            loading="lazy"
+          />
+        </div>
+        <div className="min-w-0">
+          <p className="text-xs text-black/70 font-albert mb-1">{t.leadership}</p>
+          <h2 className="text-sm font-bold font-albert mb-1 truncate">{t.name}</h2>
+          <p className="text-sm font-normal font-albert mb-1 truncate">
+            {t.position} at {t.company}
           </p>
-          <h2 className="text-sm font-bold font-albert mb-1">
-            {testimonialData.name}
-          </h2>
-          <p className="text-sm font-normal font-albert mb-1">
-            {testimonialData.position} at {testimonialData.company}
-          </p>
-
-          <div className="flex gap-1 items-center">
-            <img src={testimonialData.companyLogo} />
-            {/* <p className="text-xs font-extrabold font-montserrat">
-              {testimonialData.company}
-            </p> */}
-          </div>
+          {t.companyLogo && (
+            <img
+              src={t.companyLogo}
+              alt={`${t.company} logo`}
+              className="h-5 w-auto"
+              loading="lazy"
+            />
+          )}
         </div>
       </div>
-      <p className="text-sm font-normal font-albert">
-        {testimonialData.description}
-      </p>
+      <p className="text-sm font-normal font-albert leading-relaxed">{t.description}</p>
     </div>
   );
 };

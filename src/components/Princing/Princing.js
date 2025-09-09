@@ -24,9 +24,9 @@ const Princing = () => {
   if (!content) return <p></p>;
 
   return (
-    <div className="md:mt-52 mt-20">
+    <div className="mt-12">
       <div className="flex justify-center items-center flex-col mx-10">
-        <p className="font-bold text-center text-xl font-albert md:text-4xl md:mb-4 mb-3">
+        <p className="font-bold text-center text-xl font-albert md:text-4xl md:mb-4 mb-3 text-gray-50">
           {content.title}
         </p>
         <p

@@ -12,7 +12,7 @@ export default function DynamicImageSlider({ title, images = [], className = "" 
   return (
     <div className={`flex flex-col items-center w-full ${className}`}>
       {title ? (
-        <h2 className="text-center my-4 bg-gradient-to-r from-[#A275DA] to-[#4141FA] bg-clip-text text-transparent font-semibold text-xl lg:text-3xl">
+        <h2 className="text-center my-4 gr-text font-semibold text-xl lg:text-3xl">
           {title}
         </h2>
       ) : null}
@@ -34,10 +34,10 @@ export default function DynamicImageSlider({ title, images = [], className = "" 
       </div>
 
       <div className="flex gap-4 mt-4">
-        <button onClick={prev} className="bg-white p-3 rounded-full shadow hover:bg-gray-100" aria-label="Previous">
+        <button onClick={prev} className="bg-white text-gray-900 p-3 rounded-full shadow hover:bg-gray-100" aria-label="Previous">
           <FaArrowLeft />
         </button>
-        <button onClick={next} className="bg-white p-3 rounded-full shadow hover:bg-gray-100" aria-label="Next">
+        <button onClick={next} className="bg-white p-3 rounded-full text-gray-900 shadow hover:bg-gray-100" aria-label="Next">
           <FaArrowRight />
         </button>
       </div>

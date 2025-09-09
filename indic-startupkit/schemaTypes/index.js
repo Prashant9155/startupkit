@@ -86,7 +86,7 @@ export const schemaTypes = [
   footer,
   blog,
   blogCategory,
-caseStudy,
+  caseStudy,
   contactHeader,
   contactInfo,
   newsletter,
@@ -94,5 +94,4 @@ caseStudy,
   TermPage,
   cookies,
   disclaimer,
-  
 ]

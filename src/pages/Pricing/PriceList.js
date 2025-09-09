@@ -3,6 +3,7 @@ import client from "../../sanityClient";
 import tick from "../../assets/tick.png";
 import PricingMobile from "./PricingMobile";
 import { fbqTrackEvent } from "../../utils/fbqTrackEvent";
+import SectionHeader from "../../utils/SectionHeader";
 
 const PriceList = () => {
   const [pricingPlans, setPricingPlans] = useState([]);
@@ -41,21 +42,18 @@ const PriceList = () => {
   if (!pricingPlans.length) return <p />;
 
   return (
-    <div className="flex flex-col items-center md:px-6 md:py-4 mx-5">
-      <h1 className="md:mb-6 mb-3 md:text-4xl text-xl font-bold">From zero to IPO</h1>
-
-      <p
-        style={{
-          color: "transparent",
-          background: "linear-gradient(0deg, #A275DA 0%, #4141FA 100%)",
-          backgroundClip: "text",
-          WebkitBackgroundClip: "text",
-          WebkitTextFillColor: "transparent",
-        }}
-        className="md:text-2xl text-sm font-bold text-center mb-10 md:mb-12"
-      >
-        Designed for every stage of your journey. <br /> Start today, no credit card required.
-      </p>
+    <div className="flex flex-col items-center md:px-6 md:py-4 mx-5 ">
+      <SectionHeader
+        badgeText="From zero to IPO"
+        title={
+          <>
+            <span className="gr-text">
+              Designed for every stage of your journey.
+            </span>
+            <br /> <span>Start today, no credit card required.</span>
+          </>
+        }
+      />
 
       {/* Desktop Layout */}
       <div className="md:flex hidden justify-center gap-10 mx-10 w-full">
@@ -71,13 +69,27 @@ const PriceList = () => {
               }`}
               style={{ boxShadow: "0px 4.5px 6px 0px rgba(0, 0, 0, 0.25)" }}
             >
-              <h2 className="text-2xl font-bold font-albert text-left mb-4">{plan.title}</h2>
+              <h2
+                className={`text-2xl font-bold font-albert text-left mb-4 ${
+                  plan.highlight ? "text-gray-50" : ""
+                }`}
+              >
+                {plan.title}
+              </h2>
 
-              <p className="text-lg font-bold font-albert text-left mb-4">
+              <p
+                className={`text-lg font-bold font-albert text-left mb-4 ${
+                  plan.highlight ? "text-gray-50" : ""
+                }`}
+              >
                 {displayedPrice}
               </p>
 
-              <p className="font-albert font-light text-sm mb-7 text-left">
+              <p
+                className={`font-albert font-light text-sm mb-7 text-left ${
+                  plan.highlight ? "text-gray-50" : ""
+                }`}
+              >
                 {plan.description}
               </p>
 
@@ -86,7 +98,9 @@ const PriceList = () => {
                   {plan.features.map((feature, i) => (
                     <li
                       key={`${plan._id}-feat-${i}`}
-                      className="flex items-center text-black text-sm font-albert font-normal text-left"
+                      className={`flex items-center text-black text-sm font-albert font-normal text-left ${
+                        plan.highlight ? "text-gray-50" : ""
+                      }`}
                     >
                       <img src={tick} alt="tick" className="w-4 h-4 mr-2" />
                       {feature}
@@ -97,14 +111,17 @@ const PriceList = () => {
 
               <div
                 className={`rounded-xl flex justify-center items-center px-2 py-3 ${
-                  plan.highlight ? "bg-gradient-to-r from-purple-500 to-blue-500 text-white" : ""
+                  plan.highlight
+                    ? "bg-gradient-to-r from-purple-500 to-blue-500 text-white"
+                    : "text-gray-50"
                 }`}
                 style={{
                   boxShadow: "0px 4.5px 6px 0px rgba(0, 0, 0, 0.25)",
                 }}
               >
                 <a
-                  href={plan.buttonLink}
+                  // href="https://cal.com/indic-lancers-indicstartupkit/30min?overlayCalendar=true"
+                  href="https://cal.com/indic-lancers-indicstartupkit/for-founders-uae?overlayCalendar=true"
                   target="_blank"
                   rel="noopener noreferrer"
                   onClick={handleScheduleClick}
@@ -121,7 +138,11 @@ const PriceList = () => {
                 </a>
               </div>
 
-              <p className="text-left italic text-xs font-albert font-normal mt-5">
+              <p
+                className={`text-left italic text-xs font-albert font-normal mt-5 ${
+                  plan.highlight ? "text-green-50" : ""
+                }`}
+              >
                 * applicable taxes
               </p>
             </div>

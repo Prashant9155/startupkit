@@ -1,20 +1,22 @@
 const TechKitRow = ({ highlightId = "pro", pricingPlans }) => {
   return (
-    <tr className="mt-14 items-center">
+    <tr className="mt-2 items-center">
       <td
         style={{
           boxShadow:
             "-3px -3px 3px 0px rgba(0, 0, 0, 0.25) inset, 3px 3px 3px 0px rgba(0, 0, 0, 0.25) inset, 0px 4.5px 6px 0px rgba(0, 0, 0, 0.25)",
         }}
-        className=" w-40 px-4 py-2 mt-[6rem] bg-[#6927D2] text-white rounded-xl justify-center flex items-center"
+        className="w-40 px-4 py-2 mt-[7rem] bg-[#6927D2] text-white rounded-xl justify-center flex items-center"
       >
         Tech Kit
       </td>
       {pricingPlans?.map((plan) => (
         <td
           key={plan.id}
-          className={`p-4 text-black px-6 md:pt-20 font-albert font-normal text-sm text-center ${
-            plan.id === highlightId ? "bg-blue-100" : "bg-white"
+          className={`p-4 text-black px-6   ${
+            plan.id === highlightId ? "md:pt-28" : "md:pb-20"
+          } font-albert font-normal text-sm text-center ${
+            plan.id === highlightId ? "bg-blue-100 " : "bg-black"
           }`}
         >
           <ul className="font-albert font-normal text-sm">
@@ -33,7 +35,7 @@ const TechKitRow = ({ highlightId = "pro", pricingPlans }) => {
                       fill="#6927D2"
                     />
                   </svg>
-                  <span className="py-2">{feature.feature || feature}</span>
+                  <span className={`py-2 ${plan.id === highlightId ? "text-gray-900 " : "text-gray-50"}`}>{feature.feature || feature}</span>
                 </div>
                 <hr className="my-2 w-full border-[#4141fa] h-[0.77px]" />
               </li>

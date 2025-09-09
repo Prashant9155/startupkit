@@ -24,7 +24,7 @@ const FAQ = () => {
   };
 
   return (
-    <div className="md:mx-60 mx-5 md:mt-36 mt-32">
+    <div className="md:mx-60 mx-5 md:mt-36 mt-16">
       <h2 className="md:text-4xl text-xl font-bold font-albert text-center md:mb-8 mb-10">
         Frequently Asked Questions
       </h2>
@@ -42,11 +42,11 @@ const FAQ = () => {
             }`}
           >
             <div
-              className="flex items-center cursor-pointer"
+              className="flex items-start cursor-pointer"
               onClick={() => toggleFAQ(index)}
             >
               <span
-                className={`text-2xl ${
+                className={`text-xl ${
                   activeIndex === index ? "text-[#6927D2]" : "text-gray-500"
                 } md:mr-11 mr-5`}
               >

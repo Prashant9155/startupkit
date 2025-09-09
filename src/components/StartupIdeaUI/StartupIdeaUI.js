@@ -88,7 +88,8 @@ const StartupIdeaUI = () => {
 
           <div className="md:mt-12 mt-12 flex md:w-full mx-10 md:mx-0">
             <a
-              href={content.buttonTextLink}
+              // href={content.buttonTextLink}
+              href="https://cal.com/indic-lancers-indicstartupkit/for-founders-uae?overlayCalendar=true"
               target="_blank"
               rel="noopener noreferrer"
               onClick={handleScheduleClick}

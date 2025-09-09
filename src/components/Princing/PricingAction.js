@@ -14,11 +14,12 @@ const PricingAction = ({ pricingPlans, highlightId = "pro" }) => {
         <td
           key={plan.id}
           className={`text-left pl-[2rem] ${
-            plan.id === highlightId ? "bg-blue-100" : "bg-white"
+            plan.id === highlightId ? "bg-blue-100" : ""
           }`}
         >
           <a
-            href="https://calendar.app.google/MTUvMT4bMevBWC166"
+            // href="https://cal.com/indic-lancers-indicstartupkit/30min?overlayCalendar=true"
+            href="https://cal.com/indic-lancers-indicstartupkit/for-founders-uae?overlayCalendar=true"
             target="_blank"
             rel="noopener noreferrer"
             onClick={handleScheduleClick}

@@ -12,10 +12,10 @@ const PricingDesc = ({ pricingPlans, highlightId = "pro" }) => {
             plan.id === highlightId ? "bg-blue-100" : ""
           }`}
           style={{
-            color: plan.id === highlightId ? "#000" : "black",
+            color: plan.id === highlightId ? "#000" : "",
           }}
         >
-          <div className="flex items-center ">
+          <div className={`flex items-center ${plan.id === highlightId ? "text-gray-900" :"text-gray-50"}` }>
             {plan.description}
             {(plan.id === "enterprise" || plan.id === "pro") && (
               <img src={plus} alt="Plus Icon" className=" w-12 h-12 " />

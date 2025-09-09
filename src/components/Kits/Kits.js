@@ -13,16 +13,10 @@ const Kits = () => {
         <div className="hidden md:block">
           <OneStopKit />
         </div>
-
-        <KitBox />
-
         <div className="inline md:hidden">
           <OneStopKitMobile />
         </div>
-        <RatingSection />
       </div>
-
-      <SliderKit />
     </>
   );
 };

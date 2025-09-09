@@ -4,17 +4,18 @@ import TrustedBy from "../../components/TrustedBy/TrustedBy";
 import Princing from "../../components/Princing/Princing";
 import CustomPlanCard from "../../components/CustomPlan/CustomPlan";
 import FAQ from "../../components/FAQ/FAQ";
+import ProductivityCTA from "../../components/productivity/ProductivityCTA";
+import FAQs from "../../components/home/FAQs";
+import Productivity from "../../components/home/Productivity";
 
 const PricingPage = () => {
   return (
-    <div className="md:mt-12  mt-4">
+    <div className="">
       <PriceList />
-      <div className="hidden md:block">
-        <TrustedBy />
-      </div>
+      <ProductivityCTA />
       <Princing />
-      <CustomPlanCard />
-      <FAQ />
+      <Productivity />
+      <FAQs />
     </div>
   );
 };

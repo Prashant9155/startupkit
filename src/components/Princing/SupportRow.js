@@ -153,11 +153,9 @@ const SupportRow = ({ pricingPlans, highlightId = "pro" }) => {
       {pricingPlans?.map((plan) => (
         <td
           key={plan.id}
-          style={{
-            color: plan.id === highlightId ? "#000" : "black", // Apply blue text color to the highlighted column
-          }}
+  
           className={`p-4 text-black px-6 pt-20 font-albert font-normal text-sm text-center ${
-            plan.id === highlightId ? "bg-blue-100" : "" // Apply light blue background to the highlighted column
+            plan.id === highlightId ? "bg-blue-100 text-gray-900" : "text-gray-50" // Apply light blue background to the highlighted column
           }`}
         >
           <div className="flex items-center space-x-4">

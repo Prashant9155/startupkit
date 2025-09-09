@@ -1,88 +1,75 @@
 import React, { useEffect, useState } from "react";
-import client from "../../sanityClient"; // Sanity client import
+import client from "../../sanityClient";
 import { fbqTrackEvent } from "../../utils/fbqTrackEvent";
 
 const CenterCard = () => {
-  const [content, setContent] = useState(null);
+  const [c, setC] = useState(null);
 
-  // Fetch content from Sanity
   useEffect(() => {
     client
-      .fetch(
-        `*[_type == "centerCard"][0]{
-          name,
-          title,
-          profileImage{
-            asset->{
-              _id,
-              url
-            }
-          },
-          companyImage{
-            asset->{
-              _id,
-              url
-            }
-          },
-          description,
-          buttonText
-        }`
-      )
-      .then((data) => setContent(data))
+      .fetch(`*[_type == "centerCard"][0]{
+        name, title, description, buttonText,
+        profileImage{asset->{url}},
+        companyImage{asset->{url}}
+      }`)
+      .then(setC)
       .catch(console.error);
   }, []);
 
-    const handleScheduleClick = () => {
-      fbqTrackEvent("Schedule");
-    };
+  const handleScheduleClick = () => fbqTrackEvent("Schedule");
 
-  if (!content) return <p></p>;
+  if (!c) return <div className="h-24" />;
 
   return (
-    <div>
-      {/* Profile Section */}
-      <div className="flex md:text-base text-xs font-albert gap-9 mb-2">
-        <p className="font-normal">Leadership</p>
-        <p className="font-bold">{content.name}</p>
+    <div className="flex flex-col h-full">
+      {/* Header row */}
+      <div className="flex md:text-base text-xs font-albert gap-6 mb-2">
+        <p className="font-normal text-black/70">Leadership</p>
+        <p className="font-bold">{c.name}</p>
       </div>
 
-      {/* Profile Image */}
-      <div className="flex gap-1 items-center">
-        <p className="font-normal md:text-base text-xs">{content.title}</p>
-        <img
-          src={content.companyImage?.asset.url}
-          alt={content.name}
-          className="ml-4"
-        />
-        {/* <p className="text-xs font-extrabold font-montserrat mr-3">
-          {content.name}
-        </p> */}
+      {/* Title + company */}
+      <div className="flex items-center gap-3 mb-4">
+        <p className="font-normal md:text-base text-xs">{c.title}</p>
+        {c.companyImage?.asset?.url && (
+          <img
+            src={c.companyImage.asset.url}
+            alt={c.name}
+            className="h-5 w-auto ml-2"
+            loading="lazy"
+          />
+        )}
       </div>
 
-      {/* Company Image */}
-      <div className="">
-        <img
-          src={content.profileImage?.asset.url}
-          alt="Company"
-          className="md:w-[380px] flex  w-full md:mb-7 my-4 md:h-[241px] rounded-xl"
-        />
+      {/* Image (no stretch) */}
+      <div className="w-full rounded-xl overflow-hidden mb-4">
+        <div className="w-full aspect-[16/10]">
+          <img
+            src={c.profileImage?.asset?.url}
+            alt="Profile"
+            className="h-full w-full object-cover"
+            loading="lazy"
+            decoding="async"
+          />
+        </div>
       </div>
 
       {/* Description */}
-      <p className="md:text-sm text-xs font-albert font-normal   md:mt-0">
-        {content.description}
+      <p className="md:text-sm text-xs font-albert font-normal leading-relaxed">
+        {c.description}
       </p>
 
-      {/* Button */}
-      <div className="md:flex justify-center items-start hidden">
+      {/* Desktop button anchored to bottom of card */}
+      <div className="mt-auto md:flex justify-center items-start hidden">
         <a
-        onClick={handleScheduleClick}
-          href="https://calendar.google.com/calendar/u/0/appointments/schedules/AcZssZ0W7ZA0PVXZ-ro5OBAdjNWx3V6Ym5kXIToIg7mg-i77-ZTHuox1JKshJ1jyc4RzKdJGX7tSuAqy"
+          onClick={handleScheduleClick}
+          // href="https://cal.com/indic-lancers-indicstartupkit/30min?overlayCalendar=true"
+          href="https://cal.com/indic-lancers-indicstartupkit/for-founders-uae?overlayCalendar=true"
           target="_blank"
           rel="noopener noreferrer"
-          className="text-center bg-gradient-to-r from-blue-500 md:w-80 w-32 to-purple-500 text-white text-xs md:text-xl font-albert font-bold py-3 rounded-md mt-4"
+          className="text-center bg-gradient-to-r from-blue-500 w-full to-purple-500 text-white text-xs md:text-xl font-albert font-bold py-3 rounded-md mt-4"
         >
-          {content.buttonText}
+          {c.buttonText}
         </a>
       </div>
     </div>

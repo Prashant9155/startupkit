@@ -31,6 +31,12 @@ export default {
               title: 'Path',
               type: 'string',
             },
+            {
+              name: 'id',
+              title: 'Section ID (for scroll)',
+              type: 'string',
+              description: 'Optional: HTML id of the section to scroll to (e.g. "about", "contact")',
+            },
           ],
         },
       ],

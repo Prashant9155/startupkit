@@ -1,206 +1,109 @@
-import React, { useState, useEffect } from "react";
-import check from "../../assets/CheckSquare.png";
-import client from "../../sanityClient";
-import imageUrlBuilder from "@sanity/image-url";
+import React from "react";
+import SectionHeader from "../../utils/SectionHeader";
 
-// Initialize the image URL builder
-const builder = imageUrlBuilder(client);
+const CARD_BG = "bg-[linear-gradient(120deg,#4241F1_0%,#000000_100%)]";
 
-// Helper function to generate image URLs
-function urlFor(source) {
-  return builder.image(source);
-}
-
-const ChooseUs = () => {
-  const [data, setData] = useState([]);
-  const [currentIndex, setCurrentIndex] = useState(0);
-
-  // Fetch data from Sanity on component mount
-  useEffect(() => {
-    const fetchData = async () => {
-      const query = '*[_type == "chooseUsSection"]';
-      const result = await client.fetch(query);
-      setData(result);
-    };
-
-    fetchData();
-  }, []);
-
-  // Handlers for previous and next buttons
-  const handlePrev = () => {
-    setCurrentIndex((prevIndex) =>
-      prevIndex === 0 ? data.length - 1 : prevIndex - 1
-    );
-  };
-
-  const handleNext = () => {
-    setCurrentIndex((prevIndex) =>
-      prevIndex === data.length - 1 ? 0 : prevIndex + 1
-    );
-  };
-
+function Card({ icon = "⬤", title, body, className = "" }) {
   return (
-    <div>
-      {/* Header Section */}
-      <div className="text-center md:mt-36 mt-20">
-        <h1 className="md:text-4xl text-xl md:mb-4 mb-2 font-albert font-bold">
-          Why choose StartupKit?
-        </h1>
-        <h2
-          className="font-bold font-albert md:text-2xl text-sm md:mb-20 mb-10"
-          style={{
-            color: "transparent",
-            background: "linear-gradient(0deg, #A275DA 0%, #4141FA 100%)",
-            backgroundClip: "text",
-            WebkitBackgroundClip: "text",
-            WebkitTextFillColor: "transparent",
-          }}
-        >
-          We're not just developers; we're your partners in innovation. Here's
-          what sets us apart:
-        </h2>
+    <div
+      className={`${CARD_BG} rounded-3xl text-white p-4 sm:p-7 lg:p-8 shadow-[0_12px_50px_rgba(0,0,0,.35)] border border-white/10 ${className}`}
+    >
+      <div className="grid w-8 h-8 lg:h-11 lg:w-11 place-items-center rounded-full bg-white text-black text-lg shadow">
+        <span aria-hidden>{icon}</span>
       </div>
-
-      {/* Desktop View */}
-      <div className="hidden md:grid md:mx-10 mx-6 md:mb-36 grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-2">
-        {data.map((section, index) => (
-          <div
-            key={index}
-            style={{
-              background:
-                "linear-gradient(336deg, #A275DA -7.8%, #4141FA 108.37%)",
-            }}
-            className="bg-white rounded-lg p-2 border border-gray-200"
-          >
-            <div className="flex py-4 justify-center items-center">
-              <img
-                src={section.icon ? urlFor(section.icon).url() : check}
-                className="w-10 h-10 items-center"
-                alt={section.title || "Default Icon"}
-              />
-
-              <h3 className="text-base capitalize font-albert font-semibold text-white">
-                {section.title}
-              </h3>
-            </div>
-            <ul className="space-y-7 bg-white md:px-4 px-2 md:py-10 pt-7 pb-10 rounded-lg">
-              {section.points.map((point, i) => {
-                const [highlightedText, restText] = point.split(": ");
-                return (
-                  <li key={i} className="text-xs flex items-start">
-                    <img
-                      src={check}
-                      className="w-4 h-4 mr-3 flex-shrink-0"
-                      alt="check"
-                    />
-                    <span className="font-bold md:text-sm text-xs">
-                      {highlightedText}:
-                      <span className="ml-2 font-light font-albert md:text-sm text-xs">
-                        {restText}
-                      </span>
-                    </span>
-                  </li>
-                );
-              })}
-            </ul>
-          </div>
-        ))}
-      </div>
-
-      {/* Mobile View */}
-      <div className="md:hidden mx-6 mb-20">
-        <div
-          style={{
-            background:
-              "linear-gradient(336deg, #A275DA -7.8%, #4141FA 108.37%)",
-          }}
-          className="bg-white rounded-lg p-4 border border-gray-200"
-        >
-          <div className="flex py-4 justify-center items-center">
-            <img
-              src={
-                data[currentIndex]?.icon
-                  ? urlFor(data[currentIndex]?.icon).url()
-                  : check
-              }
-              className="w-10 h-10 items-center"
-              alt={data[currentIndex]?.title || "Default Icon"}
-            />
-
-            <h3 className="text-base capitalize font-albert font-semibold text-white">
-              {data[currentIndex]?.title || "Section Title"}
-            </h3>
-          </div>
-          <ul className="space-y-7 bg-white px-4 py-10 rounded-lg">
-            {data[currentIndex]?.points?.map((point, i) => {
-              const [highlightedText, restText] = point.split(": ");
-              return (
-                <li key={i} className="text-xs flex items-start">
-                  <img
-                    src={check}
-                    className="w-4 h-4 mr-3 flex-shrink-0"
-                    alt="check"
-                  />
-                  <span className="font-bold text-xs">
-                    {highlightedText}:
-                    <span className="ml-2 font-light font-albert text-xs">
-                      {restText}
-                    </span>
-                  </span>
-                </li>
-              );
-            })}
-          </ul>
-        </div>
-
-        {/* Navigation Buttons */}
-        <div className="flex mt-5 gap-2">
-          <button
-            onClick={handlePrev}
-            style={{ background: "rgba(105, 39, 210, 0.50)" }}
-            className="px-2 py-2 rounded-full text-sm"
-          >
-            <span>
-              <svg
-                xmlns="http://www.w3.org/2000/svg"
-                width="17"
-                height="17"
-                viewBox="0 0 17 17"
-                fill="none"
-              >
-                <path
-                  d="M2.3077 8.22796L6.87913 3.55925C6.97444 3.46191 7.10371 3.40723 7.2385 3.40723C7.37328 3.40723 7.50255 3.46191 7.59786 3.55925C7.69317 3.65659 7.74672 3.78861 7.74672 3.92626C7.74672 4.06392 7.69317 4.19594 7.59786 4.29328L3.8931 8.07623L13.8417 8.07623C13.9764 8.07623 14.1056 8.13088 14.2008 8.22816C14.2961 8.32545 14.3496 8.45739 14.3496 8.59497C14.3496 8.73255 14.2961 8.8645 14.2008 8.96178C14.1056 9.05906 13.9764 9.11372 13.8417 9.11372L3.8931 9.11372L7.59786 12.8967C7.69317 12.994 7.74672 13.126 7.74672 13.2637C7.74672 13.4013 7.69317 13.5334 7.59786 13.6307C7.50255 13.728 7.37329 13.7827 7.2385 13.7827C7.10371 13.7827 6.97444 13.728 6.87913 13.6307L2.3077 8.96199C2.26048 8.91381 2.22301 8.8566 2.19745 8.79362C2.17189 8.73065 2.15873 8.66315 2.15873 8.59497C2.15873 8.5268 2.17189 8.4593 2.19745 8.39633C2.22301 8.33335 2.26048 8.27614 2.3077 8.22796Z"
-                  fill="black"
-                />
-              </svg>
-            </span>
-          </button>
-
-          <button
-            onClick={handleNext}
-            style={{ background: "rgba(105, 39, 210, 0.50)" }}
-            className="px-2 py-2 rounded-full"
-          >
-            {/* SVG for Next Button */}
-            <span>
-              <svg
-                xmlns="http://www.w3.org/2000/svg"
-                width="17"
-                height="18"
-                viewBox="0 0 17 18"
-                fill="none"
-              >
-                <path
-                  d="M14.331 9.2364L9.75954 13.9051C9.66423 14.0024 9.53496 14.0571 9.40017 14.0571C9.26539 14.0571 9.13612 14.0024 9.04081 13.9051C8.9455 13.8078 8.89195 13.6757 8.89195 13.5381C8.89195 13.4004 8.9455 13.2684 9.04081 13.1711L12.7456 9.38813H2.797C2.66229 9.38813 2.53309 9.33348 2.43783 9.23619C2.34258 9.13891 2.28906 9.00696 2.28906 8.86938C2.28906 8.7318 2.34258 8.59986 2.43783 8.50257C2.53309 8.40529 2.66229 8.35064 2.797 8.35064H12.7456L9.04081 4.56769C8.9455 4.47035 8.89195 4.33833 8.89195 4.20067C8.89195 4.06302 8.9455 3.931 9.04081 3.83366C9.13612 3.73632 9.26539 3.68164 9.40017 3.68164C9.53496 3.68164 9.66423 3.73632 9.75954 3.83366L14.331 8.50237C14.3782 8.55055 14.4157 8.60776 14.4412 8.67073C14.4668 8.73371 14.4799 8.80121 14.4799 8.86938C14.4799 8.93755 14.4668 9.00506 14.4412 9.06803C14.4157 9.13101 14.3782 9.18822 14.331 9.2364Z"
-                  fill="black"
-                />
-              </svg>
-            </span>
-          </button>
-        </div>
-      </div>
+      <h3 className="mt-5 text-xs sm:text-xl font-semibold">{title}</h3>
+      <p className="mt-2 text-[10px] sm:text-base text-white/80 font-light leading-relaxed">
+        {body}
+      </p>
     </div>
   );
-};
+}
 
-export default ChooseUs;
+export default function ChooseUs() {
+  const items = [
+    {
+      icon: "⏱️",
+      title: "MVP In 45–90 Days",
+      body: "From idea to MVP in just 45 to 90 days, reducing time to launch fast in the competitive market.",
+    },
+    {
+      icon: "💳",
+      title: "Develop Now Pay Later",
+      body: "Get started with just 20% upfront. Choose from 3, 6, 9, or 12-month payment plans to suit your cash flow.",
+    },
+    {
+      icon: "🔗",
+      title: "Pitch To Product",
+      body: "We manage everything from design and development to the launch. Includes complete branding and marketing service.",
+    },
+    {
+      icon: "🧾",
+      title: "Transparency In Development",
+      body: "Every step is documented with Agile methodology, ensuring flexibility and transparency.",
+    },
+    {
+      icon: "📈",
+      title: "Accountability",
+      body: "No hidden fees—transparent pricing with detailed cost breakdowns from the start.",
+    },
+  ];
+
+  return (
+    <section className="text-white py-8">
+      <div className="mx-auto max-w-7xl px-4">
+        {/* header */}
+        <SectionHeader
+          badgeText="🔥 Why Choose Us"
+          title={
+            <>
+              <span className="text-2xl md:text-4xl">The Indic’s</span>
+
+              <span className="gr-text text-2xl md:text-4xl"> USP</span>
+            </>
+          }
+          subtitle={
+            <>
+              <span className="text-xs md:text-base font-light text-gray-300">
+                officer youth hesitation girl servant widow hurt imagine bow
+                log <br />  solvestuff compare various 
+                even cultivate <br/>  coward merchant get librarian
+                
+              </span>
+            </>
+          }
+        />
+
+        {/* Desktop Grid (lg+) */}
+        <div
+          className="hidden lg:grid mx-auto mt-4 gap-6 justify-cente font-montserrat 
+                     grid-cols-1 sm:grid-cols-2 md:grid-cols-3 max-w-6xl"
+          style={{ gridTemplateRows: "repeat(2, auto)" }}
+        >
+          {/* First row: 3 cards */}
+          {items.slice(0, 3).map((item, i) => (
+            <Card key={i} {...item} />
+          ))}
+          {/* Second row: 2 cards, centered */}
+          <div className="col-span-3 flex justify-center gap-2 md:gap-6 w-full flex-wrap">
+            {items.slice(3).map((item, i) => (
+              <Card key={i + 3} {...item} className="w-[50%] lg:w-[30%]" />
+            ))}
+          </div>
+        </div>
+
+        {/* Mobile/Tablet Grid (sm & md) */}
+        <div className="grid lg:hidden mt-10 grid-cols-2 gap-4 md:gap-6">
+          {items.map((item, i) => (
+            <Card
+              key={i}
+              {...item}
+              className={`${
+                i === items.length - 1 ? "col-span-2 mx-auto w-[60%]" : ""
+              }`}
+            />
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}

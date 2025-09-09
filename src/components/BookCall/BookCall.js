@@ -4,9 +4,9 @@ import ScheduleMeeting from "./ScheduleMeeting";
 
 const BookCall = () => {
   return (
-    <div className="mt-36 mx-9">
+    <div className="md:mt-36  my-12 mx-9">
       <div className="">
-        <h1 className="text-4xl font-bold font-albert text-center mb-4">
+        <h1 className="md:text-4xl text-2xl font-bold font-albert text-center mb-4">
           Book a discovery call
         </h1>
         <p
@@ -17,7 +17,7 @@ const BookCall = () => {
             WebkitBackgroundClip: "text",
             WebkitTextFillColor: "transparent",
           }}
-          className="text-2xl  font-bold font-albert text-center"
+          className="md:text-2xl text-lg  font-bold font-albert text-center"
         >
           Connect with us to explore how StartupKit can elevate your brand
           through design that works.

@@ -49,7 +49,7 @@ const PricingTable = () => {
   const highlightId = "pro"; // Highlight the "Pro" column
 
   return (
-    <div className="hidden md:flex overflow-x-auto md:mx-40 md:mt-28">
+    <div className="hidden md:flex items-start overflow-x-auto md:mx-40 md:mt-28">
       <table className="table-auto w-full border-collapse table-layout-fixed">
         {/* Table Header */}
         <TableHeader pricingPlans={pricingPlans} highlightId={highlightId} />

@@ -16,11 +16,9 @@ const BrandKitRow = ({ pricingPlans, highlightId = "pro" }) => {
         <td
           key={plan.id}
           className={`p-4 text-black px-6 md:pt-20 font-albert font-normal text-sm text-center ${
-            plan.id === highlightId ? "bg-blue-100" : "" // Apply light blue background to the highlighted column
+            plan.id === highlightId ? "bg-blue-100 text-gray-950" : "text-gray-50" // Apply light blue background to the highlighted column
           }`}
-          style={{
-            color: plan.id === highlightId ? "#000" : "black", // Apply blue text color to the highlighted column
-          }}
+     
         >
           <ul className="font-albert font-normal text-sm">
             {plan?.brandKit?.map((feature, i) => (

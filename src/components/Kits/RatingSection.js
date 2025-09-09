@@ -22,15 +22,15 @@ const RatingSection = () => {
 
   if (!ratingData) return <div></div>;
 
-  const handleScheduleClick = () => {
-    fbqTrackEvent("Schedule");
-  };
+  // const handleScheduleClick = () => {
+  //   fbqTrackEvent("Schedule");
+  // };
 
   return (
-    <div className="md:mt-2 mt-1 text-center">
+    <div className="md:mt-4 mt-1 text-center">
       <div className="flex md:items-center md:justify-normal items-center justify-center md:mb-4 mb-5 md:space-x-8 space-x-4">
         {/* Rating Section */}
-        <div>
+        <div className="lg:mt-5">
           <p className="text-2xl font-bold text-black flex items-center space-x-2">
             <span className="font-bold font-albert md:text-2xl text-lg">
               {ratingData.rating}
@@ -49,7 +49,7 @@ const RatingSection = () => {
         </div>
 
         {/* Reviewers Section */}
-        <div className="flex flex-col items-start space-y-2">
+        <div className="flex flex-col items-start space-y-2 lg:mt-4">
           <div className="flex items-center md:space-x-1 space-x-4">
             <p className="md:text-2xl text-lg font-bold text-black font-albert">
               {ratingData.numReviews}+
@@ -74,7 +74,7 @@ const RatingSection = () => {
       </div>
 
       {/* Button */}
-      <a
+      {/* <a
         href="https://calendar.google.com/calendar/u/0/appointments/schedules/AcZssZ0W7ZA0PVXZ-ro5OBAdjNWx3V6Ym5kXIToIg7mg-i77-ZTHuox1JKshJ1jyc4RzKdJGX7tSuAqy"
         target="_blank"
         rel="noopener noreferrer"
@@ -83,7 +83,7 @@ const RatingSection = () => {
         onClick={handleScheduleClick}
       >
         {ratingData.buttonText}
-      </a>
+      </a> */}
     </div>
   );
 };

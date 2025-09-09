@@ -66,17 +66,14 @@ const KitFeature = () => {
   );
 
   return (
-    <div>
-      {/* Static Sections */}
-
-      {/* Non-static Sections */}
+    <div className="px-4">
       {nonStaticSections.map((section) => (
         <div key={section._id} className="rounded-lg py-2">
           <div
-            className="flex justify-between items-center cursor-pointer"
+            className="flex justify-between items-start cursor-pointer"
             onClick={() => toggleSection(section._id)}
           >
-            <h3 className="font-bold text-sm font-raleway mb-2 text-[#6927D2]">
+            <h3 className="font-bold text-sm font-raleway mb-2 gr-text">
               {section.title}
             </h3>
             <span>
@@ -134,7 +131,7 @@ const KitFeature = () => {
                         fill="#6927D2"
                       />
                     </svg>
-                    <span className="ml-2 py-2 text-xs text-black font-albert font-medium">
+                    <span className="ml-2 py-2 text-xs text-gray-50 font-albert font-medium">
                       {detail.featureTitle}
                     </span>
                   </div>
@@ -213,7 +210,7 @@ const KitFeature = () => {
                         fill="#6927D2"
                       />
                     </svg>
-                    <span className="mx-2 text-xs font-albert font-normal">
+                    <span className="mx-2 text-xs font-albert font-normal text-gray-50">
                       {detail.featureTitle}
                     </span>
 
